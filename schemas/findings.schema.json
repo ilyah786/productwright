@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "findings/0.3",
+  "title": "Findings: the result of one run, with coverage and a verdict",
+  "type": "object",
+  "required": [
+    "schema",
+    "tool",
+    "run",
+    "coverage",
+    "verdict",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "findings/0.3"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "startedAt",
+        "finishedAt",
+        "checkers",
+        "thresholds",
+        "largestTextPx",
+        "comparedWith",
+        "repeat",
+        "unseededWorkers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "startedAt": {
+          "type": "string"
+        },
+        "finishedAt": {
+          "type": "string"
+        },
+        "checkers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "version",
+              "licence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "licence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "thresholds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "largestTextPx": {
+          "type": "number"
+        },
+        "comparedWith": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "startedAt",
+                "screens",
+                "findings"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "startedAt": {
+                  "type": "string"
+                },
+                "screens": {
+                  "type": "integer"
+                },
+                "findings": {
+                  "type": "integer"
+                }
+              }
+            }
+          ]
+        },
+        "repeat": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Repeatable rendering used by the run: fixed clock (ms since 1970), random seed, outside requests refused. Empty when none.",
+          "properties": {
+            "time": {
+              "type": "number"
+            },
+            "seed": {
+              "type": "number"
+            },
+            "offline": {
+              "type": "boolean"
+            }
+          }
+        },
+        "unseededWorkers": {
+          "type": "array",
+          "description": "Workers that started before the fixed clock and seed reached them. Each one also makes its screen a coverage gap.",
+          "items": {
+            "type": "object",
+            "required": [
+              "screen",
+              "at",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "screen": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "selected",
+        "checked",
+        "gaps",
+        "ratio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "screen",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "screen": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "pass",
+        "findings",
+        "errors",
+        "warnings",
+        "newErrors",
+        "gaps",
+        "worsened",
+        "byClient"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pass": {
+          "type": "boolean"
+        },
+        "findings": {
+          "type": "integer"
+        },
+        "errors": {
+          "type": "integer"
+        },
+        "gaps": {
+          "type": "integer"
+        },
+        "warnings": {
+          "type": "integer"
+        },
+        "newErrors": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "worsened": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Elements whose measured values got worse against the base run. null when there was no base or no captures."
+        },
+        "goneControls": {
+          "type": "integer",
+          "description": "Interactive elements with a name or text that are in the base run and not in the head run, when no element like them appeared. Each fails the comparison. Left out when there was no base or no captures."
+        },
+        "byClient": {
+          "type": "object",
+          "description": "The verdict for each client of the product.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "pass",
+              "errors",
+              "newErrors",
+              "worsened"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pass": {
+                "type": "boolean"
+              },
+              "errors": {
+                "type": "integer"
+              },
+              "newErrors": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "worsened": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "replacedErrors": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Errors from rules that may fail a run alone, on screens that were replaced and so not compared."
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "screen",
+          "state",
+          "conditions",
+          "element",
+          "rule",
+          "severity",
+          "message",
+          "screenshot",
+          "status",
+          "checkerSeverity",
+          "client"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "screen": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "object",
+            "required": [
+              "width",
+              "height",
+              "text",
+              "theme"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 200
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 200
+              },
+              "text": {
+                "enum": [
+                  "default",
+                  "largest"
+                ]
+              },
+              "theme": {
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              }
+            }
+          },
+          "element": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "selector",
+                  "anchor"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "selector": {
+                    "type": "string"
+                  },
+                  "box": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "rule": {
+            "type": "object",
+            "required": [
+              "id",
+              "checker",
+              "checkerVersion",
+              "licence",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "checker": {
+                "type": "string"
+              },
+              "checkerVersion": {
+                "type": "string"
+              },
+              "licence": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "fit",
+                  "contrast",
+                  "target",
+                  "name",
+                  "shift",
+                  "blank",
+                  "other"
+                ]
+              }
+            }
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "measured": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          },
+          "threshold": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "source": {
+                "enum": [
+                  "checker-default",
+                  "config"
+                ]
+              }
+            }
+          },
+          "screenshot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "new",
+              "present",
+              "not-compared"
+            ]
+          },
+          "checkerSeverity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ],
+            "description": "Which client of the product this is. Only web is built today."
+          },
+          "matched": {
+            "enum": [
+              "element",
+              "group",
+              "moved",
+              "anchor"
+            ],
+            "description": "Why a finding is 'present': the same element has it in the base; it changed hands inside a group of elements that moved together; the element only moved with its neighbours and no measured value of it got worse; or a finding with the same anchor is in the base."
+          }
+        }
+      }
+    }
+  }
+}

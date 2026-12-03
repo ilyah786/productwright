@@ -1,0 +1,48 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Stop the search box from covering the add button on the tags, rules and schedules pages at narrow widths. The rules list becomes shorter and scrolls inside the page; that is accepted.",
+  "changes": [
+    {
+      "id": "add-button-uncovered",
+      "element": {
+        "role": "button",
+        "nameContains": "Add new"
+      },
+      "change": "visibility",
+      "direction": "better",
+      "screens": [
+        "rules",
+        "tags",
+        "schedules"
+      ]
+    },
+    {
+      "id": "list-shorter",
+      "element": {
+        "testId": "table"
+      },
+      "change": "size",
+      "screens": [
+        "rules"
+      ],
+      "widths": [
+        700
+      ]
+    }
+  ],
+  "accept": [
+    {
+      "rule": "playwright-layout-inspector/scrollTrap",
+      "element": {
+        "selectorContains": "[data-testid=\"table\"] > div"
+      },
+      "screens": [
+        "rules"
+      ],
+      "reason": "The search box now sits on its own line at this width, so the rules list is shorter and scrolls inside the page. That is the intended layout.",
+      "widths": [
+        700
+      ]
+    }
+  ]
+}

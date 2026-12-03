@@ -1,0 +1,19 @@
+{
+ "schema": "expect/0.1",
+ "summary": "On narrow screens the Add button gets its own row and is no longer under the search box.",
+ "changes": [
+  {
+   "id": "add-button-clear",
+   "element": "add-button",
+   "change": "visibility",
+   "direction": "better",
+   "clients": [
+    "web"
+   ],
+   "widths": [
+    520,
+    700
+   ]
+  }
+ ]
+}

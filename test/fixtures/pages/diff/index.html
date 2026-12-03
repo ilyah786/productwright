@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Payees</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 16px/1.4 sans-serif; color: #111; background: #fff; display: flex; flex-direction: column; }
+  header { padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: none; }
+  h1 { font-size: 20px; margin: 0; flex: 1; }
+  #search { width: 120px; height: 32px; }
+  #add { height: 32px; padding: 0 12px; background: #063; color: #fff; border: 0; position: relative; }
+  #hint { flex-basis: 100%; height: 40px; line-height: 40px; margin: 0; }
+  #list { flex: 1; overflow: auto; min-height: 0; }
+  .row { height: 40px; line-height: 39px; padding: 0 16px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; }
+  .amount { color: #444; }
+  #notice { position: fixed; left: 0; right: 0; bottom: 0; height: 30px; line-height: 30px; padding: 0 16px; background: #223; color: #fff; }
+</style></head>
+<body>
+<header><h1 id="title">Payees</h1><input id="search" aria-label="Search payees"><button id="add">Add new</button></header>
+<main id="list"></main>
+<div id="notice">Take the tour</div>
+<script>
+  // One page, several versions: ?v=tall,cover,faint,text,gone,colour
+  const v = new Set((new URLSearchParams(location.search).get('v') || '').split(','));
+  const list = document.getElementById('list');
+  for (let i = 1; i <= 16; i++) { if (v.has('gone') && i === 3) continue; const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<span>Payee ' + i + '</span><span class="amount">' + i + '.00</span>'; list.appendChild(r); }
+  if (v.has('tall')) { const p = document.createElement('p'); p.id = 'hint'; p.textContent = 'Choose a payee to edit'; document.querySelector('header').appendChild(p); }
+  if (v.has('cover')) document.getElementById('add').style.left = '-100px';
+  if (v.has('faint')) document.querySelectorAll('.amount').forEach((e) => (e.style.color = '#ddd'));
+  if (v.has('text')) document.getElementById('title').textContent = 'People';
+  if (v.has('colour')) document.getElementById('add').style.background = '#036';
+</script>
+</body></html>

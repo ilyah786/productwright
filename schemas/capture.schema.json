@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capture/0.2",
+  "title": "Capture: what one screen looked like under one set of conditions",
+  "type": "object",
+  "required": [
+    "schema",
+    "tool",
+    "screen",
+    "conditions",
+    "got",
+    "takenAt",
+    "timing",
+    "stability",
+    "console",
+    "pageErrors",
+    "failedRequests",
+    "layoutShift",
+    "elements",
+    "elementsTruncated",
+    "a11y",
+    "client"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "capture/0.2"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": [
+        "id",
+        "url",
+        "landedUrl",
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "landedUrl": {
+          "type": "string",
+          "description": "The address the page was on when it was captured. If it differs from url, the runner reports a coverage gap."
+        }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "text",
+        "theme"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 200
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 200
+        },
+        "text": {
+          "enum": [
+            "default",
+            "largest"
+          ]
+        },
+        "theme": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        }
+      }
+    },
+    "got": {
+      "type": "object",
+      "description": "What the browser actually gave, which can differ from what was asked.",
+      "required": [
+        "innerWidth",
+        "innerHeight",
+        "clientWidth",
+        "scrollWidth",
+        "scrollHeight",
+        "devicePixelRatio",
+        "rootFontSizePx",
+        "defaultFontSizePx",
+        "colorScheme"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "innerWidth": {
+          "type": "number"
+        },
+        "innerHeight": {
+          "type": "number"
+        },
+        "clientWidth": {
+          "type": "number"
+        },
+        "scrollWidth": {
+          "type": "number"
+        },
+        "scrollHeight": {
+          "type": "number"
+        },
+        "devicePixelRatio": {
+          "type": "number"
+        },
+        "rootFontSizePx": {
+          "type": "number"
+        },
+        "defaultFontSizePx": {
+          "type": "number"
+        },
+        "colorScheme": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        }
+      }
+    },
+    "takenAt": {
+      "type": "string"
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "loadMs",
+        "captureMs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "loadMs": {
+          "type": "number"
+        },
+        "captureMs": {
+          "type": "number"
+        }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "required": [
+        "networkIdle",
+        "mutationsInLastSecond",
+        "loading"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "networkIdle": {
+          "type": "boolean"
+        },
+        "mutationsInLastSecond": {
+          "type": "integer"
+        },
+        "loading": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Loading indicators still on a near-empty screen when the wait ended. Not empty means the screen never drew."
+        }
+      }
+    },
+    "console": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pageErrors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failedRequests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "layoutShift": {
+      "type": "object",
+      "required": [
+        "cls",
+        "entries"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cls": {
+          "type": "number",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "time",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "time": {
+                "type": "number"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sel",
+          "tag",
+          "box",
+          "style"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tag": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "description": "The role the browser computes; the role attribute when it does not say."
+          },
+          "name": {
+            "type": "string",
+            "description": "Accessible name as the browser computes it. Left out when it equals the text."
+          },
+          "text": {
+            "type": "string"
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "scroll": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "style": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "clip": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "interactive": {
+            "type": "boolean"
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bg": {
+            "type": "string",
+            "description": "The first opaque background colour behind the text, when it is a plain colour."
+          },
+          "contrast": {
+            "type": "number",
+            "description": "Contrast ratio of the text colour over bg."
+          },
+          "seen": {
+            "type": "object",
+            "description": "Of five sample points (centre and corners): how many are outside a box that hides overflow (cut), outside a box that scrolls (out), or under an unrelated element (covered; by: its selector). Absent when all can be seen.",
+            "required": [
+              "cut",
+              "out",
+              "covered"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "cut": {
+                "type": "integer"
+              },
+              "out": {
+                "type": "integer"
+              },
+              "covered": {
+                "type": "integer"
+              },
+              "by": {
+                "type": "string"
+              }
+            }
+          },
+          "depth": {
+            "type": "integer",
+            "description": "How deep the element is in the document. Elements are listed in document order, so depth gives each element's ancestors."
+          }
+        }
+      }
+    },
+    "elementsTruncated": {
+      "type": "boolean"
+    },
+    "a11y": {
+      "type": "string"
+    },
+    "client": {
+      "enum": [
+        "web",
+        "admin",
+        "ios",
+        "android",
+        "desktop"
+      ],
+      "description": "Which client of the product this is. Only web is built today."
+    }
+  }
+}

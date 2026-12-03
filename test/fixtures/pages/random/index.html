@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Random</title></head><body><main><h1>Values that change on every load</h1>
+<p id="rand"></p><p id="uuid"></p><p id="bytes"></p><p id="now"></p><p id="date"></p><p id="worker">worker pending</p><p id="blob">blob pending</p><p id="nested">nested pending</p></main>
+<script>
+var set = function (id, v) { document.getElementById(id).textContent = id + ' ' + v; };
+set('rand', Math.random()); set('uuid', crypto.randomUUID()); set('bytes', Array.from(crypto.getRandomValues(new Uint8Array(6))).join('.'));
+set('now', Date.now()); set('date', new Date().toISOString() + ' ' + (new Date(2020, 0, 2).getFullYear()) + ' ' + (new Date() instanceof Date));
+var w = new Worker('worker.js'); w.onmessage = function (e) { set('worker', e.data); }; w.postMessage('go');
+// a worker made from a blob whose address is withdrawn at once, as many apps do
+var u = URL.createObjectURL(new Blob(["var f = Math.random(), s = Date.now(); onmessage = function () { postMessage(f + ' ' + s); };"]));
+var bw = new Worker(u); URL.revokeObjectURL(u); bw.onmessage = function (e) { set('blob', e.data); }; bw.postMessage('go');
+var ow = new Worker('outer.js'); ow.onmessage = function (e) { set('nested', e.data); }; ow.postMessage('go');
+</script></body></html>

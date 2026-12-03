@@ -1,0 +1,7 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Make zero and neutral amounts easier to read in all themes.",
+  "changes": [
+    { "id": "zero-amounts-contrast", "element": { "text": "0.00" }, "change": "contrast", "direction": "better", "screens": ["budget"] }
+  ]
+}

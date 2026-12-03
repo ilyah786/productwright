@@ -1,0 +1,184 @@
+{
+ "schema": "capture/0.2",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "client": "web",
+ "screen": {
+  "id": "clipped-title",
+  "url": "http://127.0.0.1:8080/clipped-title/bug.html",
+  "state": "default",
+  "landedUrl": "http://127.0.0.1:8080/clipped-title/bug.html"
+ },
+ "conditions": {
+  "width": 320,
+  "height": 568,
+  "text": "largest",
+  "theme": "light"
+ },
+ "got": {
+  "innerWidth": 320,
+  "innerHeight": 568,
+  "clientWidth": 320,
+  "scrollWidth": 320,
+  "scrollHeight": 568,
+  "devicePixelRatio": 1,
+  "rootFontSizePx": 24,
+  "defaultFontSizePx": 24,
+  "colorScheme": "light"
+ },
+ "takenAt": "2026-12-03T08:41:43.468Z",
+ "timing": {
+  "loadMs": 913,
+  "captureMs": 25
+ },
+ "stability": {
+  "networkIdle": true,
+  "mutationsInLastSecond": 0,
+  "loading": []
+ },
+ "console": [],
+ "pageErrors": [],
+ "failedRequests": [],
+ "layoutShift": {
+  "cls": 0,
+  "entries": []
+ },
+ "elements": [
+  {
+   "sel": "body",
+   "tag": "body",
+   "box": [
+    16,
+    21.4,
+    288,
+    157.4
+   ],
+   "style": {
+    "fontSize": "16px",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "lineHeight": "24px"
+   }
+  },
+  {
+   "sel": "body > main",
+   "tag": "main",
+   "box": [
+    16,
+    21.4,
+    288,
+    157.4
+   ],
+   "style": {
+    "fontSize": "16px",
+    "color": "rgb(17, 17, 17)",
+    "lineHeight": "24px"
+   }
+  },
+  {
+   "sel": "body > main > h1",
+   "tag": "h1",
+   "box": [
+    16,
+    21.4,
+    288,
+    48
+   ],
+   "style": {
+    "fontSize": "32px",
+    "color": "rgb(17, 17, 17)",
+    "lineHeight": "48px"
+   },
+   "text": "Orders",
+   "lines": [
+    [
+     16,
+     26.4,
+     102.5,
+     38
+    ]
+   ]
+  },
+  {
+   "sel": "body > main > div",
+   "tag": "div",
+   "box": [
+    16,
+    90.9,
+    238,
+    88
+   ],
+   "style": {
+    "fontSize": "16px",
+    "color": "rgb(17, 17, 17)",
+    "lineHeight": "24px"
+   }
+  },
+  {
+   "sel": "body > main > div > div",
+   "tag": "div",
+   "box": [
+    25,
+    99.9,
+    220,
+    14
+   ],
+   "style": {
+    "fontSize": "20px",
+    "color": "rgb(17, 17, 17)",
+    "overflowX": "hidden",
+    "overflowY": "hidden",
+    "lineHeight": "24px"
+   },
+   "scroll": [
+    220,
+    24,
+    220,
+    14
+   ],
+   "text": "Garden jug",
+   "lines": [
+    [
+     25,
+     99.9,
+     95.9,
+     23
+    ]
+   ],
+   "clip": [
+    25,
+    99.9,
+    220,
+    14
+   ]
+  },
+  {
+   "sel": "body > main > div > p",
+   "tag": "p",
+   "box": [
+    25,
+    129.9,
+    220,
+    24
+   ],
+   "style": {
+    "fontSize": "16px",
+    "color": "rgb(17, 17, 17)",
+    "lineHeight": "24px"
+   },
+   "text": "Blue glaze",
+   "lines": [
+    [
+     25,
+     132.9,
+     74.6,
+     18
+    ]
+   ]
+  }
+ ],
+ "elementsTruncated": false,
+ "a11y": "- main:\n  - heading \"Orders\" [level=1]\n  - text: Garden jug\n  - paragraph: Blue glaze"
+}

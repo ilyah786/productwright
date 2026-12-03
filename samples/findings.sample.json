@@ -1,0 +1,278 @@
+{
+ "schema": "findings/0.3",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "run": {
+  "startedAt": "2026-12-03T08:41:42.377Z",
+  "finishedAt": "2026-12-03T08:41:44.049Z",
+  "checkers": [
+   {
+    "id": "record-rules",
+    "version": "0.0.1",
+    "licence": "same as this tool"
+   },
+   {
+    "id": "axe-core",
+    "version": "4.13.0",
+    "licence": "MPL-2.0"
+   },
+   {
+    "id": "playwright-layout-inspector",
+    "version": "1.0.0",
+    "licence": "MIT"
+   },
+   {
+    "id": "renderlint",
+    "version": "0.2.0",
+    "licence": "MIT"
+   }
+  ],
+  "thresholds": {
+   "touchTargetPx": 24,
+   "layoutShift": 0.1,
+   "clippedLinePx": 2,
+   "settleMutations": 20
+  },
+  "largestTextPx": 24,
+  "comparedWith": null,
+  "repeat": {},
+  "unseededWorkers": []
+ },
+ "coverage": {
+  "selected": [
+   "clipped-title",
+   "low-contrast",
+   "orders.id"
+  ],
+  "checked": [
+   "clipped-title",
+   "low-contrast"
+  ],
+  "gaps": [
+   {
+    "screen": "orders.id",
+    "reason": "selected, but no URL to open it"
+   }
+  ],
+  "ratio": 0.667
+ },
+ "verdict": {
+  "pass": false,
+  "findings": 5,
+  "errors": 5,
+  "warnings": 0,
+  "newErrors": null,
+  "gaps": 1,
+  "worsened": null,
+  "byClient": {
+   "web": {
+    "pass": false,
+    "errors": 5,
+    "newErrors": null,
+    "worsened": null
+   }
+  }
+ },
+ "findings": [
+  {
+   "id": "8dc7990b927a",
+   "client": "web",
+   "status": "not-compared",
+   "screen": "clipped-title",
+   "state": "default",
+   "conditions": {
+    "width": 320,
+    "height": 568,
+    "text": "largest",
+    "theme": "light"
+   },
+   "element": {
+    "selector": "body > main > div > div",
+    "anchor": "\"Garden jug\"",
+    "box": [
+     25,
+     99.9,
+     220,
+     14
+    ],
+    "text": "Garden jug"
+   },
+   "rule": {
+    "id": "clipped-line",
+    "checker": "record-rules",
+    "checkerVersion": "0.0.1",
+    "licence": "same as this tool",
+    "kind": "fit"
+   },
+   "severity": "error",
+   "checkerSeverity": "error",
+   "message": "A line of text is cut at the bottom by 9 px: its box hides overflow and is too short for the line.",
+   "measured": {
+    "value": 9,
+    "unit": "px"
+   },
+   "threshold": {
+    "value": 2,
+    "unit": "px",
+    "source": "checker-default"
+   },
+   "screenshot": null
+  },
+  {
+   "id": "660c7ef040c3",
+   "client": "web",
+   "status": "not-compared",
+   "screen": "clipped-title",
+   "state": "default",
+   "conditions": {
+    "width": 320,
+    "height": 568,
+    "text": "largest",
+    "theme": "light"
+   },
+   "element": {
+    "selector": "main > div.card > div.title",
+    "anchor": "\"Garden jug\"",
+    "box": [
+     25,
+     100,
+     220,
+     14
+    ]
+   },
+   "rule": {
+    "id": "text-clipped",
+    "checker": "renderlint",
+    "checkerVersion": "0.2.0",
+    "licence": "MIT",
+    "kind": "fit"
+   },
+   "severity": "error",
+   "checkerSeverity": "error",
+   "message": "Text is cut off by an overflow:hidden container (9px past the bottom).",
+   "screenshot": null
+  },
+  {
+   "id": "0b1d27c58b41",
+   "client": "web",
+   "status": "not-compared",
+   "screen": "low-contrast",
+   "state": "default",
+   "conditions": {
+    "width": 320,
+    "height": 568,
+    "text": "largest",
+    "theme": "light"
+   },
+   "element": {
+    "selector": "p",
+    "anchor": "\"Delivery takes three to five working day\"",
+    "box": [
+     16,
+     90.9,
+     288,
+     48
+    ]
+   },
+   "rule": {
+    "id": "color-contrast",
+    "checker": "axe-core",
+    "checkerVersion": "4.13.0",
+    "licence": "MPL-2.0",
+    "kind": "contrast"
+   },
+   "severity": "error",
+   "checkerSeverity": "error",
+   "message": "Fix any of the following: Element has insufficient color contrast of 1.67 (foreground color: #c8c8c8, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+   "measured": {
+    "value": 1.67,
+    "unit": "contrast ratio"
+   },
+   "threshold": {
+    "value": "4.5:1",
+    "unit": "contrast ratio",
+    "source": "checker-default"
+   },
+   "screenshot": null
+  },
+  {
+   "id": "cdee66ecd44d",
+   "client": "web",
+   "status": "not-compared",
+   "screen": "low-contrast",
+   "state": "default",
+   "conditions": {
+    "width": 320,
+    "height": 568,
+    "text": "largest",
+    "theme": "light"
+   },
+   "element": {
+    "selector": "html > body > main > p.note",
+    "anchor": "\"Delivery takes three to five working day\"",
+    "box": [
+     16,
+     90.9,
+     288,
+     48
+    ]
+   },
+   "rule": {
+    "id": "contrast",
+    "checker": "playwright-layout-inspector",
+    "checkerVersion": "1.0.0",
+    "licence": "MIT",
+    "kind": "contrast"
+   },
+   "severity": "error",
+   "checkerSeverity": "error",
+   "message": "Contrast 1.67:1, needs 4.5:1",
+   "measured": {
+    "value": 1.67,
+    "unit": "contrast ratio"
+   },
+   "threshold": {
+    "value": 4.5,
+    "unit": "contrast ratio",
+    "source": "checker-default"
+   },
+   "screenshot": null
+  },
+  {
+   "id": "4cb7ec6bca4f",
+   "client": "web",
+   "status": "not-compared",
+   "screen": "low-contrast",
+   "state": "default",
+   "conditions": {
+    "width": 320,
+    "height": 568,
+    "text": "largest",
+    "theme": "light"
+   },
+   "element": {
+    "selector": "main > p.note",
+    "anchor": "\"Delivery takes three to five working day\"",
+    "box": [
+     16,
+     91,
+     288,
+     48
+    ]
+   },
+   "rule": {
+    "id": "contrast",
+    "checker": "renderlint",
+    "checkerVersion": "0.2.0",
+    "licence": "MIT",
+    "kind": "contrast"
+   },
+   "severity": "error",
+   "checkerSeverity": "error",
+   "message": "Low text contrast: 1.67:1, needs 4.5:1 \u2014 #c8c8c8 on #ffffff.",
+   "screenshot": null
+  }
+ ]
+}

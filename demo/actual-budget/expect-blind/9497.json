@@ -1,0 +1,22 @@
+{
+  "schema": "expect/0.1",
+  "summary": "On the manage pages (payees, rules, schedules, tags) the search box now shrinks or wraps at narrow widths instead of covering the add button.",
+  "changes": [
+    {
+      "id": "search-box-gives-way",
+      "element": {
+        "nameContains": "Filter"
+      },
+      "change": "box"
+    },
+    {
+      "id": "add-button-uncovered",
+      "element": {
+        "role": "button",
+        "nameContains": "new"
+      },
+      "change": "visibility",
+      "direction": "better"
+    }
+  ]
+}

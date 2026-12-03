@@ -1,0 +1,22 @@
+{
+  "name": "productwright",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Verifies the screens a code change touches: picks them, opens each across sizes, text sizes and themes, runs checkers, returns findings an agent can fix against.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "bin": { "productwright": "./bin/cli.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "validate-samples": "node src/cli.ts validate samples/capture.sample.json samples/findings.sample.json"
+  },
+  "dependencies": {
+    "@spelech/playwright-layout-inspector": "1.0.0",
+    "@yitec/renderlint": "0.2.0",
+    "ajv": "8.17.1",
+    "axe-core": "4.13.0",
+    "playwright": "1.62.1",
+    "@playwright/test": "1.62.1"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Give Button, Text and Input standard sizes: on narrow screens schedule names and account group names take the standard text size and line height.",
+  "changes": [
+    { "id": "schedule-names", "element": { "tag": "span", "text": "Internet bill" }, "change": "size", "screens": ["schedules"], "widths": [390] },
+    { "id": "account-group-names", "element": { "tag": "span", "text": "On budget" }, "change": "size", "screens": ["accounts"], "widths": [390] }
+  ]
+}

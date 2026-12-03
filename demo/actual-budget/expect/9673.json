@@ -1,0 +1,9 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Improve the contrast of status messages, menu labels, scheduled transactions and subdued text in all three themes.",
+  "changes": [
+    { "id": "status-due", "element": { "text": "Due" }, "change": "contrast", "direction": "better", "screens": ["accounts"], "widths": [1440] },
+    { "id": "status-missed", "element": { "text": "Missed" }, "change": "contrast", "direction": "better", "screens": ["accounts"], "widths": [1440] },
+    { "id": "menu-labels", "element": { "role": "link", "name": "Reports" }, "change": "contrast", "direction": "better", "widths": [390] }
+  ]
+}

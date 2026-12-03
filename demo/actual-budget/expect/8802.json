@@ -1,0 +1,7 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Add a news feed: a Notifications button appears in the title bar on every desktop screen.",
+  "changes": [
+    { "id": "notifications-button", "element": { "role": "button", "name": "Notifications" }, "change": "appears", "screens": ["budget", "accounts", "payees"], "widths": [700, 1440] }
+  ]
+}

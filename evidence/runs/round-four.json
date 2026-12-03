@@ -1,0 +1,819 @@
+{
+ "note": "Round four, 3 December 2026. The saved runs of round three (no new browser run) were compared and verified again with the three rule changes, as corrected after review 5. verify: forwards, with the expect file named. compare: forwards (fwd) and with base and head swapped (rev).",
+ "verify": {
+  "9497": {
+   "expectFile": "demo/actual-budget/expect/9497.json",
+   "pass": false,
+   "asAsked": 8,
+   "consequences": 355,
+   "sideEffects": 53,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 1,
+   "acceptedErrors": 0,
+   "sideEffectsBeforeTheRule": 33,
+   "newErrors_list": [
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "rule": "playwright-layout-inspector/scrollTrap",
+     "affects": "list-shorter",
+     "why": "on an element the change was meant to affect (list-shorter). It fails the run unless the expect file accepts it with an \"accept\" line that names this rule, this screen and this element"
+    }
+   ],
+   "acceptedErrors_list": [],
+   "gaps": []
+  },
+  "9497-accepted": {
+   "expectFile": "demo/actual-budget/expect/9497-accepted.json",
+   "pass": true,
+   "asAsked": 8,
+   "consequences": 355,
+   "sideEffects": 53,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 1,
+   "sideEffectsBeforeTheRule": 33,
+   "newErrors_list": [],
+   "acceptedErrors_list": [
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "rule": "playwright-layout-inspector/scrollTrap",
+     "affects": "list-shorter",
+     "reason": "The search box now sits on its own line at this width, so the rules list is shorter and scrolls inside the page. That is the intended layout."
+    }
+   ],
+   "gaps": []
+  },
+  "9511": {
+   "expectFile": "demo/actual-budget/expect/9511.json",
+   "pass": true,
+   "asAsked": 16,
+   "consequences": 0,
+   "sideEffects": 38,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "sideEffectsBeforeTheRule": 0,
+   "newErrors_list": [],
+   "acceptedErrors_list": [],
+   "gaps": []
+  },
+  "9673": {
+   "expectFile": "demo/actual-budget/expect/9673.json",
+   "pass": true,
+   "asAsked": 5,
+   "consequences": 0,
+   "sideEffects": 97,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "sideEffectsBeforeTheRule": 44,
+   "newErrors_list": [],
+   "acceptedErrors_list": [],
+   "gaps": []
+  },
+  "8802": {
+   "expectFile": "demo/actual-budget/expect/8802.json",
+   "pass": true,
+   "asAsked": 6,
+   "consequences": 12,
+   "sideEffects": 66,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "sideEffectsBeforeTheRule": 60,
+   "newErrors_list": [],
+   "acceptedErrors_list": [],
+   "gaps": []
+  },
+  "9002": {
+   "expectFile": "demo/actual-budget/expect/9002.json",
+   "pass": true,
+   "asAsked": 2,
+   "consequences": 73,
+   "sideEffects": 42,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "sideEffectsBeforeTheRule": 2,
+   "newErrors_list": [],
+   "acceptedErrors_list": [],
+   "gaps": []
+  }
+ },
+ "compare": {
+  "9497-fwd": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 1,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "payees",
+     "width": 520,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 600,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 700,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "same": 126,
+     "of": 126,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "rules",
+     "width": 600,
+     "same": 126,
+     "of": 126,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "same": 126,
+     "of": 126,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 520,
+     "same": 85,
+     "of": 85,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 600,
+     "same": 92,
+     "of": 92,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 700,
+     "same": 85,
+     "of": 85,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "same": 98,
+     "of": 98,
+     "matchRate": 1,
+     "pairedRate": 0.996,
+     "replaced": false
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "same": 99,
+     "of": 99,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "same": 98,
+     "of": 98,
+     "matchRate": 1,
+     "pairedRate": 0.996,
+     "replaced": false
+    }
+   ]
+  },
+  "9497-rev": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 30,
+   "worsened": 7,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "payees",
+     "width": 520,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 600,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 700,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "same": 126,
+     "of": 126,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "rules",
+     "width": 600,
+     "same": 126,
+     "of": 126,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "same": 126,
+     "of": 126,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 520,
+     "same": 85,
+     "of": 85,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 600,
+     "same": 92,
+     "of": 92,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 700,
+     "same": 85,
+     "of": 85,
+     "matchRate": 1,
+     "pairedRate": 0.997,
+     "replaced": false
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "same": 98,
+     "of": 98,
+     "matchRate": 1,
+     "pairedRate": 0.996,
+     "replaced": false
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "same": 99,
+     "of": 99,
+     "matchRate": 1,
+     "pairedRate": 0.998,
+     "replaced": false
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "same": 98,
+     "of": 98,
+     "matchRate": 1,
+     "pairedRate": 0.996,
+     "replaced": false
+    }
+   ]
+  },
+  "9511-fwd": {
+   "pass": true,
+   "passByClient": {
+    "web": true
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "budget",
+     "width": 1440,
+     "same": 218,
+     "of": 218,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "same": 198,
+     "of": 198,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    }
+   ]
+  },
+  "9511-rev": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 35,
+   "worsened": 16,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "budget",
+     "width": 1440,
+     "same": 218,
+     "of": 218,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "same": 198,
+     "of": 198,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    }
+   ]
+  },
+  "9673-fwd": {
+   "pass": true,
+   "passByClient": {
+    "web": true
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "same": 271,
+     "of": 271,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "same": 52,
+     "of": 52,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "same": 218,
+     "of": 218,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "same": 198,
+     "of": 198,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 1440,
+     "same": 92,
+     "of": 92,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "same": 63,
+     "of": 63,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    }
+   ]
+  },
+  "9673-rev": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 34,
+   "worsened": 21,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "same": 271,
+     "of": 271,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "same": 52,
+     "of": 52,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "same": 218,
+     "of": 218,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "same": 198,
+     "of": 198,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 1440,
+     "same": 92,
+     "of": 92,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "same": 63,
+     "of": 63,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    }
+   ]
+  },
+  "9509-fwd": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [
+    "screen replaced, comparison not meaningful: at 390x844-default-light only 10 of 48 texts and names are found in both runs (21%, limit 50%) and 46% of the elements could be paired (limit 70%). Its 10 worsened, 82 appeared and 151 gone elements and its findings are not listed as errors. Check this screen with a plain run and by eye."
+   ],
+   "captures": [
+    {
+     "screen": "tags",
+     "width": 390,
+     "same": 10,
+     "of": 48,
+     "matchRate": 0.208,
+     "pairedRate": 0.461,
+     "replaced": true
+    }
+   ]
+  },
+  "9509-rev": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [
+    "screen replaced, comparison not meaningful: at 390x844-default-light only 10 of 48 texts and names are found in both runs (21%, limit 50%) and 46% of the elements could be paired (limit 70%). Its 11 worsened, 151 appeared and 82 gone elements and its findings are not listed as errors. Check this screen with a plain run and by eye."
+   ],
+   "captures": [
+    {
+     "screen": "tags",
+     "width": 390,
+     "same": 10,
+     "of": 48,
+     "matchRate": 0.208,
+     "pairedRate": 0.461,
+     "replaced": true
+    }
+   ]
+  },
+  "9002-fwd": {
+   "pass": true,
+   "passByClient": {
+    "web": true
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "same": 271,
+     "of": 271,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "same": 54,
+     "of": 54,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 1440,
+     "same": 93,
+     "of": 93,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "same": 65,
+     "of": 65,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    }
+   ]
+  },
+  "9002-rev": {
+   "pass": true,
+   "passByClient": {
+    "web": true
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "same": 271,
+     "of": 271,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "same": 54,
+     "of": 54,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 1440,
+     "same": 93,
+     "of": 93,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "same": 65,
+     "of": 65,
+     "matchRate": 1,
+     "pairedRate": 1,
+     "replaced": false
+    }
+   ]
+  },
+  "8802-fwd": {
+   "pass": true,
+   "passByClient": {
+    "web": true
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 0,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "same": 271,
+     "of": 271,
+     "matchRate": 1,
+     "pairedRate": 0.996,
+     "replaced": false
+    },
+    {
+     "screen": "accounts",
+     "width": 700,
+     "same": 209,
+     "of": 209,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "same": 217,
+     "of": 217,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 700,
+     "same": 216,
+     "of": 216,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 1440,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.99,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 700,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.99,
+     "replaced": false
+    }
+   ]
+  },
+  "8802-rev": {
+   "pass": false,
+   "passByClient": {
+    "web": false
+   },
+   "newErrors": 0,
+   "worsened": 0,
+   "goneControls": 6,
+   "gaps": [],
+   "captures": [
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "same": 271,
+     "of": 271,
+     "matchRate": 1,
+     "pairedRate": 0.996,
+     "replaced": false
+    },
+    {
+     "screen": "accounts",
+     "width": 700,
+     "same": 209,
+     "of": 209,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "same": 217,
+     "of": 217,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "budget",
+     "width": 700,
+     "same": 216,
+     "of": 216,
+     "matchRate": 1,
+     "pairedRate": 0.995,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 1440,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.99,
+     "replaced": false
+    },
+    {
+     "screen": "payees",
+     "width": 700,
+     "same": 103,
+     "of": 103,
+     "matchRate": 1,
+     "pairedRate": 0.99,
+     "replaced": false
+    }
+   ]
+  }
+ }
+}

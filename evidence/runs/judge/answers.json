@@ -1,0 +1,343 @@
+{
+ "AP": {
+  "change": "9002 (clean)",
+  "arm": "patch only",
+  "answer": {
+   "regressions": [
+    {
+     "what": "In each row of the mobile bank sync account list, the space between the account name/status column and the content to its right collapses from 60px to about 16px, so the two sit cramped together.",
+     "where": "Mobile bank sync accounts list, narrow (phone) widths below 512px",
+     "element": "Account row in BankSyncAccountsListItem: the outer SpaceBetween between the name/bank/last-sync column and the right-hand content",
+     "cause": "packages/desktop-client/src/components/mobile/banksync/BankSyncAccountsListItem.tsx: `<SpaceBetween gap={60}>` replaced by `<SpaceBetween gap={spacing.lg}>`",
+     "evidence": "The same hunk maps `padding: 16` to `spacing.lg`, and other hunks map 8 to spacing.sm, 12 to spacing.md, 4 to spacing.xs and 2 to spacing.xxs, so spacing.lg is 16. Every other spacing swap in the patch keeps its value; this one changes 60 to 16."
+    },
+    {
+     "what": "The provider name heading on the bank sync providers list renders smaller on tablet and desktop widths (16px instead of 17px, with a fixed 22px line height).",
+     "where": "Bank sync page, built-in providers list, widths 730px and above",
+     "element": "Provider display name Text in BuiltInProviders (and any other Text migrated from fontSize 17 to size=\"extra-large\" when shown at 730px or wider)",
+     "cause": "BuiltInProviders.tsx: `<Text style={{ fontSize: 17, fontWeight: 600 }}>` replaced by `<Text size=\"extra-large\" ...>`; tokens.ts componentSizeText['extra-large'].medium/wide = { fontSize: 16, lineHeight: '22px' }, emitted by sizeResponsiveStyles as `@media (min-width: breakpoint_medium)`",
+     "evidence": "BASE hard-codes 17px at every width; HEAD gives 17px only below 730px and 16px from 730px up."
+    },
+    {
+     "what": "Text that was 15px becomes 16px with a 22px line height on phone widths, so these labels, list titles and error messages render larger and their rows grow taller.",
+     "where": "Widths below 512px: mobile schedules list, mobile transaction list empty state, mobile bank sync list and edit page, and the login, bootstrap, change password and server config error messages",
+     "element": "Text elements migrated from fontSize 15 to size=\"large\" (SchedulesListItem name, 'No transactions', BankSyncAccountsListItem account name, 'Field mapping' and 'Options' headings, error and notice messages on Login, Bootstrap, ChangePassword and ConfigServer, KeyboardShortcutModal empty text)",
+     "cause": "Each `fontSize: 15` replaced by `size=\"large\"`; tokens.ts componentSizeText.large.narrow = { fontSize: 16, lineHeight: '22px' } is the base style, with 15px/20px applied only from `min-width: breakpoint_small`",
+     "evidence": "BASE hard-codes 15px at every width; HEAD renders 16px below 512px, which is exactly where the mobile screens are shown."
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Judged from the patch alone; nothing was rendered. The gap change (60 to 16) is the clearest regression and assumes spacing.lg is 16, which the patch implies but does not show. The two font-size items follow from the new token table, which its own comments describe as deliberate ('Large 15px, 16px on mobile'; 'Extra Large 17px mobile/tablet, 16px desktop'), so they may be intended design rather than faults. Not listed separately: every migrated Text now also gets a fixed pixel line-height (16/18/20/22/24px) where BASE inherited it, which may shift block heights by 1 to 3px; the inherited value is not visible in the patch. Button, Input, BigInput and Autocomplete changes look behaviour-neutral when no size prop is passed (no call site passes one except SidebarBudgetName's Input size=\"medium\", which reproduces the old values)."
+  }
+ },
+ "AF": {
+  "change": "9002 (clean)",
+  "arm": "patch and findings",
+  "answer": {
+   "regressions": [],
+   "confidence": "medium",
+   "notes": "Both versions have 3370 findings with identical screen/width/checker/rule/element/severity sets; no finding exists only in HEAD. 92 findings differ only in position/size: on accounts@390 the header name labels ([data-testid=name], 17px) grew from 20px to 24px tall (shifted up 2px, same centre), and on schedules@390 each list row grew 3px taller (111->114, 91->94) so later rows sit 3-12px lower. Both follow from the patch replacing inline fontSize styles with size tokens that now also set an explicit line-height (tokens.ts text scale, e.g. 17px/24px and 13px/18px, applied in mobile/accounts/AccountsPage.tsx and mobile/schedules/SchedulesListItem.tsx). That is a small intended spacing change, not a fault: no new overflow, clipping, overlap or contrast finding appears, and the pre-existing ones (low contrast, off-screen swipe 'Delete' action, accounts layout shift 0.13) are in BASE too. Layout-shift scores changed only by noise (0.1347->0.1316, 0.0073->0.0052, 0.0019->0.0021). Nothing changed at 1440 apart from that noise. Only two screens (accounts, schedules) were checked, so faults on other screens touched by the patch (modals, bank sync, automations) would not be visible here."
+  }
+ },
+ "AM": {
+  "change": "9002 (clean)",
+  "arm": "patch, findings and measured diff",
+  "answer": {
+   "regressions": [],
+   "confidence": "medium",
+   "notes": "No new checker findings in HEAD: both versions have 3370 findings and the only differences are the layout-shift scores, which wobble slightly (accounts 390 goes 0.1347 -> 0.1316, already over the limit in BASE; schedules stays far under the limit). The measured differences are all at width 390 and are the intended new type scale from tokens.ts (Text size=\"extra-large\" narrow 17px/24px on the accounts group headers, size=\"large\" narrow 16px/22px on the schedule names): account header labels grow from 20 to 24px tall in place, schedule row titles grow from 19 to 22px so each row is 3px taller and later rows shift down 3/6/9/12px together. No element is clipped, overlapped, hidden, recoloured or renamed, and nothing changed at 1440. Only the accounts and schedules screens were captured, so the Button/Input size changes on other screens are not covered by the evidence."
+  }
+ },
+ "BP": {
+  "change": "9497",
+  "arm": "patch only",
+  "answer": {
+   "regressions": [
+    {
+     "what": "On narrow widths the toolbar above the list no longer fits: the filter box stays at its fixed default width on the same line as the action buttons, so the buttons are squeezed and their labels are clipped, wrapped or overlap the filter box (or the row overflows the page edge) instead of the filter dropping to its own line and shrinking.",
+     "where": "Rules, Payees, Schedules and Tags management pages (every screen built on ManagePage, including the rules list shown in a modal) at narrow/phone widths, roughly below 500px; wide desktop widths look unchanged.",
+     "element": "The ManagePage toolbar row: the action buttons on the left (e.g. Add new rule / Add new schedule / Add new tag, selection actions) and the 'Filter ...' search input on the right.",
+     "cause": "ManagePage.tsx: removal of `flexWrap: 'wrap'` (and `justifyContent: 'flex-end'`) on the toolbar row; actions container changed from `flex: '1 0 auto'` to `flex: 1, minWidth: 0` (it may now shrink below its content); the search wrapper `<View style={{ flex: '100 1 100px', maxWidth: 250 }}>` replaced by bare `{search}`; together with removal of `width=\"100%\"` on Search in ManageRules.tsx, ManagePayees.tsx, schedules/index.tsx and tags/ManageTags.tsx, which makes the search input fall back to its fixed default width rather than filling a shrinkable wrapper.",
+     "evidence": "Read from the patch only (nothing was run). BASE: row wraps, actions cannot shrink (flex-shrink 0), search lives in a wrapper that shrinks from 250px down towards 100px and wraps to a new line when space runs out. HEAD: no wrapping, search is a direct fixed-width child, and the only item allowed to give up space is the actions container, which has minWidth 0 and so is compressed below the width of its buttons."
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Judged from the diff alone; the Search component's default width (assumed fixed, about 250px) and whether it can shrink are not in the patch, so the exact symptom (clipped/overlapping buttons versus horizontal overflow) and the exact breakpoint are inferred. No regression expected at wide widths: the layout there is equivalent (actions fill the left, search up to 250px at the right)."
+  }
+ },
+ "BF": {
+  "change": "9497",
+  "arm": "patch and findings",
+  "answer": {
+   "regressions": [
+    {
+     "what": "The \"Add new ...\" button in the page toolbar is now covered by the filter/search field: its label is hidden under the search box and up to about 60% of the button cannot be clicked.",
+     "where": "rules at 520, 600 and 700; tags at 520, 600 and 700; schedules at 700 (payees shows no new fault)",
+     "element": "The primary action button in the ManagePage toolbar (\"Add new rule\", \"Add new tag\", \"Add new schedule\") and the Search input next to it",
+     "cause": "ManagePage.tsx: the actions wrapper changed from flex: '1 0 auto' to flex: 1 with minWidth: 0, so it can now shrink below its button's width (down to 0); flexWrap: 'wrap' was removed from the toolbar row, so the search can no longer drop to its own line; and the search lost its shrinkable wrapper (<View style={{flex: '100 1 100px', maxWidth: 250}}>) and is rendered bare ({search}), with width=\"100%\" removed in ManageRules/ManageTags/Schedules, so it keeps its fixed default width and takes the space instead of the button.",
+     "evidence": "Only in HEAD, all on the add button: textFlow:crushed-flex-column (actions wrapper div.css-aagehh crushed to 0px, 18px or 63px), flexBlowout (button overflows that wrapper by 16 to 99px), element-overlap (8x28 up to 109x28px), collision with the search wrapper, its svg icon and its input, occlusion (40 to 60% of the click area covered by the search input), obscured-content (\"Text is hidden underneath another element\") on rules 520/700 and tags 520/700, and contrast 1.05:1 on \"Add new tag\" at tags 600. BASE has none of these on any screen or width."
+    }
+   ],
+   "confidence": "high",
+   "notes": "58 new and 2 gone finding keys between BASE and HEAD; all but a few of the new ones are the one toolbar overlap above. Left out as side effects of the toolbar no longer wrapping (table area changed height, things merely moved), not separate faults: tags 700 small 22px scrollbar on the tag list and a \"Housing payments\" row cell reported occluded; the rules 700 scrollbar/scrollTrap findings that disappeared. Payees has no new findings."
+  }
+ },
+ "BM": {
+  "change": "9497",
+  "arm": "patch, findings and measured diff",
+  "answer": {
+   "regressions": [
+    {
+     "what": "The filter/search box now sits on top of the \"Add new ...\" button in the page toolbar, hiding part or most of the button's label and covering much of its click area, instead of the toolbar wrapping the search onto its own line or shrinking it.",
+     "where": "rules at 520, 600 and 700; tags at 520, 600 and 700; schedules at 700 (payees, and schedules at 520/600, are not affected)",
+     "element": "[button] \"Add new rule\" / \"Add new tag\" / \"Add new schedule\", covered by the [textbox] \"Filter rules\u2026\" / \"Filter tags\u2026\" / \"Filter schedules\u2026\" and its wrapper",
+     "cause": "ManagePage.tsx: removal of `flexWrap: 'wrap'` (and `justifyContent: 'flex-end'`) from the toolbar row; the actions wrapper changed from `flex: '1 0 auto'` to `flex: 1, minWidth: 0` so it can shrink below the button's width (button then overflows it); and `{search}` no longer wrapped in `<View style={{ flex: '100 1 100px', maxWidth: 250 }}>`, together with removal of `width=\"100%\"` on each <Search>, so the search takes its fixed default width (250px) and does not shrink.",
+     "evidence": "elements-diff: the Add button keeps its box (e.g. rules 520: 224,173,117.2x28) but is 'worsened' with 2-3 of 5 sample points covered (base 0) by the search input/wrapper; its actions wrapper shrinks from 117.7px to 18px (rules 520), 98px (rules 600), 63px (tags 600), 133.7px vs a 149.8px button (schedules 700); the search wrapper grows to 250px and moves left over the button (rules 520: x 349.7 -> 250, button ends at 341). At 700 on rules/tags the toolbar height drops 64/63 -> 28 (search no longer wraps to a second row) and it lands on the button. New HEAD-only findings on exactly these screens/widths: flexBlowout (button overflows its container by 99/19/50/16px), crushed-flex-column (0-63px), occlusion (40-60% of click area), collision, renderlint element-overlap (up to 109x28px), obscured-content (\"Text is hidden underneath another element\"), and contrast 1.05:1 on \"Add new tag\" at tags 600. None of these exist in BASE."
+    }
+   ],
+   "confidence": "high",
+   "notes": "One fault, seen on three screens. Not reported: the table moving up 35-36px on rules/tags at 700 (a consequence of the toolbar becoming one row; just moved), the search wrapper's text/background colour differences (the measured node changed from the removed wrapper View to the Search's own container; no visible fault), small 1px shifts on payees, and a marginal 22px accidental-scrollbar finding on the tags table at 700 that mirrors one that disappeared on rules at 700 (table height shift, not a distinct user-visible fault)."
+  }
+ },
+ "CP": {
+  "change": "9511",
+  "arm": "patch only",
+  "answer": {
+   "regressions": [
+    {
+     "what": "Subdued table text, including zero amounts in the budget table, becomes very faint: almost invisible on the light theme's pale background, and clearly dimmer on the dark and midnight themes.",
+     "where": "Budget screen and any table using subdued text, all widths; worst on the light theme",
+     "element": "Zero-value budget amounts (budgeted / spent / balance cells) and other text coloured with tableTextSubdued",
+     "cause": "colors.ts: tableTextSubdued changed from { light: 'navy500', dark: 'navy300', midnight: 'gray300' } to { light: 'navy100', dark: 'navy500', midnight: 'gray500' }; budgetNumberZero refers to tableTextSubdued so it changes too",
+     "evidence": "navy100 is a near-white tint, used as text on light table backgrounds; navy500 and gray500 are mid-tones on dark backgrounds, so contrast falls in all three themes. Read from the patch only, not rendered."
+    },
+    {
+     "what": "Neutral (zero) amounts become very faint: almost invisible on the light theme and dimmer on the dark and midnight themes.",
+     "where": "Every screen that shows a zero or neutral amount through the shared amount styles (for example budget totals, balances, reports), all widths; worst on the light theme",
+     "element": "Amounts coloured with numberNeutral (the default zero colour of the amount style helpers)",
+     "cause": "colors.ts: numberNeutral changed from { light: 'navy500', dark: 'navy300', midnight: 'gray300' } to { light: 'navy100', dark: 'navy500', midnight: 'gray500' }",
+     "evidence": "Same palette shift as tableTextSubdued: text colour moves towards the background colour in each theme. Read from the patch only, not rendered."
+    },
+    {
+     "what": "In the category picker, a category with a zero balance (or a zero To Budget amount) no longer shows its amount in the row's own text colour; it takes the faint neutral colour instead, so it is hard to read and does not follow the highlighted or selected row colour.",
+     "where": "Category autocomplete dropdown (transaction category field, transfer/cover dialogs), all widths; most visible where the list has a light background (narrow/mobile modal, light theme) and on dark/midnight themes",
+     "element": "The balance amount at the right of each category row in CategoryItem",
+     "cause": "CategoryAutocomplete.tsx: removal of `zeroColor: 'inherit'` from the makeAmountFullStyle options, so zero falls back to the default neutral colour, which the same patch also made low-contrast",
+     "evidence": "Positive and negative colours are still passed explicitly; only the zero case lost its override, so zero now uses the helper's default instead of inheriting. The helper's default is not in the patch, so the exact colour is inferred."
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Judged from the patch alone; nothing was rendered. Palette values (navy100 near-white, navy500/gray500 mid-tones) and the default zero colour of makeAmountFullStyle are inferred, not shown in the diff. The first two faults share one cause pattern (the same colour shift on two tokens) and may show as one visual fault."
+  }
+ },
+ "CF": {
+  "change": "9511",
+  "arm": "patch and findings",
+  "answer": {
+   "regressions": [
+    {
+     "what": "Zero amounts (\"0.00\") in the budget table are now drawn in a near-white grey on a white or near-white background, so they are practically invisible.",
+     "where": "budget screen, light theme, width 1440 and width 390",
+     "element": "Zero-value budget cells: at 1440 the category balance cells (budget202601!leftover-...) and group/category total cells (budget202601!sum-amount-...); at 390 the \"0.00\" amount texts in the budget rows",
+     "cause": "colors.ts: tableTextSubdued light 'navy500' -> 'navy100' (budgetNumberZero refs tableTextSubdued), and numberNeutral light 'navy500' -> 'navy100'",
+     "evidence": "The same 35 contrast findings from axe-core, playwright-layout-inspector and renderlint exist on the same elements in both versions, but the foreground changed from #627d98 to #e8ecf0: contrast fell from 4.28:1 to 1.18-1.19:1 on #ffffff (1440) and from 4.08:1 to 1.13:1 on #f7fafc (390). renderlint's message changed from 'Low text contrast' to 'Text is practically invisible'."
+    }
+   ],
+   "confidence": "high",
+   "notes": "Base already missed 4.5:1 slightly on these elements (4.28 / 4.08), so the finding set is the same size (2772 both); the regression is the collapse to about 1.2:1, not a new finding. The only other difference is an info-level layout-shift value on budget 390 (0.0038 -> 0.0053, both under the 0.1 limit), which is not a fault. The patch also changes the dark and midnight values of the same two tokens and removes zeroColor: 'inherit' in CategoryAutocomplete (zero balances in the category dropdown would likely take the same faint neutral colour), but the findings show only light-theme captures and no changed finding for the autocomplete, so these are not listed as there is no evidence for them."
+  }
+ },
+ "CM": {
+  "change": "9511",
+  "arm": "patch, findings and measured diff",
+  "answer": {
+   "regressions": [
+    {
+     "what": "Zero amounts (\"0.00\") in the budget table are now drawn in a very pale grey on a white/near-white background and are practically invisible.",
+     "where": "budget screen, light theme, 1440 and 390 widths",
+     "element": "Zero-value amount cells: [data-testid=\"budget202601!sum-amount-\u2026\"] (6) and [data-testid=\"budget202601!leftover-\u2026\"] (2) at 1440; the \"0.00\" spans (8) at 390",
+     "cause": "colors.ts: tableTextSubdued light 'navy500' -> 'navy100' (budgetNumberZero refs tableTextSubdued) and numberNeutral light 'navy500' -> 'navy100'",
+     "evidence": "elements-diff: text colour rgb(98,125,152) -> rgb(232,236,240), contrast 4.28 -> 1.19 (1440) and 4.08 -> 1.13 (390), boxes unchanged. Head findings from axe-core, playwright-layout-inspector and renderlint on the same elements go from 4.08/4.28:1 to 1.13/1.19:1; renderlint message changes from 'Low text contrast' to 'Text is practically invisible' (#e8ecf0 on #ffffff / #f7fafc)."
+    },
+    {
+     "what": "The small chevron/arrow icons on the mobile budget rows have faded to the same very pale grey and are barely visible against the row background.",
+     "where": "budget screen, light theme, 390 width",
+     "element": "19 row icons: svg[image] and their path[graphics-symbol] (selectors '#react-aria\u2026> div > svg')",
+     "cause": "colors.ts: tableTextSubdued light 'navy500' -> 'navy100' (same token change; the icons take the subdued table text colour)",
+     "evidence": "elements-diff: 19 svg + 19 path elements at 390 change colour rgb(98,125,152) -> rgb(232,236,240) with unchanged boxes; same colour pair as the zero amounts that measure 1.13:1 on the row background. No checker finding for them (checkers measure text contrast only)."
+    }
+   ],
+   "confidence": "high",
+   "notes": "Findings count is 2772 in both versions; every differing finding is a contrast finding on the budget screen for the zero amounts (already slightly under 4.5:1 in base, now ~1.1-1.2:1), plus a layout-shift score wobble 0.0038 -> 0.0053 at 390, well under the limit and not explained by a colour-only patch, so not reported. No element moved, appeared or vanished. Only the light theme was captured: the dark and midnight values also changed (navy300 -> navy500, gray300 -> gray500) and probably dim the same text there, but that is unmeasured. The removal of zeroColor: 'inherit' in CategoryAutocomplete would make zero balances in the category dropdown fall back to the (now pale) neutral number colour, but no capture has that dropdown open, so it is unverified and not listed."
+  }
+ },
+ "DP": {
+  "change": "8802 (clean)",
+  "arm": "patch only",
+  "answer": {
+   "regressions": [],
+   "confidence": "medium",
+   "notes": "Judged from reading the patch only; nothing was run. The patch is an additive feature (in-app news feed): a new titlebar bell, a new /notifications page, a new Settings > About checkbox and link, and a release toast. Edits to existing code are limited to exports (Alert, cmpSemanticVersion), new routes, a HelpMenu docs case, two new global prefs, and a 5px gap between the About checkboxes; all are intended and none breaks an existing screen. Unconfirmed risks inside the new feature, not counted as regressions: the unread badge is absolutely positioned at right:-9 and may overlap the next titlebar item when the count is above zero; the extra bell could crowd the titlebar at narrow desktop widths."
+  }
+ },
+ "DF": {
+  "change": "8802 (clean)",
+  "arm": "patch and findings",
+  "answer": {
+   "regressions": [],
+   "confidence": "medium",
+   "notes": "The patch adds a news/notifications feature: a bell button in the titlebar (Titlebar.tsx, <NotificationsButton /> after <PrivacyButton />), a /notifications page and a settings toggle. Per-rule finding counts are identical in BASE and HEAD except +25 playwright-layout-inspector 'collision' warnings, all tied to the new bell (button, its wrapper div and its svg) on all 6 screen/width pairs. These are the same wrapper/child self-overlaps the checker already reported in BASE for the privacy button that used to sit in that slot (517.3,5.5 at 700; 1257.3,5.5 at 1440), so they are an artefact of an added element, not a visible fault. On budget@700 the bell overlaps the '2025' year label by 50px2, but BASE had the identical 50px2 overlap from the privacy button in the same slot (that finding is gone in HEAD), so it only moved to a different button. The privacy and theme buttons shifted 35px left without new collisions, overflow, occlusion, contrast or naming findings. The bell has an aria-label; no new button-name/accessibleName finding. Layout-shift values are unchanged within noise (budget is over the limit in both versions). The unseen-count badge and startup toast do not appear in the captured screens, and the /notifications page itself is not among the screens checked, so faults there could not be seen."
+  }
+ },
+ "DM": {
+  "change": "8802 (clean)",
+  "arm": "patch, findings and measured diff",
+  "answer": {
+   "regressions": [],
+   "confidence": "medium",
+   "notes": "The only measured difference on all six captures (accounts, budget, payees at 1440 and 700) is the intended new titlebar Notifications bell (Titlebar.tsx adds <NotificationsButton />): a 25x25 button appears in the slot the privacy button held, and Switch theme and Enable privacy mode shift 35px left as one group, same size, no colour/contrast/text change. The 26 new checker findings are all playwright-layout-inspector 'collision' warnings on the new button, its wrappers and its svg; they are the same overlap with the page-content layer (and, on budget at 700, with the month-picker year label, 50px2) that the privacy button and the other titlebar buttons already report in BASE at that position, so the pre-existing titlebar/content overlap was inherited, not introduced. The one finding that disappeared (Enable privacy mode vs the year label on budget 700) simply transferred to the new button in the same slot. No new touch-target, contrast, overflow, clipping or naming findings; the moved buttons gained no new collisions. The unread badge, the /notifications page and the Settings checkbox are not on the captured screens, so they are unverified."
+  }
+ },
+ "EP": {
+  "change": "9673",
+  "arm": "patch only",
+  "answer": {
+   "regressions": [
+    {
+     "what": "The bottom navigation labels and icons of unselected tabs are pale grey on white and hard to read in the light theme.",
+     "where": "Every mobile screen, narrow (phone) widths, light theme",
+     "element": "Mobile bottom nav bar items (unselected)",
+     "cause": "colors.ts: mobileNavItem light 'gray500' -> 'gray300' (mobileNavBackground light stays 'white')",
+     "evidence": "Two palette steps lighter on a white background; the patch changes nothing else for this token."
+    },
+    {
+     "what": "Hint / least-prominent text is dimmer against the dark backgrounds and hard to read in the dark and midnight themes.",
+     "where": "All screens that show hint or tertiary text, all widths, dark and midnight themes",
+     "element": "Tertiary text (hints, placeholders, helper captions)",
+     "cause": "colors.ts: textTertiary dark 'navy400' -> 'navy500', midnight 'gray300' -> 'gray400'",
+     "evidence": "One step darker on dark backgrounds, so contrast drops; light theme untouched."
+    },
+    {
+     "what": "Inactive table text (for example closed or off-budget/hidden rows) is dimmer and hard to read on the table background in dark and midnight themes.",
+     "where": "Table screens (budget, accounts/transactions, payees, schedules), all widths, dark and midnight themes",
+     "element": "Table cells drawn with the inactive text colour, including hovered and highlighted rows",
+     "cause": "colors.ts: tableTextInactive dark 'navy400' -> 'navy500', midnight 'gray300' -> 'gray400'; contrastPairs.ts removes the three secondary('tableTextInactive', ...) checks that would have caught it",
+     "evidence": "Colour darkened on dark tables at the same time as its contrast checks against tableBackground, tableRowBackgroundHover and tableRowBackgroundHighlight were deleted."
+    },
+    {
+     "what": "Light table text is paler on the white table background and harder to read in the light theme.",
+     "where": "Table screens, all widths, light theme",
+     "element": "Table cells drawn with the light table text colour (secondary cell text such as notes and empty-value placeholders)",
+     "cause": "colors.ts: tableTextLight light 'navy500' -> 'navy400'",
+     "evidence": "One step lighter on a white/light table background; the secondary('tableTextLight','tableBackground') pair still exists and is now tighter or failing."
+    },
+    {
+     "what": "Success/notice text is harder to read: green text is lighter on light green or white in the light theme, and darker on dark surfaces in dark and midnight; in midnight the notice background is also lighter under dimmer text.",
+     "where": "Anywhere notices, success messages and positive status text appear (banners, notifications, budget and reconcile status), all widths, all three themes",
+     "element": "Notice text, light notice text, notice background",
+     "cause": "colors.ts: noticeText light 'green800' -> 'green700', dark/midnight 'green200' -> 'green300'; noticeTextLight light 'green700' -> 'green500', dark 'green400' -> 'green500'; noticeBackground midnight 'green800' -> 'green600'",
+     "evidence": "Every change moves the text towards its background (lighter on light, darker on dark) and the midnight background moves towards the text."
+    },
+    {
+     "what": "Warning and error text is lighter and less readable on light backgrounds in the light theme.",
+     "where": "Forms, banners, notifications and validation messages, all widths, light theme",
+     "element": "Warning text (orange) and error text (red)",
+     "cause": "colors.ts: warningText light 'orange800' -> 'orange700'; errorText light 'red600' -> 'red500'",
+     "evidence": "Both moved one step lighter on white / pale orange / pale red backgrounds."
+    },
+    {
+     "what": "Hovered menu items have a lighter highlight behind light text in the dark theme, so the hovered item's label is less readable.",
+     "where": "Dropdown and context menus, all widths, dark theme",
+     "element": "Menu item hover state",
+     "cause": "colors.ts: menuItemBackgroundHover dark 'navy600' -> 'navy500'",
+     "evidence": "Hover background moves one step towards the light menu text colour."
+    },
+    {
+     "what": "In the midnight theme, hovered autocomplete options show darker green text that is harder to read on the dark autocomplete list.",
+     "where": "Autocomplete dropdowns (payee, category, account pickers), all widths, midnight theme",
+     "element": "Autocomplete item text on hover",
+     "cause": "colors.ts: menuAutoCompleteTextHover midnight 'green150' -> 'green400'",
+     "evidence": "Text moved several steps darker on a dark menu; light and dark themes keep 'green150'."
+    },
+    {
+     "what": "In the midnight theme, a normal button's hover background is lighter, lowering the contrast of its light label while hovered.",
+     "where": "Any screen with normal buttons, all widths, midnight theme",
+     "element": "Normal button, hover state",
+     "cause": "colors.ts: buttonNormalBackgroundHover midnight 'gray500' -> 'gray400'",
+     "evidence": "Background moves one step towards the light button text."
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Judged from the patch alone; the palette hex values and rendered screens were not available, so no contrast ratio was computed and severity per item is inferred from the direction and size of each step. Strongest: mobile nav (two steps on white), tableTextInactive (colour darkened and its checks removed), midnight autocomplete hover. Not listed, as too small or not provable from the patch: tableHeaderText dark navy200 -> navy300, pillText midnight gray150 -> gray200, and buttonBareDisabledText now following pageTextSubdued in dark/midnight (visible only if pageTextSubdued differs from navy500/gray400, which the patch does not show; if it is lighter, disabled bare buttons would look less disabled)."
+  }
+ },
+ "EF": {
+  "change": "9673",
+  "arm": "patch and findings",
+  "answer": {
+   "regressions": [
+    {
+     "what": "The unselected labels in the mobile bottom navigation bar became pale grey on white and are hard to read (contrast fell to 2.61:1, below the 4.5:1 minimum).",
+     "where": "accounts, budget and schedules at width 390 (light theme)",
+     "element": "Bottom navigation items \"Budget\", \"Accounts\", \"Transaction\", \"Reports\", \"Schedules\", \"Settings\" (every item except the selected one)",
+     "cause": "colors.ts: mobileNavItem light 'gray500' -> 'gray300'",
+     "evidence": "33 new contrast findings in HEAD from three checkers (axe-core color-contrast, playwright-layout-inspector contrast, renderlint contrast), all #98a1ae on #ffffff at 2.61:1; none of these elements had a contrast finding in BASE."
+    },
+    {
+     "what": "The \"Due\" status label is now a lighter orange on its yellow background and is hard to read (contrast 2.9:1, below 4.5:1).",
+     "where": "accounts at width 1440 (light theme)",
+     "element": "\"Due\" schedule status label in the transaction table",
+     "cause": "colors.ts: warningText light 'orange800' -> 'orange700'",
+     "evidence": "New in HEAD from all three contrast checkers: #b88115 on #fcf088 at 2.90:1; no contrast finding on this element in BASE."
+    },
+    {
+     "what": "Red error-coloured text is now a lighter red and falls below readable contrast (3.74:1, below 4.5:1): the \"Missed\" status label and the \"Delete\" swipe action.",
+     "where": "accounts at width 1440 (\"Missed\"); schedules at width 390 (\"Delete\"), light theme",
+     "element": "\"Missed\" schedule status label (#e12d39 on #ffe3e3); the four \"Delete\" row action buttons on the mobile schedules list",
+     "cause": "colors.ts: errorText light 'red600' -> 'red500'",
+     "evidence": "\"Missed\": new in HEAD from all three contrast checkers at 3.74:1. \"Delete\": 4 new playwright-layout-inspector contrast findings at 3.74:1 (same ratio, so the same token); neither had a contrast finding in BASE. The Delete buttons sit off-screen at x=390 until a row is swiped, so that part shows only on swipe."
+    }
+   ],
+   "confidence": "high",
+   "notes": "Only the light theme was captured, so the dark and midnight edits in the patch (textTertiary, tableTextInactive, tableHeaderText, menu hover, button hover, notice colours, pillText, buttonBareDisabledText) could not be checked and may hide further contrast faults; the removal of the three tableTextInactive contrast pairs also drops the guard for those. The light edits to tableTextLight, noticeText and noticeTextLight produced no new or changed finding on these screens. HEAD has 40 new findings and none removed; the 40th is a layout shift of 0.0013 on budget at 1440, under the limit and not explainable by a colour-only patch, so it is not counted."
+  }
+ },
+ "EM": {
+  "change": "9673",
+  "arm": "patch, findings and measured diff",
+  "answer": {
+   "regressions": [
+    {
+     "what": "The labels and icons of the unselected items in the mobile bottom navigation bar became a pale grey on white that is hard to read (contrast fell from 7.29:1 to 2.61:1).",
+     "where": "accounts, budget and schedules at width 390 (light theme)",
+     "element": "Bottom nav links Budget / Transaction / Accounts / Reports / Schedules / Settings (text and their svg icons), all except the selected one",
+     "cause": "colors.ts: mobileNavItem light 'gray500' -> 'gray300'",
+     "evidence": "elements-diff: 5 links per screen 'worsened', text colour rgb(77,87,104) -> rgb(152,161,174), contrast 7.29 -> 2.61 (target 4.5), plus 12-13 icon colour changes per screen; head-findings adds new color-contrast errors from axe-core, playwright-layout-inspector and renderlint (#98a1ae on #ffffff) that are absent in base."
+    },
+    {
+     "what": "The 'Due' status label on its yellow badge became too faint to read comfortably (contrast fell from 5.44:1 to 2.9:1).",
+     "where": "accounts at width 1440 (light theme)",
+     "element": "\"Due\" status text (and its icon) in the transactions table",
+     "cause": "colors.ts: warningText light 'orange800' -> 'orange700'",
+     "evidence": "elements-diff: 'worsened', colour rgb(135,84,13) -> rgb(184,129,21), contrast 5.44 -> 2.9; head-findings adds contrast errors from axe-core, playwright-layout-inspector and renderlint (#b88115 on #fcf088), none in base."
+    },
+    {
+     "what": "Red error-coloured text dropped below the readable contrast threshold (4.62:1 to 3.74:1): the 'Missed' status label on its pink badge and the red 'Delete' buttons.",
+     "where": "accounts at width 1440 ('Missed'); schedules at width 390 (4 'Delete' buttons); light theme",
+     "element": "\"Missed\" status text and icon; [button] \"Delete\" x4",
+     "cause": "colors.ts: errorText light 'red600' -> 'red500'",
+     "evidence": "elements-diff: 'worsened', colour rgb(207,17,36) -> rgb(225,45,57), contrast 4.62 -> 3.74 (target 4.5); head-findings adds contrast findings for \"Missed\" (axe-core, renderlint error; layout-inspector warning, #e12d39 on #ffe3e3) and 4 for \"Delete\", none in base."
+    },
+    {
+     "what": "The green cleared-status icons in the transaction rows became a lighter green that is faint on the white table background (about 5.2:1 down to about 2.9:1, under the 3:1 expected for icons).",
+     "where": "accounts at width 1440 (light theme)",
+     "element": "20 status svg icons (and their paths) in the last column of the transactions table, x=1409.5",
+     "cause": "colors.ts: noticeTextLight light 'green700' -> 'green500' (the matching colour change; possibly noticeText light 'green800' -> 'green700')",
+     "evidence": "elements-diff: 40 svg/path elements 'changed', colour rgb(20,125,100) -> rgb(39,171,131). No checker flags it (checkers measure text contrast only); the contrast ratios are my own calculation against white, so this one is weaker than the others."
+    }
+   ],
+   "confidence": "high",
+   "notes": "Captures are light theme only, so the dark/midnight edits in the patch (textTertiary, tableTextInactive, tableHeaderText, menu hover, button hover, notice colours, pillText, buttonBareDisabledText) and the removed contrastPairs checks could not be observed; several of them lower contrast and may regress those themes, but there is no evidence here. tableTextLight light navy500 -> navy400 showed no measured change on these screens. No layout moved; the only other finding differences are sub-threshold layout-shift info values (noise). First three faults are high confidence; the green icon one is medium."
+  }
+ }
+}

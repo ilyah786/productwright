@@ -1,0 +1,31 @@
+{
+  "schema": "expect/0.1",
+  "summary": "A Notifications bell button is added to the title bar, opening a new Notifications page of release highlights and announcements.",
+  "changes": [
+    {
+      "id": "bell-appears",
+      "element": {
+        "testId": "notifications-button"
+      },
+      "change": "appears",
+      "screens": [
+        "budget",
+        "accounts",
+        "payees"
+      ],
+      "widths": [
+        700,
+        1440
+      ]
+    },
+    {
+      "id": "bell-contents-appear",
+      "pattern": {
+        "within": {
+          "testId": "notifications-button"
+        }
+      },
+      "change": "appears"
+    }
+  ]
+}

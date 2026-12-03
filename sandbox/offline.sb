@@ -1,0 +1,8 @@
+(version 1)
+(allow default)
+; macOS sandbox profile for a run that must not reach the network.
+; Nothing may leave this machine: local addresses only, and no name lookups (the resolver would send the query out).
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote unix-socket))
+(deny network-outbound (remote unix-socket (path-literal "/private/var/run/mDNSResponder")))

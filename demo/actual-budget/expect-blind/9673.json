@@ -1,0 +1,67 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Theme text colours that missed the contrast targets are darkened: on the light theme the mobile nav labels, light table text, and error, warning and notice text; nothing but colour changes.",
+  "changes": [
+    {
+      "id": "mobile-nav-labels-colour",
+      "pattern": {
+        "within": {
+          "role": "navigation"
+        }
+      },
+      "change": "colour",
+      "widths": [
+        390
+      ]
+    },
+    {
+      "id": "mobile-nav-labels-contrast",
+      "pattern": {
+        "within": {
+          "role": "navigation"
+        }
+      },
+      "change": "contrast",
+      "direction": "better",
+      "widths": [
+        390
+      ]
+    },
+    {
+      "id": "table-text-light",
+      "pattern": {
+        "to": "rgb(98, 125, 152)"
+      },
+      "change": "colour"
+    },
+    {
+      "id": "error-text",
+      "pattern": {
+        "from": "rgb(225, 45, 57)",
+        "to": "rgb(207, 17, 36)"
+      },
+      "change": "colour"
+    },
+    {
+      "id": "warning-text",
+      "pattern": {
+        "to": "rgb(135, 84, 13)"
+      },
+      "change": "colour"
+    },
+    {
+      "id": "notice-text-light",
+      "pattern": {
+        "to": "rgb(20, 125, 100)"
+      },
+      "change": "colour"
+    },
+    {
+      "id": "notice-text",
+      "pattern": {
+        "from": "rgb(20, 125, 100)"
+      },
+      "change": "colour"
+    }
+  ]
+}

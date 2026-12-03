@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "expect/0.1",
+  "title": "Expect: what the author says the change should do",
+  "type": "object",
+  "required": [
+    "schema",
+    "summary",
+    "changes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "expect/0.1"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence: the intended change."
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "change"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "element": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "A product element named in the workspace."
+              },
+              {
+                "$ref": "#/$defs/matcher"
+              }
+            ]
+          },
+          "change": {
+            "enum": [
+              "box",
+              "place",
+              "size",
+              "colour",
+              "contrast",
+              "text",
+              "name",
+              "role",
+              "visibility",
+              "appears",
+              "goes"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "better",
+              "worse"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "atLeast": {
+            "type": "number"
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "admin",
+                "ios",
+                "android",
+                "desktop"
+              ]
+            }
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "widths": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "themes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "light",
+                "dark"
+              ]
+            }
+          },
+          "pattern": {
+            "type": "object",
+            "description": "Names many elements at once: every element inside a region (within), and/or every element whose asked measure goes from one value to another (from, to, written as verify prints them). Use instead of element.",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "within": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "description": "A product element named in the workspace."
+                  },
+                  {
+                    "$ref": "#/$defs/matcher"
+                  }
+                ]
+              },
+              "from": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "to": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "element"
+            ]
+          },
+          {
+            "required": [
+              "pattern"
+            ]
+          }
+        ]
+      }
+    },
+    "accept": {
+      "type": "array",
+      "description": "New checker errors the author accepts. A line applies only to an error on an element the change was meant to affect (one an expectation names, or one it moves). An accepted error is reported, never hidden. A line that accepts nothing is a gap.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "element",
+          "reason",
+          "screens"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "type": "string",
+            "description": "<checker>/<rule id>, as printed with the error."
+          },
+          "element": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "A product element named in the workspace."
+              },
+              {
+                "$ref": "#/$defs/matcher"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "description": "Why this error is intended."
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "widths": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many errors this line may accept on one capture. Default 1."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "matcher": {
+      "type": "object",
+      "description": "How to find an element on one client. Every field given must agree.",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "testId": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameContains": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "textContains": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "selectorContains": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

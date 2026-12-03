@@ -1,0 +1,11 @@
+{
+ "failsAlone": [
+  "axe-core/aria-prohibited-attr",
+  "axe-core/color-contrast",
+  "playwright-layout-inspector/contrast",
+  "record-rules/layout-shift",
+  "renderlint/contrast",
+  "renderlint/invisible-content"
+ ],
+ "basis": "Rules with no error on any fixed page of the test set and at least one failure caught by an error, runs: case, grid. Written by a scoring script that is not in this repository yet."
+}

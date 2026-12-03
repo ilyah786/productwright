@@ -1,0 +1,2349 @@
+{
+ "9497": {
+  "pullRequest": 9497,
+  "kind": "fix",
+  "before": "7aec2de0ff903f921f6de4435085f99fb0df4c1d",
+  "after": "2ee836c222104854e0dedb904f940f4a4aca4a22",
+  "screens": [
+   "payees",
+   "rules",
+   "schedules",
+   "tags"
+  ],
+  "widths": [
+   520,
+   600,
+   700
+  ],
+  "beforeRun": {
+   "findings": 7268,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "afterRun": {
+   "findings": 7212,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "forwards": {
+   "pass": false,
+   "newErrors": 1,
+   "worsenedElements": 0,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 42,
+     "moved": 359,
+     "worsened": 0,
+     "appeared": 15,
+     "gone": 0
+    }
+   },
+   "newErrorList": [
+    {
+     "screen": "rules",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "scrollTrap",
+     "element": "\"date is Every month on the 12th and amou\"",
+     "message": "Nested scroll container (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ryykz3:nth-of-type(2) > div.css-1srnzzr:nth-of-type(2) > di"
+    }
+   ]
+  },
+  "reversed": {
+   "pass": false,
+   "newErrors": 30,
+   "worsenedElements": 7,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 35,
+     "moved": 359,
+     "worsened": 7,
+     "appeared": 0,
+     "gone": 15
+    }
+   },
+   "newErrorList": [
+    {
+     "screen": "rules",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "flexBlowout",
+     "element": "\"Add new rule\"",
+     "message": "Child element #react-aria1532709419-_r_13_ is blowing out flex container div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > di"
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:crushed-flex-column",
+     "element": "\"Add new rule\"",
+     "message": "Flex column <div> (div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-aagehh) is crushed to 18px widt"
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "occlusion",
+     "element": "\"Add new rule\"",
+     "message": "Element <button> (#react-aria1532709419-_r_13_) has 60% of its interactive click area occluded by <input> (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > di"
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"Add new rule\"",
+     "message": "Element (#react-aria1532709419-_r_13_) collides with (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-1pc0tw7:nth-o"
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new rule\"",
+     "message": "Element overlaps a neighbouring element by 91\u00d728px."
+    },
+    {
+     "screen": "rules",
+     "width": 520,
+     "checker": "renderlint",
+     "rule": "obscured-content",
+     "element": "\"Add new rule\"",
+     "message": "Text is hidden underneath another element."
+    },
+    {
+     "screen": "rules",
+     "width": 600,
+     "checker": "playwright-layout-inspector",
+     "rule": "flexBlowout",
+     "element": "\"Add new rule\"",
+     "message": "Child element #react-aria1532709419-_r_13_ is blowing out flex container div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > di"
+    },
+    {
+     "screen": "rules",
+     "width": 600,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new rule\"",
+     "message": "Element overlaps a neighbouring element by 11\u00d728px."
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:crushed-flex-column",
+     "element": "\"Add new rule\"",
+     "message": "Flex column <div> (div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-aagehh) is crushed to 0px width"
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "occlusion",
+     "element": "\"Add new rule\"",
+     "message": "Element <button> (#react-aria1532709419-_r_13_) has 60% of its interactive click area occluded by <input> (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > di"
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"Add new rule\"",
+     "message": "Element (#react-aria1532709419-_r_13_) collides with (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-1pc0tw7:nth-o"
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new rule\"",
+     "message": "Element overlaps a neighbouring element by 109\u00d728px."
+    },
+    {
+     "screen": "rules",
+     "width": 700,
+     "checker": "renderlint",
+     "rule": "obscured-content",
+     "element": "\"Add new rule\"",
+     "message": "Text is hidden underneath another element."
+    },
+    {
+     "screen": "schedules",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "flexBlowout",
+     "element": "\"Add new schedule\"",
+     "message": "Child element #react-aria1532709419-_r_13_ is blowing out flex container div.css-xggax0:nth-of-type(4) > div.css-1rybgrk:nth-of-type(2) > div.css-dys202 > div.c"
+    },
+    {
+     "screen": "schedules",
+     "width": 700,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new schedule\"",
+     "message": "Element overlaps a neighbouring element by 8\u00d728px."
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:crushed-flex-column",
+     "element": "\"Add new tag\"",
+     "message": "Flex column <div> (div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-aagehh) is crushed to 0px width"
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "occlusion",
+     "element": "\"Add new tag\"",
+     "message": "Element <button> (#react-aria1532709419-_r_r_) has 60% of its interactive click area occluded by <input> (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div"
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"Add new tag\"",
+     "message": "Element (#react-aria1532709419-_r_r_) collides with (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-1pc0tw7:nth-of"
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new tag\"",
+     "message": "Element overlaps a neighbouring element by 105\u00d728px."
+    },
+    {
+     "screen": "tags",
+     "width": 520,
+     "checker": "renderlint",
+     "rule": "obscured-content",
+     "element": "\"Add new tag\"",
+     "message": "Text is hidden underneath another element."
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "checker": "playwright-layout-inspector",
+     "rule": "flexBlowout",
+     "element": "\"Add new tag\"",
+     "message": "Child element #react-aria1532709419-_r_r_ is blowing out flex container div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div"
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:crushed-flex-column",
+     "element": "\"Add new tag\"",
+     "message": "Flex column <div> (div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-aagehh) is crushed to 63px widt"
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"Add new tag\"",
+     "message": "Element (#react-aria1532709419-_r_r_) collides with (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-1pc0tw7:nth-of"
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new tag\"",
+     "message": "Element overlaps a neighbouring element by 42\u00d728px."
+    },
+    {
+     "screen": "tags",
+     "width": 600,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Add new tag\"",
+     "message": "Text is practically invisible: 1.05:1, needs 4.5:1 \u2014 #ffffff on a non-uniform background (\u2248#f7fafc)."
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:crushed-flex-column",
+     "element": "\"Add new tag\"",
+     "message": "Flex column <div> (div.css-gs2qxo > div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-aagehh) is crushed to 0px width"
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "occlusion",
+     "element": "\"Add new tag\"",
+     "message": "Element <button> (#react-aria1532709419-_r_r_) has 60% of its interactive click area occluded by <input> (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div"
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"Add new tag\"",
+     "message": "Element (#react-aria1532709419-_r_r_) collides with (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ivvhlj > div.css-1pc0tw7:nth-of"
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "checker": "renderlint",
+     "rule": "element-overlap",
+     "element": "\"Add new tag\"",
+     "message": "Element overlaps a neighbouring element by 105\u00d728px."
+    },
+    {
+     "screen": "tags",
+     "width": 700,
+     "checker": "renderlint",
+     "rule": "obscured-content",
+     "element": "\"Add new tag\"",
+     "message": "Text is hidden underneath another element."
+    }
+   ]
+  },
+  "verify": {
+   "pass": false,
+   "web": {
+    "pass": false,
+    "checked": true,
+    "asAsked": 7,
+    "consequences": 376,
+    "sideEffects": 33,
+    "sideEffectErrors": 0,
+    "notApplied": 0,
+    "newErrors": 1
+   },
+   "expectations": [
+    {
+     "id": "add-button-uncovered",
+     "result": "as-asked",
+     "why": "the visibility change shows on 7 of 9 capture(s) looked at"
+    }
+   ]
+  }
+ },
+ "9511": {
+  "pullRequest": 9511,
+  "kind": "fix",
+  "before": "1ed7b593335aa441a71e4699d5b5a87aefb3a26e",
+  "after": "abe5200d25938a877ebfa95d9d93d1f068dff8dd",
+  "screens": [
+   "budget"
+  ],
+  "widths": [
+   390,
+   1440
+  ],
+  "beforeRun": {
+   "findings": 2772,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "afterRun": {
+   "findings": 2772,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "forwards": {
+   "pass": true,
+   "newErrors": 0,
+   "worsenedElements": 0,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 54,
+     "moved": 0,
+     "worsened": 0,
+     "appeared": 0,
+     "gone": 0
+    }
+   },
+   "newErrorList": []
+  },
+  "reversed": {
+   "pass": false,
+   "newErrors": 35,
+   "worsenedElements": 16,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 38,
+     "moved": 0,
+     "worsened": 16,
+     "appeared": 0,
+     "gone": 0
+    }
+   },
+   "newErrorList": [
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"0.00\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.13 (foreground color: #e8ecf0, background color: #f7fafc, font size: 9.0pt (12px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"0.00\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.13 (foreground color: #e8ecf0, background color: #f7fafc, font size: 9.0pt (12px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"0.00\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.13 (foreground color: #e8ecf0, background color: #f7fafc, font size: 9.0pt (12px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"0.00\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.13 (foreground color: #e8ecf0, background color: #f7fafc, font size: 9.0pt (12px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Contrast 1.13:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Text is practically invisible: 1.13:1, needs 4.5:1 \u2014 #e8ecf0 on #f7fafc."
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Text is practically invisible: 1.13:1, needs 4.5:1 \u2014 #e8ecf0 on #f7fafc."
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"0.00\"",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.18 (foreground color: #e8ecf0, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-bf164b20-5a69-477f-9f3f-23eeef57ee75\"]",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.18 (foreground color: #e8ecf0, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-40890847-b689-4040-a2c0-cb712ae958a3\"]",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.18 (foreground color: #e8ecf0, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "[data-testid=\"budget202601!leftover-e458c206-c82b-4e83-9b4f-bd9c53447e71\"]",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.18 (foreground color: #e8ecf0, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-96706cc2-61a7-484c-93a1-f7a4d1c0a61f\"]",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.18 (foreground color: #e8ecf0, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "[data-testid=\"budget202601!leftover-8ebca3d6-dd9c-4ff1-ac41-2023fbd19cb4\"]",
+     "message": "Fix any of the following: Element has insufficient color contrast of 1.18 (foreground color: #e8ecf0, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!leftover-e458c206-c82b-4e83-9b4f-bd9c53447e71\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!leftover-8ebca3d6-dd9c-4ff1-ac41-2023fbd19cb4\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-14a71f93-d972-46be-a266-e4ff94a7c968\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-b5599513-e7a4-4fa0-b018-a203c424040a\"]",
+     "message": "Contrast 1.19:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-bf164b20-5a69-477f-9f3f-23eeef57ee75\"]",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-40890847-b689-4040-a2c0-cb712ae958a3\"]",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!leftover-e458c206-c82b-4e83-9b4f-bd9c53447e71\"]",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!sum-amount-96706cc2-61a7-484c-93a1-f7a4d1c0a61f\"]",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "[data-testid=\"budget202601!leftover-8ebca3d6-dd9c-4ff1-ac41-2023fbd19cb4\"]",
+     "message": "Text is practically invisible: 1.19:1, needs 4.5:1 \u2014 #e8ecf0 on #ffffff."
+    }
+   ]
+  },
+  "verify": {
+   "pass": true,
+   "web": {
+    "pass": true,
+    "checked": true,
+    "asAsked": 16,
+    "consequences": 38,
+    "sideEffects": 0,
+    "sideEffectErrors": 0,
+    "notApplied": 0,
+    "newErrors": 0
+   },
+   "expectations": [
+    {
+     "id": "zero-amounts-contrast",
+     "result": "as-asked",
+     "why": "the contrast change shows on 2 of 2 capture(s) looked at"
+    }
+   ]
+  }
+ },
+ "9673": {
+  "pullRequest": 9673,
+  "kind": "fix",
+  "before": "51c4df37a8ae6951b881c7b25122daca7bb8391f",
+  "after": "44befd287d7e765ff0ea874f865a8c6cd60319ba",
+  "screens": [
+   "budget",
+   "accounts",
+   "schedules"
+  ],
+  "widths": [
+   390,
+   1440
+  ],
+  "beforeRun": {
+   "findings": 6140,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "afterRun": {
+   "findings": 6100,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "forwards": {
+   "pass": true,
+   "newErrors": 0,
+   "worsenedElements": 0,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 102,
+     "moved": 0,
+     "worsened": 0,
+     "appeared": 0,
+     "gone": 0
+    }
+   },
+   "newErrorList": []
+  },
+  "reversed": {
+   "pass": false,
+   "newErrors": 34,
+   "worsenedElements": 21,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 81,
+     "moved": 0,
+     "worsened": 21,
+     "appeared": 0,
+     "gone": 0
+    }
+   },
+   "newErrorList": [
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Budget\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Transaction\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Budget\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Transaction\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Reports\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Schedules\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Settings\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Budget\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "accounts",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Transaction\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Transaction\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Accounts\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Transaction\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Accounts\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Reports\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Schedules\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Settings\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Transaction\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "budget",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Accounts\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Budget\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Transaction\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Accounts\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Budget\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Transaction\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Accounts\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Reports\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Settings\"",
+     "message": "Contrast 2.61:1, needs 4.5:1"
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Budget\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Transaction\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "schedules",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Accounts\"",
+     "message": "Low text contrast: 2.61:1, needs 4.5:1 \u2014 #98a1ae on #ffffff."
+    },
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Due\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 2.9 (foreground color: #b88115, background color: #fcf088, font size: 9.8pt (13px), font we"
+    },
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Missed\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 3.74 (foreground color: #e12d39, background color: #ffe3e3, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "checker": "playwright-layout-inspector",
+     "rule": "contrast",
+     "element": "\"Due\"",
+     "message": "Contrast 2.9:1, needs 4.5:1"
+    },
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Due\"",
+     "message": "Low text contrast: 2.90:1, needs 4.5:1 \u2014 #b88115 on #fcf088."
+    },
+    {
+     "screen": "accounts",
+     "width": 1440,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Missed\"",
+     "message": "Low text contrast: 3.74:1, needs 4.5:1 \u2014 #e12d39 on #ffe3e3."
+    }
+   ]
+  },
+  "verify": {
+   "pass": true,
+   "web": {
+    "pass": true,
+    "checked": true,
+    "asAsked": 5,
+    "consequences": 53,
+    "sideEffects": 44,
+    "sideEffectErrors": 0,
+    "notApplied": 0,
+    "newErrors": 0
+   },
+   "expectations": [
+    {
+     "id": "status-due",
+     "result": "as-asked",
+     "why": "the contrast change shows on 1 of 1 capture(s) looked at"
+    },
+    {
+     "id": "status-missed",
+     "result": "as-asked",
+     "why": "the contrast change shows on 1 of 1 capture(s) looked at"
+    },
+    {
+     "id": "menu-labels",
+     "result": "as-asked",
+     "why": "the contrast change shows on 3 of 3 capture(s) looked at"
+    }
+   ]
+  }
+ },
+ "9002": {
+  "pullRequest": 9002,
+  "kind": "clean",
+  "before": "c72ce699b3f17850b647b9ab99c7d8d8bb00b1c7",
+  "after": "8e165c0eb6871f05177e0aa8589894c783ef122e",
+  "screens": [
+   "schedules",
+   "accounts"
+  ],
+  "widths": [
+   390,
+   1440
+  ],
+  "beforeRun": {
+   "findings": 3370,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "afterRun": {
+   "findings": 3370,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "forwards": {
+   "pass": true,
+   "newErrors": 0,
+   "worsenedElements": 0,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 44,
+     "moved": 73,
+     "worsened": 0,
+     "appeared": 0,
+     "gone": 0
+    }
+   },
+   "newErrorList": []
+  },
+  "verify": {
+   "pass": true,
+   "web": {
+    "pass": true,
+    "checked": true,
+    "asAsked": 2,
+    "consequences": 113,
+    "sideEffects": 2,
+    "sideEffectErrors": 0,
+    "notApplied": 0,
+    "newErrors": 0
+   },
+   "expectations": [
+    {
+     "id": "schedule-names",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    },
+    {
+     "id": "account-group-names",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    }
+   ]
+  }
+ },
+ "8802": {
+  "pullRequest": 8802,
+  "kind": "clean",
+  "before": "a7b797007ee755306a13d6dbd7abcaeeb5d0303f",
+  "after": "355206128c902f2e06997d943b079943d784f498",
+  "screens": [
+   "budget",
+   "accounts",
+   "payees"
+  ],
+  "widths": [
+   700,
+   1440
+  ],
+  "beforeRun": {
+   "findings": 10127,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "afterRun": {
+   "findings": 10152,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "forwards": {
+   "pass": true,
+   "newErrors": 0,
+   "worsenedElements": 0,
+   "goneControls": 0,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 6,
+     "moved": 48,
+     "worsened": 0,
+     "appeared": 30,
+     "gone": 0
+    }
+   },
+   "newErrorList": []
+  },
+  "verify": {
+   "pass": true,
+   "web": {
+    "pass": true,
+    "checked": true,
+    "asAsked": 6,
+    "consequences": 18,
+    "sideEffects": 60,
+    "sideEffectErrors": 0,
+    "notApplied": 0,
+    "newErrors": 0
+   },
+   "expectations": [
+    {
+     "id": "notifications-button",
+     "result": "as-asked",
+     "why": "the appears change shows on 6 of 6 capture(s) looked at"
+    }
+   ]
+  }
+ },
+ "9509": {
+  "pullRequest": 9509,
+  "kind": "clean, page replaced",
+  "before": "172e8ced945eaa18e018c0020328919c48a46305",
+  "after": "d05bd031fa6d6be2b60f9d47ca45c1dad9f27acf",
+  "screens": [
+   "tags"
+  ],
+  "widths": [
+   390
+  ],
+  "beforeRun": {
+   "findings": 527,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "afterRun": {
+   "findings": 450,
+   "gaps": 0,
+   "unseededWorkers": 0
+  },
+  "forwards": {
+   "pass": false,
+   "newErrors": 141,
+   "worsenedElements": 10,
+   "goneControls": 10,
+   "gaps": 0,
+   "elements": {
+    "web": {
+     "changed": 75,
+     "moved": 2,
+     "worsened": 10,
+     "appeared": 82,
+     "gone": 151
+    }
+   },
+   "newErrorList": [
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"#clothing\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 3.91 (foreground color: #ffffff, background color: #e64a19, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Apparel purchases\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Restaurants and takeout\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Unexpected expenses\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Movies, activities, fun\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Gifts given or received\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"#groceries\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.11 (foreground color: #ffffff, background color: #388e3c, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Kroger & Publix trips\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Home Depot, repairs, DIY\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Paychecks and deposits\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Healthcare expenses\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "axe-core",
+     "rule": "color-contrast",
+     "element": "\"Housing payments\"",
+     "message": "Fix any of the following: Element has insufficient color contrast of 4.28 (foreground color: #627d98, background color: #ffffff, font size: 9.8pt (13px), font w"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-90105e9a-a192-4309-9329-9ec512ff1933 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-90105e9a-a192-4309-9329-9ec512ff1933 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_e_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_g_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-726a8101-65f1-4fb8-8db5-7ca8862716dd > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-726a8101-65f1-4fb8-8db5-7ca8862716dd > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_n_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_p_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-3d989f5c-d677-48a5-9695-acfa21a02dbb > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-3d989f5c-d677-48a5-9695-acfa21a02dbb > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_10_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_12_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-7f8d857d-bba4-4eee-b762-23f67807675f > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-7f8d857d-bba4-4eee-b762-23f67807675f > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_19_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_1b_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-141f4193-e6b9-4032-9472-b76b494fe600 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-141f4193-e6b9-4032-9472-b76b494fe600 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_1i_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_1k_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-0af5cbc4-6d6e-407b-a44e-1900253e30e0 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-0af5cbc4-6d6e-407b-a44e-1900253e30e0 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_1r_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_1t_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-62256732-ac37-428c-b2aa-76c459f6ca8a > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-62256732-ac37-428c-b2aa-76c459f6ca8a > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_24_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_26_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-aab77f61-bf2d-4313-9d1c-e1338d44c92a > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-aab77f61-bf2d-4313-9d1c-e1338d44c92a > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_2d_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_2f_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-2ae843bb-5d4b-44ce-b949-905169188a20 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-2ae843bb-5d4b-44ce-b949-905169188a20 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_2m_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_2o_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_2v_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_31_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-bde0c3fb-1c74-4eeb-be14-f2f35bb18761 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-bde0c3fb-1c74-4eeb-be14-f2f35bb18761 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_38_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_3a_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-bb5df58f-ccd3-474b-9a3d-72f580b9aeaf > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-bb5df58f-ccd3-474b-9a3d-72f580b9aeaf > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_3h_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_3j_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-645f9364-4e5b-4973-a9bc-af6aa29ccbe8 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-645f9364-4e5b-4973-a9bc-af6aa29ccbe8 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_3q_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_3s_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-817c5328-0f70-4ca6-8d61-f5b4cb8ceba5 > div > div > div) has width 160px and extends 160px beyond viewport width (3"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Element <div> (div#react-aria1532709419-_r_8_-817c5328-0f70-4ca6-8d61-f5b4cb8ceba5 > div > div > div > div.css-15sghas) has width 160px and extends 160px beyond"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"View transactions\"",
+     "message": "Element <button> (#react-aria1532709419-_r_43_) has width 100px and extends 100px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "overflow",
+     "element": "\"Delete\"",
+     "message": "Element <button> (#react-aria1532709419-_r_45_) has width 60px and extends 160px beyond viewport width (390px)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-90105e9a-a192-4309-9329-9ec512ff1933 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-726a8101-65f1-4fb8-8db5-7ca8862716dd > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-3d989f5c-d677-48a5-9695-acfa21a02dbb > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-7f8d857d-bba4-4eee-b762-23f67807675f > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-141f4193-e6b9-4032-9472-b76b494fe600 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-0af5cbc4-6d6e-407b-a44e-1900253e30e0 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-62256732-ac37-428c-b2aa-76c459f6ca8a > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-aab77f61-bf2d-4313-9d1c-e1338d44c92a > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-2ae843bb-5d4b-44ce-b949-905169188a20 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-bde0c3fb-1c74-4eeb-be14-f2f35bb18761 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-bb5df58f-ccd3-474b-9a3d-72f580b9aeaf > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-645f9364-4e5b-4973-a9bc-af6aa29ccbe8 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "containerOverflow",
+     "element": "\"Transactions Delete\"",
+     "message": "Child <div> (div#react-aria1532709419-_r_8_-817c5328-0f70-4ca6-8d61-f5b4cb8ceba5 > div > div > div) of width 160px exceeds container <div> (#react-aria153270941"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "stickyOcclusion",
+     "element": "[row] \"#medical\"",
+     "message": "Fixed element div.css-3x8rgh > div.css-po31r8 > div.css-1o17an7 > div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) occludes interactive div "
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "stickyOcclusion",
+     "element": "\"#medical Healthcare expenses\"",
+     "message": "Fixed element div.css-3x8rgh > div.css-po31r8 > div.css-1o17an7 > div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) occludes interactive butt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "stickyOcclusion",
+     "element": "[row] \"#mortgage\"",
+     "message": "Fixed element div.css-3x8rgh > div.css-po31r8 > div.css-1o17an7 > div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) occludes interactive div "
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "stickyOcclusion",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Fixed element div.css-3x8rgh > div.css-po31r8 > div.css-1o17an7 > div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) occludes interactive butt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "stickyOcclusion",
+     "element": "[row] \"#online-shopping\"",
+     "message": "Fixed element div.css-3x8rgh > div.css-po31r8 > div.css-1o17an7 > div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) occludes interactive div "
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "stickyOcclusion",
+     "element": "\"#online-shopping Online store purchases\"",
+     "message": "Fixed element div.css-3x8rgh > div.css-po31r8 > div.css-1o17an7 > div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) occludes interactive butt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#clothing Apparel purchases\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_c_) has text \"#clothingApparel purchases\" that awkwardly wraps across 2 lines (trailing: \"Apparel purchase"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#dining-out Restaurants and takeout\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_l_) has text \"#dining-outRestaurants and takeout\" that awkwardly wraps across 2 lines (trailing: \"Restaura"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#emergency Unexpected expenses\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_u_) has text \"#emergencyUnexpected expenses\" that awkwardly wraps across 2 lines (trailing: \"Unexpected ex"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#entertainment Movies, activities, fun\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_17_) has text \"#entertainmentMovies, activities, fun\" that awkwardly wraps across 2 lines (trailing: \"Movi"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#gift Gifts given or received\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_1g_) has text \"#giftGifts given or received\" that awkwardly wraps across 2 lines (trailing: \"Gifts given o"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#groceries Kroger & Publix trips\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_1p_) has text \"#groceriesKroger & Publix trips\" that awkwardly wraps across 2 lines (trailing: \"Kroger & P"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#income Paychecks and deposits\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_2b_) has text \"#incomePaychecks and deposits\" that awkwardly wraps across 2 lines (trailing: \"Paychecks an"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#medical Healthcare expenses\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_2k_) has text \"#medicalHealthcare expenses\" that awkwardly wraps across 2 lines (trailing: \"Healthcare exp"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_2t_) has text \"#mortgageHousing payments\" that awkwardly wraps across 2 lines (trailing: \"Housing payments"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#online-shopping Online store purchases\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_36_) has text \"#online-shoppingOnline store purchases\" that awkwardly wraps across 2 lines (trailing: \"Onl"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#reimbursable Expenses to be paid back\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_3f_) has text \"#reimbursableExpenses to be paid back\" that awkwardly wraps across 2 lines (trailing: \"Expe"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#retirement 401k and IRA contributions\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_3o_) has text \"#retirement401k and IRA contributions\" that awkwardly wraps across 2 lines (trailing: \"401k"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "textFlow:broken-multiline-button",
+     "element": "\"#splurge Treat yourself purchases\"",
+     "message": "Interactive button <button> (#react-aria1532709419-_r_41_) has text \"#splurgeTreat yourself purchases\" that awkwardly wraps across 2 lines (trailing: \"Treat you"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "occlusion",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element <div> (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) has 100% of its interactive click area occluded by <a> (div.css-7x5lpk:nth-of-t"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "occlusion",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element <button> (#react-aria1532709419-_r_2t_) has 100% of its interactive click area occluded by <a> (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#medical\"",
+     "message": "Element (#react-aria1532709419-_r_8_-2ae843bb-5d4b-44ce-b949-905169188a20) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#medical\"",
+     "message": "Element (#react-aria1532709419-_r_8_-2ae843bb-5d4b-44ce-b949-905169188a20) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#medical\"",
+     "message": "Element (#react-aria1532709419-_r_8_-2ae843bb-5d4b-44ce-b949-905169188a20) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#medical Healthcare expenses\"",
+     "message": "Element (#react-aria1532709419-_r_2k_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#medical Healthcare expenses\"",
+     "message": "Element (#react-aria1532709419-_r_2k_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#medical Healthcare expenses\"",
+     "message": "Element (#react-aria1532709419-_r_2k_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#mortgage\"",
+     "message": "Element (#react-aria1532709419-_r_8_-c4a99cc1-0616-45a2-aa08-0ddbfaf6ccf5) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element (#react-aria1532709419-_r_2t_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element (#react-aria1532709419-_r_2t_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element (#react-aria1532709419-_r_2t_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element (#react-aria1532709419-_r_2t_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element (#react-aria1532709419-_r_2t_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#mortgage Housing payments\"",
+     "message": "Element (#react-aria1532709419-_r_2t_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#online-shopping\"",
+     "message": "Element (#react-aria1532709419-_r_8_-bde0c3fb-1c74-4eeb-be14-f2f35bb18761) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#online-shopping\"",
+     "message": "Element (#react-aria1532709419-_r_8_-bde0c3fb-1c74-4eeb-be14-f2f35bb18761) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "[row] \"#online-shopping\"",
+     "message": "Element (#react-aria1532709419-_r_8_-bde0c3fb-1c74-4eeb-be14-f2f35bb18761) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) >"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#online-shopping Online store purchases\"",
+     "message": "Element (#react-aria1532709419-_r_36_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#online-shopping Online store purchases\"",
+     "message": "Element (#react-aria1532709419-_r_36_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "collision",
+     "element": "\"#online-shopping Online store purchases\"",
+     "message": "Element (#react-aria1532709419-_r_36_) collides with (div.css-7x5lpk:nth-of-type(2) > div.css-19h58th > div:nth-of-type(2) > div.css-4128zz > div.css-1hobcyk:nt"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "playwright-layout-inspector",
+     "rule": "scrollTrap",
+     "element": "[grid] \"Tags\"",
+     "message": "Nested scroll container (#react-aria1532709419-_r_8_) occupies 87% of the viewport and traps mobile touch-scroll. Add 'overscroll-behavior: contain' and provide"
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"#clothing\"",
+     "message": "Low text contrast: 3.92:1, needs 4.5:1 \u2014 #ffffff on #e64a19."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Apparel purchases\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Restaurants and takeout\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Unexpected expenses\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Movies, activities, fun\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Gifts given or received\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"#groceries\"",
+     "message": "Low text contrast: 4.12:1, needs 4.5:1 \u2014 #ffffff on #388e3c."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Kroger & Publix trips\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Home Depot, repairs, DIY\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Paychecks and deposits\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Healthcare expenses\"",
+     "message": "Low text contrast: 4.24:1, needs 4.5:1 \u2014 #627d98 on a non-uniform background (\u2248#fefefe)."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"#mortgage\"",
+     "message": "Text is practically invisible: 1.00:1, needs 4.5:1 \u2014 #ffffff on #ffffff."
+    },
+    {
+     "screen": "tags",
+     "width": 390,
+     "checker": "renderlint",
+     "rule": "contrast",
+     "element": "\"Housing payments\"",
+     "message": "Low text contrast: 4.28:1, needs 4.5:1 \u2014 #627d98 on #ffffff."
+    }
+   ]
+  }
+ }
+}

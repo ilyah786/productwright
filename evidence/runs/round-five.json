@@ -1,0 +1,288 @@
+{
+ "note": "Round five, 3 December 2026. The saved runs of round three (no new browser run) verified again with the round-five rules as corrected after review 6: side effects grouped, pattern expectations, errors of fail-alone rules reported on a replaced screen. correctedAfterRuns: the expect files in demo/actual-budget/expect/, which their author corrected after reading run output. blind: the files in demo/actual-budget/expect-blind/, written from each change description and source diff by a session that saw no run output, and not edited.",
+ "correctedAfterRuns": {
+  "8802": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "notifications-button",
+     "result": "as-asked",
+     "why": "the appears change shows on 6 of 6 capture(s) looked at"
+    }
+   ],
+   "asAsked": 6,
+   "consequences": 12,
+   "sideEffects": 66,
+   "sideEffectGroups": 3,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9002": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "schedule-names",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    },
+    {
+     "id": "account-group-names",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    }
+   ],
+   "asAsked": 2,
+   "consequences": 73,
+   "sideEffects": 42,
+   "sideEffectGroups": 6,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9497": {
+   "pass": false,
+   "expectations": [
+    {
+     "id": "add-button-uncovered",
+     "result": "as-asked",
+     "why": "the visibility change shows on 7 of 9 capture(s) looked at"
+    },
+    {
+     "id": "list-shorter",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    }
+   ],
+   "asAsked": 8,
+   "consequences": 355,
+   "sideEffects": 53,
+   "sideEffectGroups": 31,
+   "sideEffectErrors": 0,
+   "newErrors": 1,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9511": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "zero-amounts-contrast",
+     "result": "as-asked",
+     "why": "the contrast change shows on 2 of 2 capture(s) looked at"
+    }
+   ],
+   "asAsked": 16,
+   "consequences": 0,
+   "sideEffects": 38,
+   "sideEffectGroups": 1,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9673": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "status-due",
+     "result": "as-asked",
+     "why": "the contrast change shows on 1 of 1 capture(s) looked at"
+    },
+    {
+     "id": "status-missed",
+     "result": "as-asked",
+     "why": "the contrast change shows on 1 of 1 capture(s) looked at"
+    },
+    {
+     "id": "menu-labels",
+     "result": "as-asked",
+     "why": "the contrast change shows on 3 of 3 capture(s) looked at"
+    }
+   ],
+   "asAsked": 5,
+   "consequences": 0,
+   "sideEffects": 97,
+   "sideEffectGroups": 6,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9497-accepted": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "add-button-uncovered",
+     "result": "as-asked",
+     "why": "the visibility change shows on 7 of 9 capture(s) looked at"
+    },
+    {
+     "id": "list-shorter",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    }
+   ],
+   "asAsked": 8,
+   "consequences": 355,
+   "sideEffects": 53,
+   "sideEffectGroups": 31,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 1,
+   "gaps": 0
+  }
+ },
+ "blind": {
+  "8802": {
+   "pass": false,
+   "expectations": [
+    {
+     "id": "bell-appears",
+     "result": "not-applied",
+     "why": "the element was not found on any capture looked at"
+    },
+    {
+     "id": "bell-contents-appear",
+     "result": "not-applied",
+     "why": "the element was not found on any capture looked at"
+    }
+   ],
+   "asAsked": 0,
+   "consequences": 0,
+   "sideEffects": 84,
+   "sideEffectGroups": 6,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9002": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "mobile-schedule-names-step-up",
+     "result": "as-asked",
+     "why": "the size change shows on 1 of 1 capture(s) looked at"
+    }
+   ],
+   "asAsked": 38,
+   "consequences": 73,
+   "sideEffects": 6,
+   "sideEffectGroups": 1,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9497": {
+   "pass": false,
+   "expectations": [
+    {
+     "id": "search-box-gives-way",
+     "result": "as-asked",
+     "why": "the box change shows on 9 of 12 capture(s) looked at"
+    },
+    {
+     "id": "add-button-uncovered",
+     "result": "as-asked",
+     "why": "the visibility change shows on 7 of 12 capture(s) looked at"
+    }
+   ],
+   "asAsked": 16,
+   "consequences": 359,
+   "sideEffects": 41,
+   "sideEffectGroups": 20,
+   "sideEffectErrors": 0,
+   "newErrors": 1,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9511": {
+   "pass": true,
+   "expectations": [
+    {
+     "id": "zero-amount-colour",
+     "result": "as-asked",
+     "why": "the colour change shows on 2 of 2 capture(s) looked at"
+    },
+    {
+     "id": "zero-amount-contrast",
+     "result": "as-asked",
+     "why": "the contrast change shows on 2 of 2 capture(s) looked at"
+    }
+   ],
+   "asAsked": 54,
+   "consequences": 0,
+   "sideEffects": 0,
+   "sideEffectGroups": 0,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  },
+  "9673": {
+   "pass": false,
+   "expectations": [
+    {
+     "id": "mobile-nav-labels-colour",
+     "result": "as-asked",
+     "why": "the colour change shows on 3 of 3 capture(s) looked at"
+    },
+    {
+     "id": "mobile-nav-labels-contrast",
+     "result": "as-asked",
+     "why": "the contrast change shows on 3 of 3 capture(s) looked at"
+    },
+    {
+     "id": "table-text-light",
+     "result": "not-applied",
+     "why": "the element was found, and its colour did not change"
+    },
+    {
+     "id": "error-text",
+     "result": "as-asked",
+     "why": "the colour change shows on 2 of 6 capture(s) looked at"
+    },
+    {
+     "id": "warning-text",
+     "result": "as-asked",
+     "why": "the colour change shows on 1 of 6 capture(s) looked at"
+    },
+    {
+     "id": "notice-text-light",
+     "result": "as-asked",
+     "why": "the colour change shows on 1 of 6 capture(s) looked at"
+    },
+    {
+     "id": "notice-text",
+     "result": "not-applied",
+     "why": "the element was found, and its colour did not change"
+    }
+   ],
+   "asAsked": 102,
+   "consequences": 0,
+   "sideEffects": 0,
+   "sideEffectGroups": 0,
+   "sideEffectErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0,
+   "gaps": 0
+  }
+ },
+ "replaced9509": {
+  "pass": false,
+  "gaps": 1,
+  "newErrors": 0,
+  "replacedErrors": 36,
+  "byRule": {
+   "axe-core/color-contrast": 15,
+   "playwright-layout-inspector/contrast": 5,
+   "renderlint/contrast": 16
+  },
+  "alreadyInBaseOnSameElement": 15,
+  "controlsGoneNotListed": 10
+ }
+}

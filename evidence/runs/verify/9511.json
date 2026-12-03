@@ -1,0 +1,859 @@
+{
+ "schema": "verify/0.1",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "summary": "Make zero and neutral amounts easier to read in all themes.",
+ "pass": true,
+ "strict": false,
+ "gaps": [],
+ "byClient": {
+  "web": {
+   "pass": true,
+   "checked": true,
+   "asAsked": 16,
+   "consequences": 0,
+   "sideEffects": 38,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0
+  }
+ },
+ "expectations": [
+  {
+   "id": "zero-amounts-contrast",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the contrast change shows on 2 of 2 capture(s) looked at",
+   "shownAt": [
+    "budget 1440x900-default-light",
+    "budget 390x844-default-light"
+   ],
+   "missingAt": []
+  }
+ ],
+ "differences": [
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+   "selector": "[data-testid=\"budget202601!sum-amount-6e7ad3d3-bed1-4dd2-9a9c-1c03d598d0bb\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!sum-amount-bf164b20-5a69-477f-9f3f-23eeef57ee75\"]",
+   "selector": "[data-testid=\"budget202601!sum-amount-bf164b20-5a69-477f-9f3f-23eeef57ee75\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!sum-amount-40890847-b689-4040-a2c0-cb712ae958a3\"]",
+   "selector": "[data-testid=\"budget202601!sum-amount-40890847-b689-4040-a2c0-cb712ae958a3\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!leftover-e458c206-c82b-4e83-9b4f-bd9c53447e71\"]",
+   "selector": "[data-testid=\"budget202601!leftover-e458c206-c82b-4e83-9b4f-bd9c53447e71\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!sum-amount-96706cc2-61a7-484c-93a1-f7a4d1c0a61f\"]",
+   "selector": "[data-testid=\"budget202601!sum-amount-96706cc2-61a7-484c-93a1-f7a4d1c0a61f\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!leftover-8ebca3d6-dd9c-4ff1-ac41-2023fbd19cb4\"]",
+   "selector": "[data-testid=\"budget202601!leftover-8ebca3d6-dd9c-4ff1-ac41-2023fbd19cb4\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!sum-amount-14a71f93-d972-46be-a266-e4ff94a7c968\"]",
+   "selector": "[data-testid=\"budget202601!sum-amount-14a71f93-d972-46be-a266-e4ff94a7c968\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[data-testid=\"budget202601!sum-amount-b5599513-e7a4-4fa0-b018-a203c424040a\"]",
+   "selector": "[data-testid=\"budget202601!sum-amount-b5599513-e7a4-4fa0-b018-a203c424040a\"]",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.19 -> 4.28, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_1f_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_1f_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_3c_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_3c_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_3q_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_3q_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_48_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_48_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_4m_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_4m_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_54_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_54_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_5i_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_5i_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_60_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_60_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_6e_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_6e_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_6i_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_1t_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_1t_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_6s_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_6s_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_70_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_7a_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_7a_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_7e_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_7o_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_7o_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_7u_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_86_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_86_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_8a_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_8k_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_8k_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_8q_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_11_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_11_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_29_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_29_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_2b_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_2j_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_2j_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "\"0.00\"",
+   "selector": "#react-aria1532709419-_r_2l_ > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers zero-amounts-contrast",
+   "expectation": "zero-amounts-contrast",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+    "contrast (text against its background): 1.13 -> 4.08, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_2t_ > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_2t_ > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "changes": [
+    "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
+   ]
+  }
+ ],
+ "sideEffectGroups": [
+  {
+   "client": "web",
+   "what": "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)",
+   "count": 38,
+   "size": 134,
+   "error": false,
+   "screens": [
+    "budget"
+   ],
+   "examples": [
+    {
+     "screen": "budget",
+     "at": "390x844-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "budget",
+     "at": "390x844-default-light",
+     "anchor": "path[graphics-symbol]"
+    },
+    {
+     "screen": "budget",
+     "at": "390x844-default-light",
+     "anchor": "svg[image]"
+    }
+   ]
+  }
+ ],
+ "replacedErrors": [],
+ "newErrors": [],
+ "acceptedErrors": []
+}

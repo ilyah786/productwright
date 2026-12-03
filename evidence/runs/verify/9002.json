@@ -1,0 +1,828 @@
+{
+ "schema": "verify/0.1",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "summary": "Give Button, Text and Input standard sizes: on narrow screens schedule names and account group names take the standard text size and line height.",
+ "pass": true,
+ "strict": false,
+ "gaps": [],
+ "byClient": {
+  "web": {
+   "pass": true,
+   "checked": true,
+   "asAsked": 2,
+   "consequences": 73,
+   "sideEffects": 42,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0
+  }
+ },
+ "expectations": [
+  {
+   "id": "schedule-names",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the size change shows on 1 of 1 capture(s) looked at",
+   "shownAt": [
+    "schedules 390x844-default-light"
+   ],
+   "missingAt": []
+  },
+  {
+   "id": "account-group-names",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the size change shows on 1 of 1 capture(s) looked at",
+   "shownAt": [
+    "accounts 390x844-default-light"
+   ],
+   "missingAt": []
+  }
+ ],
+ "differences": [
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_5_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 18,70,272.8,20 -> 18,68,272.8,24",
+   "changes": [
+    "box (place and size): 18,70,272.8,20 -> 18,68,272.8,24"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "\"All accounts\"",
+   "selector": "#react-aria1532709419-_r_5_ > div > span",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 18,70,98.4,20 -> 18,68,98.4,24",
+   "changes": [
+    "box (place and size): 18,70,98.4,20 -> 18,68,98.4,24"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_7_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 18,130,283.2,20 -> 18,128,283.2,24",
+   "changes": [
+    "box (place and size): 18,130,283.2,20 -> 18,128,283.2,24"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "\"On budget\"",
+   "selector": "#react-aria1532709419-_r_7_ > div > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers account-group-names",
+   "expectation": "account-group-names",
+   "changes": [
+    "box (place and size): 18,130,84.6,20 -> 18,128,84.6,24"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_f_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 18,435,272.8,20 -> 18,433,272.8,24",
+   "changes": [
+    "box (place and size): 18,435,272.8,20 -> 18,433,272.8,24"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "\"Off budget\"",
+   "selector": "#react-aria1532709419-_r_f_ > div > span",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 18,435,86.5,20 -> 18,433,86.5,24",
+   "changes": [
+    "box (place and size): 18,435,86.5,20 -> 18,433,86.5,24"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[grid] \"Schedules\"",
+   "selector": "#react-aria1532709419-_r_6_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 0,112,390,493 -> 0,112,390,505",
+   "changes": [
+    "box (size): 0,112,390,493 -> 0,112,390,505"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div[presentation]",
+   "selector": "#react-aria1532709419-_r_6_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 0,112,390,408 -> 0,112,390,420",
+   "changes": [
+    "box (size): 0,112,390,408 -> 0,112,390,420"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div[presentation]",
+   "selector": "#react-aria1532709419-_r_6_ > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 0,112,390,112 -> 0,112,390,115",
+   "changes": [
+    "box (size): 0,112,390,112 -> 0,112,390,115"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[row] \"Internet bill\"",
+   "selector": "#react-aria1532709419-_r_6_-19d241d2-57d0-4d18-b979-12a78a298afc",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 0,112,390,112 -> 0,112,390,115",
+   "changes": [
+    "box (size): 0,112,390,112 -> 0,112,390,115"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-19d241d2-57d0-4d18-b979-12a78a298afc > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 0,112,390,111 -> 0,112,390,114",
+   "changes": [
+    "box (size): 0,112,390,111 -> 0,112,390,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Internet bill Payee: Fast Internet Accou\"",
+   "selector": "#react-aria1532709419-_r_a_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 0,112,390,111 -> 0,112,390,114",
+   "changes": [
+    "box (size): 0,112,390,111 -> 0,112,390,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_a_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 16,128,358,79 -> 16,128,358,82",
+   "changes": [
+    "box (size): 16,128,358,79 -> 16,128,358,82"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_a_ > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 16,128,265.8,79 -> 16,128,265.8,82",
+   "changes": [
+    "box (size): 16,128,265.8,79 -> 16,128,265.8,82"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "\"Internet bill\"",
+   "selector": "#react-aria1532709419-_r_a_ > div > div:nth-of-type(1) > span",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers schedule-names",
+   "expectation": "schedule-names",
+   "changes": [
+    "box (size): 16,128,265.8,19 -> 16,128,265.8,22"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-19d241d2-57d0-4d18-b979-12a78a298afc > div > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 390,112,100,111 -> 390,112,100,114",
+   "changes": [
+    "box (size): 390,112,100,111 -> 390,112,100,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_c_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 390,112,100,111 -> 390,112,100,114",
+   "changes": [
+    "box (size): 390,112,100,111 -> 390,112,100,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div[presentation]",
+   "selector": "#react-aria1532709419-_r_6_ > div > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,224,390,112 -> 0,227,390,115",
+   "changes": [
+    "box (place and size): 0,224,390,112 -> 0,227,390,115"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[row] \"Phone bills\"",
+   "selector": "#react-aria1532709419-_r_6_-2e50077e-436c-44bd-b4d4-747da6c5f17d",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,224,390,112 -> 0,227,390,115",
+   "changes": [
+    "box (place and size): 0,224,390,112 -> 0,227,390,115"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-2e50077e-436c-44bd-b4d4-747da6c5f17d > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,224,390,111 -> 0,227,390,114",
+   "changes": [
+    "box (place and size): 0,224,390,111 -> 0,227,390,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Phone bills Payee: Dominion Power Accoun\"",
+   "selector": "#react-aria1532709419-_r_h_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,224,390,111 -> 0,227,390,114",
+   "changes": [
+    "box (place and size): 0,224,390,111 -> 0,227,390,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_h_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,240,358,79 -> 16,243,358,82",
+   "changes": [
+    "box (place and size): 16,240,358,79 -> 16,243,358,82"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_h_ > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,240,285.3,79 -> 16,243,285.3,82",
+   "changes": [
+    "box (place and size): 16,240,285.3,79 -> 16,243,285.3,82"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "\"Phone bills\"",
+   "selector": "#react-aria1532709419-_r_h_ > div > div:nth-of-type(1) > span",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,240,285.3,19 -> 16,243,285.3,22",
+   "changes": [
+    "box (place and size): 16,240,285.3,19 -> 16,243,285.3,22"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-2e50077e-436c-44bd-b4d4-747da6c5f17d > div > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 390,224,100,111 -> 390,227,100,114",
+   "changes": [
+    "box (place and size): 390,224,100,111 -> 390,227,100,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_j_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 390,224,100,111 -> 390,227,100,114",
+   "changes": [
+    "box (place and size): 390,224,100,111 -> 390,227,100,114"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div[presentation]",
+   "selector": "#react-aria1532709419-_r_6_ > div > div:nth-of-type(3)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,336,390,92 -> 0,342,390,95",
+   "changes": [
+    "box (place and size): 0,336,390,92 -> 0,342,390,95"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[row] \"Utilities\"",
+   "selector": "#react-aria1532709419-_r_6_-1ddde108-2799-4670-801d-608a9ed80647",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,336,390,92 -> 0,342,390,95",
+   "changes": [
+    "box (place and size): 0,336,390,92 -> 0,342,390,95"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-1ddde108-2799-4670-801d-608a9ed80647 > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,336,390,91 -> 0,342,390,94",
+   "changes": [
+    "box (place and size): 0,336,390,91 -> 0,342,390,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Utilities Payee: None Account: Bank of A\"",
+   "selector": "#react-aria1532709419-_r_o_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,336,390,91 -> 0,342,390,94",
+   "changes": [
+    "box (place and size): 0,336,390,91 -> 0,342,390,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_o_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,352,358,59 -> 16,358,358,62",
+   "changes": [
+    "box (place and size): 16,352,358,59 -> 16,358,358,62"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_o_ > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,352,247,59 -> 16,358,247,62",
+   "changes": [
+    "box (place and size): 16,352,247,59 -> 16,358,247,62"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "\"Utilities\"",
+   "selector": "#react-aria1532709419-_r_o_ > div > div:nth-of-type(1) > span",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,352,247,19 -> 16,358,247,22",
+   "changes": [
+    "box (place and size): 16,352,247,19 -> 16,358,247,22"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-1ddde108-2799-4670-801d-608a9ed80647 > div > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 390,336,100,91 -> 390,342,100,94",
+   "changes": [
+    "box (place and size): 390,336,100,91 -> 390,342,100,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_q_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 390,336,100,91 -> 390,342,100,94",
+   "changes": [
+    "box (place and size): 390,336,100,91 -> 390,342,100,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div[presentation]",
+   "selector": "#react-aria1532709419-_r_6_ > div > div:nth-of-type(4)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,428,390,92 -> 0,437,390,95",
+   "changes": [
+    "box (place and size): 0,428,390,92 -> 0,437,390,95"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[row] \"Wedding\"",
+   "selector": "#react-aria1532709419-_r_6_-1edde4ea-f937-46a7-ba11-417ef6a9c79d",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,428,390,92 -> 0,437,390,95",
+   "changes": [
+    "box (place and size): 0,428,390,92 -> 0,437,390,95"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-1edde4ea-f937-46a7-ba11-417ef6a9c79d > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,428,390,91 -> 0,437,390,94",
+   "changes": [
+    "box (place and size): 0,428,390,91 -> 0,437,390,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Wedding Payee: None Account: None Amount\"",
+   "selector": "#react-aria1532709419-_r_v_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 0,428,390,91 -> 0,437,390,94",
+   "changes": [
+    "box (place and size): 0,428,390,91 -> 0,437,390,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_v_ > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,444,358,59 -> 16,453,358,62",
+   "changes": [
+    "box (place and size): 16,444,358,59 -> 16,453,358,62"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_v_ > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,444,244.6,59 -> 16,453,244.6,62",
+   "changes": [
+    "box (place and size): 16,444,244.6,59 -> 16,453,244.6,62"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "\"Wedding\"",
+   "selector": "#react-aria1532709419-_r_v_ > div > div:nth-of-type(1) > span",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 16,444,244.6,19 -> 16,453,244.6,22",
+   "changes": [
+    "box (place and size): 16,444,244.6,19 -> 16,453,244.6,22"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "div",
+   "selector": "#react-aria1532709419-_r_6_-1edde4ea-f937-46a7-ba11-417ef6a9c79d > div > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 390,428,100,91 -> 390,437,100,94",
+   "changes": [
+    "box (place and size): 390,428,100,91 -> 390,437,100,94"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_11_",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 390,428,100,91 -> 390,437,100,94",
+   "changes": [
+    "box (place and size): 390,428,100,91 -> 390,437,100,94"
+   ]
+  }
+ ],
+ "sideEffectGroups": [
+  {
+   "client": "web",
+   "what": "box: size +0,+12 px",
+   "count": 2,
+   "size": 12,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[grid] \"Schedules\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div[presentation]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,+9 px, size +0,+3 px",
+   "count": 9,
+   "size": 9,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div[presentation]"
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[row] \"Wedding\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,+6 px, size +0,+3 px",
+   "count": 9,
+   "size": 6,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div[presentation]"
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[row] \"Utilities\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,-2 px, size +0,+4 px",
+   "count": 5,
+   "size": 4,
+   "error": false,
+   "screens": [
+    "accounts"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "\"All accounts\""
+    },
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,+3 px, size +0,+3 px",
+   "count": 9,
+   "size": 3,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div[presentation]"
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[row] \"Phone bills\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +0,+3 px",
+   "count": 8,
+   "size": 3,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div[presentation]"
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[row] \"Internet bill\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "div"
+    }
+   ]
+  }
+ ],
+ "replacedErrors": [],
+ "newErrors": [],
+ "acceptedErrors": []
+}

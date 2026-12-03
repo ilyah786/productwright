@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verify/0.1",
+  "title": "Verify: every difference between two runs, sorted against the stated intent",
+  "type": "object",
+  "required": [
+    "schema",
+    "tool",
+    "summary",
+    "pass",
+    "strict",
+    "gaps",
+    "byClient",
+    "expectations",
+    "differences",
+    "newErrors",
+    "acceptedErrors",
+    "sideEffectGroups",
+    "replacedErrors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "verify/0.1"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "boolean",
+      "description": "No gap, and every client passes."
+    },
+    "strict": {
+      "type": "boolean",
+      "description": "When true, any side effect fails, not only one that made something worse."
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "screen",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "screen": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "byClient": {
+      "type": "object",
+      "description": "One verdict per client. A client is never compared with another client.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "pass",
+          "checked",
+          "asAsked",
+          "consequences",
+          "sideEffects",
+          "sideEffectErrors",
+          "notApplied",
+          "newErrors",
+          "acceptedErrors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "pass": {
+            "type": "boolean"
+          },
+          "checked": {
+            "type": "boolean"
+          },
+          "asAsked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "consequences": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sideEffects": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sideEffectErrors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "notApplied": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "newErrors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "acceptedErrors": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "expectations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "client",
+          "result",
+          "why",
+          "shownAt",
+          "missingAt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "result": {
+            "enum": [
+              "as-asked",
+              "not-applied",
+              "not-checked"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "shownAt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missingAt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "description": "Moved elements that are consequences are counted in byClient and not listed.",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "at",
+          "anchor",
+          "selector",
+          "verdict",
+          "sort",
+          "error",
+          "why",
+          "changes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "selector": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "changed",
+              "moved",
+              "worsened",
+              "appeared",
+              "gone"
+            ]
+          },
+          "sort": {
+            "enum": [
+              "as-asked",
+              "consequence",
+              "side-effect"
+            ]
+          },
+          "error": {
+            "type": "boolean"
+          },
+          "why": {
+            "type": "string"
+          },
+          "expectation": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "newErrors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "at",
+          "rule",
+          "anchor",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "affects": {
+            "type": "string",
+            "description": "The expectation whose element, or consequence, this error is on."
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "acceptedErrors": {
+      "type": "array",
+      "description": "New errors the expect file accepts with an explicit line. They are reported and do not fail the run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "at",
+          "rule",
+          "anchor",
+          "message",
+          "affects",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "affects": {
+            "type": "string",
+            "description": "The expectation whose element, or consequence, this error is on."
+          },
+          "why": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "replacedErrors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "at",
+          "rule",
+          "anchor",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "affects": {
+            "type": "string",
+            "description": "The expectation whose element, or consequence, this error is on."
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sideEffectGroups": {
+      "type": "array",
+      "description": "Every side effect, grouped by what changed (same property, same before and after values; for a box the same change in place and size). Errors first, then by size of change.",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "what",
+          "count",
+          "size",
+          "error",
+          "screens",
+          "examples"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "what": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "size": {
+            "type": "number",
+            "description": "px for a box, largest channel difference for a colour, a fixed 300 when text, name or role changed."
+          },
+          "error": {
+            "type": "boolean"
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "screen",
+                "at",
+                "anchor"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "screen": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "anchor": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

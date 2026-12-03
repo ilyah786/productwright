@@ -1,0 +1,41 @@
+{
+ "schema": "workspace/0.1",
+ "repositories": [
+  {
+   "name": "web",
+   "path": "../web",
+   "client": "web",
+   "screens": "screens.json",
+   "baseUrl": "http://127.0.0.1:5173"
+  },
+  {
+   "name": "ios",
+   "path": "../ios",
+   "client": "ios"
+  },
+  {
+   "name": "android",
+   "path": "../android",
+   "client": "android"
+  }
+ ],
+ "elements": {
+  "add-button": {
+   "web": {
+    "role": "button",
+    "nameContains": "Add new"
+   },
+   "ios": {
+    "id": "addButton"
+   },
+   "android": {
+    "testId": "add_button"
+   }
+  },
+  "search-box": {
+   "web": {
+    "role": "searchbox"
+   }
+  }
+ }
+}

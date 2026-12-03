@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "diff/0.1",
+  "title": "Diff: what differs between two runs, element by element, on measured values",
+  "type": "object",
+  "required": [
+    "schema",
+    "tool",
+    "base",
+    "head",
+    "totals",
+    "notCompared",
+    "captures"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "diff/0.1"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "startedAt"
+      ],
+      "properties": {
+        "startedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "head": {
+      "type": "object",
+      "required": [
+        "startedAt"
+      ],
+      "properties": {
+        "startedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "description": "Element verdicts per client.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "changed",
+          "moved",
+          "worsened",
+          "appeared",
+          "gone"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "moved": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "worsened": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "appeared": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gone": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "notCompared": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "screen",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "screen": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "state",
+          "conditions",
+          "compared",
+          "counts",
+          "groups",
+          "elements"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ],
+            "description": "Which client of the product this is. Only web is built today."
+          },
+          "screen": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "object",
+            "required": [
+              "width",
+              "height",
+              "text",
+              "theme"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 200
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 200
+              },
+              "text": {
+                "enum": [
+                  "default",
+                  "largest"
+                ]
+              },
+              "theme": {
+                "enum": [
+                  "light",
+                  "dark"
+                ]
+              }
+            }
+          },
+          "compared": {
+            "type": "integer",
+            "description": "Elements found in both captures."
+          },
+          "counts": {
+            "type": "object",
+            "required": [
+              "changed",
+              "moved",
+              "worsened",
+              "appeared",
+              "gone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "changed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "moved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "worsened": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "appeared": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "gone": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "description": "Groups of elements that were displaced together by the same amount.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "dx",
+                "dy",
+                "elements"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "elements": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "elements": {
+            "type": "array",
+            "description": "Only elements that differ.",
+            "items": {
+              "type": "object",
+              "required": [
+                "verdict",
+                "anchor",
+                "selector",
+                "tag",
+                "box",
+                "changes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "verdict": {
+                  "enum": [
+                    "changed",
+                    "moved",
+                    "worsened",
+                    "appeared",
+                    "gone"
+                  ]
+                },
+                "anchor": {
+                  "type": "string",
+                  "description": "What the element is: its id or test id, else its role and name or text, else its tag."
+                },
+                "selector": {
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                },
+                "box": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "baseBox": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "group": {
+                  "type": "string"
+                },
+                "control": {
+                  "type": "boolean",
+                  "description": "On a gone element: it was interactive and had a name or text, and no element like it appeared elsewhere."
+                },
+                "changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "measure",
+                      "what",
+                      "base",
+                      "head",
+                      "direction"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "measure": {
+                        "enum": [
+                          "box",
+                          "colour",
+                          "contrast",
+                          "text",
+                          "name",
+                          "role",
+                          "visibility"
+                        ]
+                      },
+                      "what": {
+                        "type": "string"
+                      },
+                      "base": {
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "head": {
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "direction": {
+                        "enum": [
+                          "better",
+                          "worse",
+                          "neutral"
+                        ]
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "same": {
+            "type": "integer",
+            "description": "Texts and names found in both captures, in any order, each counted once."
+          },
+          "of": {
+            "type": "integer",
+            "description": "Elements with text or a name, in the capture that has fewer of them."
+          },
+          "matchRate": {
+            "type": "number",
+            "description": "same / of."
+          },
+          "replaced": {
+            "type": "boolean",
+            "description": "Both rates are under their limits: the screen was replaced. No element is listed, and the comparison reports a gap."
+          },
+          "pairedRate": {
+            "type": "number",
+            "description": "Elements paired with an element of the other capture, over the elements of the capture that has more."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "expect/0.1",
+  "summary": "Button, Text and Input gain standard size presets and existing text is moved onto them; the look is meant to stay the same, except that on phone widths 'large' text steps up from 15px to 16px, which makes the schedule names in the mobile schedules list slightly bigger.",
+  "changes": [
+    {
+      "id": "mobile-schedule-names-step-up",
+      "pattern": {
+        "within": {
+          "role": "grid"
+        }
+      },
+      "change": "size",
+      "screens": [
+        "schedules"
+      ],
+      "widths": [
+        390
+      ]
+    }
+  ]
+}

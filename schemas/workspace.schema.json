@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workspace/0.1",
+  "title": "Workspace: the repositories of one product, the client each one is, and the product's named elements",
+  "type": "object",
+  "required": [
+    "schema",
+    "repositories"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "workspace/0.1"
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "client"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "Folder of the repository, relative to the workspace file."
+          },
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screens": {
+            "type": "string",
+            "description": "Screen map of this repository."
+          },
+          "baseUrl": {
+            "type": "string",
+            "description": "Where its running copy answers (web clients)."
+          }
+        }
+      }
+    },
+    "elements": {
+      "type": "object",
+      "description": "A product element by name, and how to find it on each client.",
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "web": {
+            "$ref": "#/$defs/matcher"
+          },
+          "admin": {
+            "$ref": "#/$defs/matcher"
+          },
+          "ios": {
+            "$ref": "#/$defs/matcher"
+          },
+          "android": {
+            "$ref": "#/$defs/matcher"
+          },
+          "desktop": {
+            "$ref": "#/$defs/matcher"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "matcher": {
+      "type": "object",
+      "description": "How to find an element on one client. Every field given must agree.",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "testId": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameContains": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "textContains": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "selectorContains": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

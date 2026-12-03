@@ -1,0 +1,5 @@
+{
+  // paths with a "/*" inside a string must survive comment stripping
+  "compilerOptions": { "baseUrl": ".", "paths": { "#/*": ["./src/*"] } },
+  "include": ["src/**/*.ts"]
+}
