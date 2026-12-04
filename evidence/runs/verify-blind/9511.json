@@ -17,6 +17,7 @@
    "sideEffects": 0,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -31,7 +32,8 @@
     "budget 1440x900-default-light",
     "budget 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 73
   },
   {
    "id": "zero-amount-contrast",
@@ -42,7 +44,8 @@
     "budget 1440x900-default-light",
     "budget 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1103
   }
  ],
  "differences": [
@@ -871,6 +874,52 @@
    "changes": [
     "colour (text): rgb(232, 236, 240) -> rgb(98, 125, 152)"
    ]
+  }
+ ],
+ "tooBroad": [
+  {
+   "id": "all lines together",
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "matched": 374,
+   "of": 470,
+   "share": 0.796,
+   "lines": [
+    "zero-amount-colour",
+    "zero-amount-contrast"
+   ]
+  },
+  {
+   "id": "all lines together",
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "matched": 746,
+   "of": 985,
+   "share": 0.757,
+   "lines": [
+    "zero-amount-colour",
+    "zero-amount-contrast"
+   ]
+  },
+  {
+   "id": "zero-amount-contrast",
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "matched": 731,
+   "of": 985,
+   "share": 0.742
+  },
+  {
+   "id": "zero-amount-contrast",
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "matched": 372,
+   "of": 470,
+   "share": 0.791
   }
  ],
  "sideEffectGroups": [],

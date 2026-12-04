@@ -1,0 +1,8 @@
+{ "schema": "expect/0.1",
+  "summary": "On the rules, schedules and tags manage pages the filter box shrinks at narrow widths so it no longer covers the add button.",
+  "changes": [
+    { "id": "search-rules", "element": { "role": "textbox", "name": "Filter rules…" }, "change": "size", "screens": ["rules"] },
+    { "id": "search-schedules", "element": { "role": "textbox", "name": "Filter schedules…" }, "change": "size", "screens": ["schedules"] },
+    { "id": "search-tags", "element": { "role": "textbox", "name": "Filter tags…" }, "change": "size", "screens": ["tags"] },
+    { "id": "add-button-uncovered", "element": { "role": "button", "nameContains": "Add new" }, "change": "visibility", "direction": "better" }
+  ] }

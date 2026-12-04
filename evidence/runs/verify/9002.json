@@ -17,6 +17,7 @@
    "sideEffects": 42,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -30,7 +31,8 @@
    "shownAt": [
     "schedules 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1
   },
   {
    "id": "account-group-names",
@@ -40,7 +42,8 @@
    "shownAt": [
     "accounts 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1
   }
  ],
  "differences": [
@@ -663,6 +666,7 @@
    ]
   }
  ],
+ "tooBroad": [],
  "sideEffectGroups": [
   {
    "client": "web",

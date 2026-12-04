@@ -17,6 +17,7 @@
    "sideEffects": 84,
    "sideEffectErrors": 0,
    "notApplied": 2,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -35,7 +36,8 @@
     "budget 700x490-default-light",
     "payees 1440x900-default-light",
     "payees 700x490-default-light"
-   ]
+   ],
+   "matchedBefore": 0
   },
   {
    "id": "bell-contents-appear",
@@ -50,7 +52,8 @@
     "budget 700x490-default-light",
     "payees 1440x900-default-light",
     "payees 700x490-default-light"
-   ]
+   ],
+   "matchedBefore": 0
   }
  ],
  "differences": [
@@ -1171,6 +1174,7 @@
    "changes": []
   }
  ],
+ "tooBroad": [],
  "sideEffectGroups": [
   {
    "client": "web",

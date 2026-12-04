@@ -17,6 +17,7 @@
    "sideEffects": 97,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -30,7 +31,8 @@
    "shownAt": [
     "accounts 1440x900-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1
   },
   {
    "id": "status-missed",
@@ -40,7 +42,8 @@
    "shownAt": [
     "accounts 1440x900-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1
   },
   {
    "id": "menu-labels",
@@ -52,7 +55,8 @@
     "budget 390x844-default-light",
     "schedules 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 3
   }
  ],
  "differences": [
@@ -1511,6 +1515,7 @@
    ]
   }
  ],
+ "tooBroad": [],
  "sideEffectGroups": [
   {
    "client": "web",

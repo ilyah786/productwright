@@ -17,6 +17,7 @@
    "sideEffects": 53,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 1
   }
@@ -36,7 +37,8 @@
     "tags 600x420-default-light",
     "tags 700x490-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 9
   },
   {
    "id": "list-shorter",
@@ -46,7 +48,8 @@
    "shownAt": [
     "rules 700x490-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1
   }
  ],
  "differences": [
@@ -902,6 +905,31 @@
    "changes": [
     "box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470"
    ]
+  }
+ ],
+ "tooBroad": [
+  {
+   "id": "all lines together",
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "matched": 130,
+   "of": 386,
+   "share": 0.337,
+   "lines": [
+    "add-button-uncovered",
+    "list-shorter",
+    "accept 1 (playwright-layout-inspector/scrollTrap)"
+   ]
+  },
+  {
+   "id": "accept 1 (playwright-layout-inspector/scrollTrap)",
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "matched": 128,
+   "of": 388,
+   "share": 0.33
   }
  ],
  "sideEffectGroups": [

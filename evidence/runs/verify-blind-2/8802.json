@@ -1,0 +1,1272 @@
+{
+ "schema": "verify/0.1",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "summary": "A Notifications bell button appears in the title bar and opens a new Notifications page of release highlights and announcements.",
+ "pass": true,
+ "strict": false,
+ "gaps": [],
+ "byClient": {
+  "web": {
+   "pass": true,
+   "checked": true,
+   "asAsked": 6,
+   "consequences": 12,
+   "sideEffects": 66,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "expectationErrors": 0,
+   "newErrors": 0,
+   "acceptedErrors": 0
+  }
+ },
+ "expectations": [
+  {
+   "id": "notifications-bell",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the appears change shows on 6 of 6 capture(s) looked at",
+   "shownAt": [
+    "accounts 1440x900-default-light",
+    "accounts 700x490-default-light",
+    "budget 1440x900-default-light",
+    "budget 700x490-default-light",
+    "payees 1440x900-default-light",
+    "payees 700x490-default-light"
+   ],
+   "missingAt": [],
+   "matchedBefore": 6
+  }
+ ],
+ "differences": [
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 1224.3,5,205.7,26 -> 1189.3,5,240.7,26",
+   "changes": [
+    "box (place and size): 1224.3,5,205.7,26 -> 1189.3,5,240.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1224.3,6.5,23,23 -> 1189.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Switch theme\"",
+   "selector": "#react-aria1532709419-_r_c_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1224.3,6.5,23,23 -> 1189.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_c_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1229.3,11.5,13,13 -> 1194.3,11.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_c_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1230.4,13.1,10.8,10.3 -> 1195.4,13.1,10.8,10.3"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1257.3,5.5,25,25 -> 1222.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Enable privacy mode\"",
+   "selector": "#react-aria1532709419-_r_f_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1257.3,5.5,25,25 -> 1222.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_f_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1262.3,10.5,15,15 -> 1227.3,10.5,15,15"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_f_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1262.5,13.5,14.7,9 -> 1227.5,13.5,14.7,9"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Notifications\"",
+   "selector": "#react-aria1532709419-_r_i_",
+   "verdict": "appeared",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers notifications-bell",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_i_ > svg",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_i_ > svg > path",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 484.3,5,205.7,26 -> 449.3,5,240.7,26",
+   "changes": [
+    "box (place and size): 484.3,5,205.7,26 -> 449.3,5,240.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 484.3,6.5,23,23 -> 449.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Switch theme\"",
+   "selector": "#react-aria1532709419-_r_c_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 484.3,6.5,23,23 -> 449.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_c_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 489.3,11.5,13,13 -> 454.3,11.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_c_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 490.4,13.1,10.8,10.3 -> 455.4,13.1,10.8,10.3"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 517.3,5.5,25,25 -> 482.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Enable privacy mode\"",
+   "selector": "#react-aria1532709419-_r_f_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 517.3,5.5,25,25 -> 482.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_f_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 522.3,10.5,15,15 -> 487.3,10.5,15,15"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_f_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 522.5,13.5,14.7,9 -> 487.5,13.5,14.7,9"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Notifications\"",
+   "selector": "#react-aria1532709419-_r_i_",
+   "verdict": "appeared",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers notifications-bell",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_i_ > svg",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_i_ > svg > path",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 1224.3,5,205.7,26 -> 1189.3,5,240.7,26",
+   "changes": [
+    "box (place and size): 1224.3,5,205.7,26 -> 1189.3,5,240.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1224.3,6.5,23,23 -> 1189.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Switch theme\"",
+   "selector": "#react-aria1532709419-_r_k_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1224.3,6.5,23,23 -> 1189.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_k_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1229.3,11.5,13,13 -> 1194.3,11.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_k_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1230.4,13.1,10.8,10.3 -> 1195.4,13.1,10.8,10.3"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1257.3,5.5,25,25 -> 1222.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Enable privacy mode\"",
+   "selector": "#react-aria1532709419-_r_n_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1257.3,5.5,25,25 -> 1222.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_n_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1262.3,10.5,15,15 -> 1227.3,10.5,15,15"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_n_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1262.5,13.5,14.7,9 -> 1227.5,13.5,14.7,9"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Notifications\"",
+   "selector": "#react-aria1532709419-_r_q_",
+   "verdict": "appeared",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers notifications-bell",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_q_ > svg",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_q_ > svg > path",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 484.3,5,205.7,26 -> 449.3,5,240.7,26",
+   "changes": [
+    "box (place and size): 484.3,5,205.7,26 -> 449.3,5,240.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 484.3,6.5,23,23 -> 449.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Switch theme\"",
+   "selector": "#react-aria1532709419-_r_k_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 484.3,6.5,23,23 -> 449.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_k_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 489.3,11.5,13,13 -> 454.3,11.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_k_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 490.4,13.1,10.8,10.3 -> 455.4,13.1,10.8,10.3"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 517.3,5.5,25,25 -> 482.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Enable privacy mode\"",
+   "selector": "#react-aria1532709419-_r_n_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 517.3,5.5,25,25 -> 482.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_n_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 522.3,10.5,15,15 -> 487.3,10.5,15,15"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_n_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 522.5,13.5,14.7,9 -> 487.5,13.5,14.7,9"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Notifications\"",
+   "selector": "#react-aria1532709419-_r_q_",
+   "verdict": "appeared",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers notifications-bell",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_q_ > svg",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_q_ > svg > path",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 1224.3,5,205.7,26 -> 1189.3,5,240.7,26",
+   "changes": [
+    "box (place and size): 1224.3,5,205.7,26 -> 1189.3,5,240.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1224.3,6.5,23,23 -> 1189.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Switch theme\"",
+   "selector": "#react-aria1532709419-_r_c_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1224.3,6.5,23,23 -> 1189.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_c_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1229.3,11.5,13,13 -> 1194.3,11.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_c_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1230.4,13.1,10.8,10.3 -> 1195.4,13.1,10.8,10.3"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1257.3,5.5,25,25 -> 1222.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Enable privacy mode\"",
+   "selector": "#react-aria1532709419-_r_f_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1257.3,5.5,25,25 -> 1222.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_f_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1262.3,10.5,15,15 -> 1227.3,10.5,15,15"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_f_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 1262.5,13.5,14.7,9 -> 1227.5,13.5,14.7,9"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "[button] \"Notifications\"",
+   "selector": "#react-aria1532709419-_r_i_",
+   "verdict": "appeared",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers notifications-bell",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_i_ > svg",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_i_ > svg > path",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 484.3,5,205.7,26 -> 449.3,5,240.7,26",
+   "changes": [
+    "box (place and size): 484.3,5,205.7,26 -> 449.3,5,240.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 484.3,6.5,23,23 -> 449.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Switch theme\"",
+   "selector": "#react-aria1532709419-_r_c_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 484.3,6.5,23,23 -> 449.3,6.5,23,23"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_c_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 489.3,11.5,13,13 -> 454.3,11.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_c_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 490.4,13.1,10.8,10.3 -> 455.4,13.1,10.8,10.3"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 517.3,5.5,25,25 -> 482.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Enable privacy mode\"",
+   "selector": "#react-aria1532709419-_r_f_",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 517.3,5.5,25,25 -> 482.3,5.5,25,25"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_f_ > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 522.3,10.5,15,15 -> 487.3,10.5,15,15"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_f_ > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 522.5,13.5,14.7,9 -> 487.5,13.5,14.7,9"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Notifications\"",
+   "selector": "#react-aria1532709419-_r_i_",
+   "verdict": "appeared",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers notifications-bell",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#react-aria1532709419-_r_i_ > svg",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#react-aria1532709419-_r_i_ > svg > path",
+   "verdict": "appeared",
+   "sort": "consequence",
+   "error": false,
+   "why": "inside an element that was asked to change (notifications-bell)",
+   "expectation": "notifications-bell",
+   "changes": []
+  }
+ ],
+ "tooBroad": [],
+ "sideEffectGroups": [
+  {
+   "client": "web",
+   "what": "box: moved -35,+0 px",
+   "count": 48,
+   "size": 35,
+   "error": false,
+   "screens": [
+    "accounts",
+    "budget",
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "[button] \"Switch theme\""
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "svg[image]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved -35,+0 px, size +35,+0 px",
+   "count": 6,
+   "size": 35,
+   "error": false,
+   "screens": [
+    "accounts",
+    "budget",
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "accounts",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "budget",
+     "at": "1440x900-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "appeared: <div>",
+   "count": 12,
+   "size": 25,
+   "error": false,
+   "screens": [
+    "accounts",
+    "budget",
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "accounts",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  }
+ ],
+ "replacedErrors": [],
+ "newErrors": [],
+ "acceptedErrors": []
+}

@@ -1,0 +1,1443 @@
+{
+ "schema": "verify/0.1",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "summary": "On the rules, schedules and tags manage pages the filter box shrinks at narrow widths so it no longer covers the add button.",
+ "pass": false,
+ "strict": false,
+ "gaps": [
+  {
+   "screen": "(expectation)",
+   "reason": "accept line 1 (playwright-layout-inspector/scrollTrap) accepted no new error: an accept line applies only to a new error of that rule on an element the change was meant to affect. Remove it or correct it"
+  }
+ ],
+ "byClient": {
+  "web": {
+   "pass": false,
+   "checked": true,
+   "asAsked": 14,
+   "consequences": 355,
+   "sideEffects": 47,
+   "sideEffectErrors": 0,
+   "notApplied": 0,
+   "expectationErrors": 0,
+   "newErrors": 1,
+   "acceptedErrors": 0
+  }
+ },
+ "expectations": [
+  {
+   "id": "search-rules",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the size change shows on 3 of 3 capture(s) looked at",
+   "shownAt": [
+    "rules 520x364-default-light",
+    "rules 600x420-default-light",
+    "rules 700x490-default-light"
+   ],
+   "missingAt": [],
+   "matchedBefore": 3
+  },
+  {
+   "id": "search-schedules",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the size change shows on 1 of 3 capture(s) looked at",
+   "shownAt": [
+    "schedules 700x490-default-light"
+   ],
+   "missingAt": [],
+   "matchedBefore": 3
+  },
+  {
+   "id": "search-tags",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the size change shows on 3 of 3 capture(s) looked at",
+   "shownAt": [
+    "tags 520x364-default-light",
+    "tags 600x420-default-light",
+    "tags 700x490-default-light"
+   ],
+   "missingAt": [],
+   "matchedBefore": 3
+  },
+  {
+   "id": "add-button-uncovered",
+   "client": "web",
+   "result": "as-asked",
+   "why": "the visibility change shows on 7 of 12 capture(s) looked at",
+   "shownAt": [
+    "rules 520x364-default-light",
+    "rules 600x420-default-light",
+    "rules 700x490-default-light",
+    "schedules 700x490-default-light",
+    "tags 520x364-default-light",
+    "tags 600x420-default-light",
+    "tags 700x490-default-light"
+   ],
+   "missingAt": [],
+   "matchedBefore": 9
+  }
+ ],
+ "differences": [
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 232,122,233,28 -> 233.3,122,231.7,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 232,122,233,28 -> 233.3,122,231.7,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "520x364-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 238,129.5,13,13 -> 239.3,129.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "520x364-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 238.1,129.6,12.8,12.8 -> 239.4,129.6,12.8,12.8"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "520x364-default-light",
+   "anchor": "[textbox] \"Filter payees…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 251,123,213,26 -> 252.3,123,211.7,26",
+   "changes": [
+    "box (place and size): 251,123,213,26 -> 252.3,123,211.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 465.3,122,179.7,28 -> 466.1,122,178.9,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 465.3,122,179.7,28 -> 466.1,122,178.9,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > svg",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 471.3,129.5,13,13 -> 472.1,129.5,13,13"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > svg > path",
+   "verdict": "moved",
+   "sort": "side-effect",
+   "error": false,
+   "why": "differs and no expectation explains it",
+   "changes": [
+    "box (place): 471.4,129.6,12.8,12.8 -> 472.2,129.6,12.8,12.8"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "payees",
+   "at": "700x490-default-light",
+   "anchor": "[textbox] \"Filter payees…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 484.3,123,159.7,26 -> 485.1,123,158.9,26",
+   "changes": [
+    "box (place and size): 484.3,123,159.7,26 -> 485.1,123,158.9,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 224,173,18,28 -> 224,173,117.7,28",
+   "changes": [
+    "box (size): 224,173,18,28 -> 224,173,117.7,28"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "520x364-default-light",
+   "anchor": "[button] \"Add new rule\"",
+   "selector": "#react-aria1532709419-_r_13_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 3 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 250,173,250,28 -> 349.7,173,150.3,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 250,173,250,28 -> 349.7,173,150.3,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "520x364-default-light",
+   "anchor": "[textbox] \"Filter rules…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-rules",
+   "expectation": "search-rules",
+   "changes": [
+    "box (place and size): 269,174,230,26 -> 368.7,174,130.3,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 224,173,98,28 -> 224,173,118.5,28",
+   "changes": [
+    "box (size): 224,173,98,28 -> 224,173,118.5,28"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "600x420-default-light",
+   "anchor": "[button] \"Add new rule\"",
+   "selector": "#react-aria1532709419-_r_13_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 2 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 330,173,250,28 -> 350.5,173,229.5,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 330,173,250,28 -> 350.5,173,229.5,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "600x420-default-light",
+   "anchor": "[textbox] \"Filter rules…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-rules",
+   "expectation": "search-rules",
+   "changes": [
+    "box (place and size): 349,174,230,26 -> 369.5,174,209.5,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 457.3,173,222.7,28 -> 457.3,173,222.7,64",
+   "changes": [
+    "box (size): 457.3,173,222.7,28 -> 457.3,173,222.7,64"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Add new rule\"",
+   "selector": "#react-aria1532709419-_r_13_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 3 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 465.3,173,214.7,28 -> 457.3,209,222.7,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 465.3,173,214.7,28 -> 457.3,209,222.7,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "[textbox] \"Filter rules…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-rules",
+   "expectation": "search-rules",
+   "changes": [
+    "box (place and size): 484.3,174,194.7,26 -> 476.3,210,202.7,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 457.3,213,222.7,487 -> 457.3,249,222.7,451",
+   "changes": [
+    "box (place and size): 457.3,213,222.7,487 -> 457.3,249,222.7,451"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "[data-testid=\"table\"]",
+   "selector": "[data-testid=\"table\"]",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 458.3,245,220.7,455 -> 458.3,281,220.7,419",
+   "changes": [
+    "box (place and size): 458.3,245,220.7,455 -> 458.3,281,220.7,419"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "[data-testid=\"table\"] > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 458.3,245,220.7,437 -> 458.3,281,220.7,419",
+   "changes": [
+    "box (place and size): 458.3,245,220.7,437 -> 458.3,281,220.7,419"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 253.3,78,133.7,28 -> 253.3,78,151.1,28",
+   "changes": [
+    "box (size): 253.3,78,133.7,28 -> 253.3,78,151.1,28"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Add new schedule\"",
+   "selector": "#react-aria1532709419-_r_13_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 2 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 395,78,250,28 -> 412.5,78,232.5,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 395,78,250,28 -> 412.5,78,232.5,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "700x490-default-light",
+   "anchor": "[textbox] \"Filter schedules…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-schedules",
+   "expectation": "search-schedules",
+   "changes": [
+    "box (place and size): 414,79,230,26 -> 431.5,79,212.5,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "520x364-default-light",
+   "anchor": "[button] \"Add new tag\"",
+   "selector": "#react-aria1532709419-_r_r_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 3 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 232,122,233,28 -> 345.7,122,119.3,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 232,122,233,28 -> 345.7,122,119.3,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "520x364-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "520x364-default-light",
+   "anchor": "[textbox] \"Filter tags…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-tags",
+   "expectation": "search-tags",
+   "changes": [
+    "box (place and size): 251,123,213,26 -> 364.7,123,99.3,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 224,122,63,28 -> 224,122,114.5,28",
+   "changes": [
+    "box (size): 224,122,63,28 -> 224,122,114.5,28"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "600x420-default-light",
+   "anchor": "[button] \"Add new tag\"",
+   "selector": "#react-aria1532709419-_r_r_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 2 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 295,122,250,28 -> 346.5,122,198.5,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 295,122,250,28 -> 346.5,122,198.5,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "600x420-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "600x420-default-light",
+   "anchor": "[textbox] \"Filter tags…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-tags",
+   "expectation": "search-tags",
+   "changes": [
+    "box (place and size): 314,123,230,26 -> 365.5,123,178.5,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (size): 457.3,122,222.7,28 -> 457.3,122,222.7,63",
+   "changes": [
+    "box (size): 457.3,122,222.7,28 -> 457.3,122,222.7,63"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "[button] \"Add new tag\"",
+   "selector": "#react-aria1532709419-_r_r_",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers add-button-uncovered",
+   "expectation": "add-button-uncovered",
+   "changes": [
+    "visibility (points covered by another element): 3 -> 0, better"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 465.3,122,179.7,28 -> 578.8,122,101.2,28; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "changes": [
+    "box (place and size): 465.3,122,179.7,28 -> 578.8,122,101.2,28",
+    "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48)",
+    "colour (background): rgb(247, 250, 252) -> null"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "verdict": "appeared",
+   "sort": "side-effect",
+   "error": false,
+   "why": "appeared and no expectation names it",
+   "changes": []
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "[textbox] \"Filter tags…\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+   "verdict": "changed",
+   "sort": "as-asked",
+   "error": false,
+   "why": "answers search-tags",
+   "expectation": "search-tags",
+   "changes": [
+    "box (place and size): 484.3,123,159.7,26 -> 597.8,123,81.2,26"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 457.3,162,222.7,538 -> 457.3,197,222.7,503",
+   "changes": [
+    "box (place and size): 457.3,162,222.7,538 -> 457.3,197,222.7,503"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "[data-testid=\"table\"]",
+   "selector": "[data-testid=\"table\"]",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470",
+   "changes": [
+    "box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "[data-testid=\"table\"] > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470",
+   "changes": [
+    "box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "[data-testid=\"table\"] > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470",
+   "changes": [
+    "box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "tags",
+   "at": "700x490-default-light",
+   "anchor": "div",
+   "selector": "[data-testid=\"table\"] > div > div > div",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470",
+   "changes": [
+    "box (place and size): 458.3,194,220.7,505 -> 458.3,229,220.7,470"
+   ]
+  }
+ ],
+ "tooBroad": [
+  {
+   "id": "accept 1 (playwright-layout-inspector/scrollTrap)",
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "matched": 128,
+   "of": 388,
+   "share": 0.33
+  },
+  {
+   "id": "all lines together",
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "matched": 130,
+   "of": 388,
+   "share": 0.335,
+   "lines": [
+    "search-rules",
+    "add-button-uncovered",
+    "accept 1 (playwright-layout-inspector/scrollTrap)"
+   ]
+  }
+ ],
+ "sideEffectGroups": [
+  {
+   "client": "web",
+   "what": "colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 3,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "payees",
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "schedules",
+     "at": "520x364-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "schedules",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +1.3,+0 px, size -1.3,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "520x364-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0.8,+0 px, size -0.8,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +99.7,+0 px, size -99.7,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "520x364-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +20.5,+0 px, size -20.5,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved -8,+36 px, size +8,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +17.5,+0 px, size -17.5,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +113.7,+0 px, size -113.7,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "tags",
+     "at": "520x364-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +51.5,+0 px, size -51.5,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "tags",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +113.5,+0 px, size -78.5,+0 px; colour (text): rgb(16, 42, 67) -> rgb(39, 38, 48); colour (background): rgb(247, 250, 252) -> null",
+   "count": 1,
+   "size": 255,
+   "error": false,
+   "screens": [
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "tags",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +99.7,+0 px",
+   "count": 1,
+   "size": 99.7,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "520x364-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "appeared: <div>",
+   "count": 15,
+   "size": 83.7,
+   "error": false,
+   "screens": [
+    "payees",
+    "rules",
+    "schedules",
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "520x364-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "payees",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "payees",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +51.5,+0 px",
+   "count": 1,
+   "size": 51.5,
+   "error": false,
+   "screens": [
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "tags",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,+36 px, size +0,-36 px",
+   "count": 2,
+   "size": 36,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "anchor": "[data-testid=\"table\"]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +0,+36 px",
+   "count": 1,
+   "size": 36,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,+36 px, size +0,-18 px",
+   "count": 1,
+   "size": 36,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0,+35 px, size +0,-35 px",
+   "count": 5,
+   "size": 35,
+   "error": false,
+   "screens": [
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "tags",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    },
+    {
+     "screen": "tags",
+     "at": "700x490-default-light",
+     "anchor": "[data-testid=\"table\"]"
+    },
+    {
+     "screen": "tags",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +0,+35 px",
+   "count": 1,
+   "size": 35,
+   "error": false,
+   "screens": [
+    "tags"
+   ],
+   "examples": [
+    {
+     "screen": "tags",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +20.5,+0 px",
+   "count": 1,
+   "size": 20.5,
+   "error": false,
+   "screens": [
+    "rules"
+   ],
+   "examples": [
+    {
+     "screen": "rules",
+     "at": "600x420-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: size +17.4,+0 px",
+   "count": 1,
+   "size": 17.4,
+   "error": false,
+   "screens": [
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "schedules",
+     "at": "700x490-default-light",
+     "anchor": "div"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +1.3,+0 px",
+   "count": 2,
+   "size": 1.3,
+   "error": false,
+   "screens": [
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "520x364-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "payees",
+     "at": "520x364-default-light",
+     "anchor": "path[graphics-symbol]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +1.3,+0 px, size -1.3,+0 px",
+   "count": 1,
+   "size": 1.3,
+   "error": false,
+   "screens": [
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "520x364-default-light",
+     "anchor": "[textbox] \"Filter payees…\""
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0.8,+0 px",
+   "count": 2,
+   "size": 0.8,
+   "error": false,
+   "screens": [
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "700x490-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "payees",
+     "at": "700x490-default-light",
+     "anchor": "path[graphics-symbol]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "box: moved +0.8,+0 px, size -0.8,+0 px",
+   "count": 1,
+   "size": 0.8,
+   "error": false,
+   "screens": [
+    "payees"
+   ],
+   "examples": [
+    {
+     "screen": "payees",
+     "at": "700x490-default-light",
+     "anchor": "[textbox] \"Filter payees…\""
+    }
+   ]
+  }
+ ],
+ "replacedErrors": [],
+ "newErrors": [
+  {
+   "client": "web",
+   "screen": "rules",
+   "at": "700x490-default-light",
+   "rule": "playwright-layout-inspector/scrollTrap",
+   "anchor": "\"date is Every month on the 12th and amou\"",
+   "message": "Nested scroll container (div.css-1qn8j8d:nth-of-type(2) > div.css-1h0pasa > div.css-4ou0a8 > div.css-ryykz3:nth-of-type(2) > div.css-1srnzzr:nth-of-type(2) > div.css-akktia) occupies 86% of the viewpo"
+  }
+ ],
+ "acceptedErrors": []
+}

@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import type { Severity } from './types.ts';
 
-export type RulePolicy = { failsAlone: string[]; basis: string };
+// The list in rule-policy.json is provisional (see its `status` and `note`): it came from a test set that has been withdrawn.
+export type RulePolicy = { failsAlone: string[]; basis: string; status?: string; note?: string };
 export const RULE_POLICY: RulePolicy = JSON.parse(fs.readFileSync(new URL('./rule-policy.json', import.meta.url), 'utf8'));
 
 export function effectiveSeverity(checker: string, rule: string, native: Severity, policy: RulePolicy = RULE_POLICY): Severity {

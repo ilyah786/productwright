@@ -16,7 +16,8 @@
     "newErrors",
     "acceptedErrors",
     "sideEffectGroups",
-    "replacedErrors"
+    "replacedErrors",
+    "tooBroad"
   ],
   "additionalProperties": false,
   "properties": {
@@ -83,7 +84,8 @@
           "sideEffectErrors",
           "notApplied",
           "newErrors",
-          "acceptedErrors"
+          "acceptedErrors",
+          "expectationErrors"
         ],
         "additionalProperties": false,
         "properties": {
@@ -120,6 +122,10 @@
           "acceptedErrors": {
             "type": "integer",
             "minimum": 0
+          },
+          "expectationErrors": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }
@@ -154,7 +160,8 @@
             "enum": [
               "as-asked",
               "not-applied",
-              "not-checked"
+              "not-checked",
+              "expectation-error"
             ]
           },
           "why": {
@@ -171,6 +178,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "matchedBefore": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }
@@ -466,6 +477,51 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "tooBroad": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "client",
+          "screen",
+          "at",
+          "matched",
+          "of",
+          "share"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "matched": {
+            "type": "integer"
+          },
+          "of": {
+            "type": "integer"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "share": {
+            "type": "number"
           }
         }
       }

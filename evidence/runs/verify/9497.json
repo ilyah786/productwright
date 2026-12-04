@@ -17,6 +17,7 @@
    "sideEffects": 53,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 1,
    "acceptedErrors": 0
   }
@@ -36,7 +37,8 @@
     "tags 600x420-default-light",
     "tags 700x490-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 9
   },
   {
    "id": "list-shorter",
@@ -46,7 +48,8 @@
    "shownAt": [
     "rules 700x490-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 1
   }
  ],
  "differences": [
@@ -904,6 +907,7 @@
    ]
   }
  ],
+ "tooBroad": [],
  "sideEffectGroups": [
   {
    "client": "web",

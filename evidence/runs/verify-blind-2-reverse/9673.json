@@ -1,0 +1,1989 @@
+{
+ "schema": "verify/0.1",
+ "tool": {
+  "name": "productwright",
+  "version": "0.0.1"
+ },
+ "summary": "Light-theme text colours that missed the contrast targets get darker: the unselected mobile navigation items, error text and warning text.",
+ "pass": false,
+ "strict": false,
+ "gaps": [],
+ "byClient": {
+  "web": {
+   "pass": false,
+   "checked": true,
+   "asAsked": 0,
+   "consequences": 0,
+   "sideEffects": 102,
+   "sideEffectErrors": 21,
+   "notApplied": 2,
+   "expectationErrors": 2,
+   "newErrors": 34,
+   "acceptedErrors": 0
+  }
+ },
+ "expectations": [
+  {
+   "id": "mobile-nav-item-colour",
+   "client": "web",
+   "result": "expectation-error",
+   "why": "the line matches no element on the capture before the change, on any of the 3 capture(s) it names: the expectation is wrong, or the element is not on these screens. Run \"check\" on the before capture",
+   "shownAt": [],
+   "missingAt": [
+    "accounts 390x844-default-light",
+    "budget 390x844-default-light",
+    "schedules 390x844-default-light"
+   ],
+   "matchedBefore": 0
+  },
+  {
+   "id": "mobile-nav-item-contrast",
+   "client": "web",
+   "result": "not-applied",
+   "why": "the element was found, and its contrast did not change for the better",
+   "shownAt": [],
+   "missingAt": [
+    "accounts 390x844-default-light",
+    "budget 390x844-default-light",
+    "schedules 390x844-default-light"
+   ],
+   "matchedBefore": 3
+  },
+  {
+   "id": "error-text-colour",
+   "client": "web",
+   "result": "not-applied",
+   "why": "the element was found, and its colour did not change",
+   "shownAt": [],
+   "missingAt": [
+    "accounts 1440x900-default-light",
+    "accounts 390x844-default-light",
+    "budget 1440x900-default-light",
+    "budget 390x844-default-light",
+    "schedules 1440x900-default-light",
+    "schedules 390x844-default-light"
+   ],
+   "matchedBefore": 9
+  },
+  {
+   "id": "warning-text-colour",
+   "client": "web",
+   "result": "expectation-error",
+   "why": "the line matches no element on the capture before the change, on any of the 6 capture(s) it names: the expectation is wrong, or the element is not on these screens. Run \"check\" on the before capture",
+   "shownAt": [],
+   "missingAt": [
+    "accounts 1440x900-default-light",
+    "accounts 390x844-default-light",
+    "budget 1440x900-default-light",
+    "budget 390x844-default-light",
+    "schedules 1440x900-default-light",
+    "schedules 390x844-default-light"
+   ],
+   "matchedBefore": 0
+  }
+ ],
+ "differences": [
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "\"Due\"",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div > div:nth-of-type(6) > div:nth-of-type(1)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 5.44 -> 2.9, worse",
+   "changes": [
+    "colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21)",
+    "contrast (text against its background): 5.44 -> 2.9, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21)",
+   "changes": [
+    "colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21)",
+   "changes": [
+    "colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "\"Missed\"",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div:nth-of-type(6) > div:nth-of-type(1)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 4.62 -> 3.74, worse",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+    "contrast (text against its background): 4.62 -> 3.74, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(4) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(4) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(5) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(5) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(6) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(6) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(7) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(7) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(8) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(8) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(9) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(9) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(10) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(10) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(11) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(11) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(12) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(12) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(13) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(13) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(14) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(14) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(15) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(15) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(16) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(16) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(20) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(20) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(21) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(21) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(22) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(22) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(23) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(23) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(24) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(24) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(28) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(28) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "svg[image]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(29) > div > div > div:nth-of-type(9) > div > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "[data-testid=\"table\"] > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(29) > div > div > div:nth-of-type(9) > div > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "changes": [
+    "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Budget\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(1)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(1) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(1) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Transaction\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg > path:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg > path:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Reports\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Schedules\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5) > svg > path:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5) > svg > path:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Settings\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Transaction\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg > path:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg > path:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Accounts\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "g[group]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3) > svg > g",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3) > svg > g > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Reports\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Schedules\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5) > svg > path:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(5) > svg > path:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Settings\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_c_",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 4.62 -> 3.74, worse",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+    "contrast (text against its background): 4.62 -> 3.74, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_j_",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 4.62 -> 3.74, worse",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+    "contrast (text against its background): 4.62 -> 3.74, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_q_",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 4.62 -> 3.74, worse",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+    "contrast (text against its background): 4.62 -> 3.74, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[button] \"Delete\"",
+   "selector": "#react-aria1532709419-_r_11_",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 4.62 -> 3.74, worse",
+   "changes": [
+    "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+    "contrast (text against its background): 4.62 -> 3.74, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Budget\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(1)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(1) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(1) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Transaction\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg > path:nth-of-type(1)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(2) > svg > path:nth-of-type(2)",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Accounts\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "g[group]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3) > svg > g",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(3) > svg > g > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Reports\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(4) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "[link] \"Settings\"",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6)",
+   "verdict": "worsened",
+   "sort": "side-effect",
+   "error": true,
+   "why": "got worse and no expectation names it: contrast (text against its background): 7.29 -> 2.61, worse",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+    "contrast (text against its background): 7.29 -> 2.61, worse"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "svg[image]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6) > svg",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "anchor": "path[graphics-symbol]",
+   "selector": "#root > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a:nth-of-type(6) > svg > path",
+   "verdict": "changed",
+   "sort": "side-effect",
+   "error": false,
+   "why": "no expectation names it, and only an element that moved is a consequence: colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "changes": [
+    "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)"
+   ]
+  }
+ ],
+ "tooBroad": [],
+ "sideEffectGroups": [
+  {
+   "client": "web",
+   "what": "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174); contrast (text against its background): 7.29 -> 2.61",
+   "count": 15,
+   "size": 93.6,
+   "error": true,
+   "screens": [
+    "accounts",
+    "budget",
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "[link] \"Budget\""
+    },
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "[link] \"Transaction\""
+    },
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "[link] \"Reports\""
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21); contrast (text against its background): 5.44 -> 2.9",
+   "count": 1,
+   "size": 50.8,
+   "error": true,
+   "screens": [
+    "accounts"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "\"Due\""
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57); contrast (text against its background): 4.62 -> 3.74",
+   "count": 5,
+   "size": 28,
+   "error": true,
+   "screens": [
+    "accounts",
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "\"Missed\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[button] \"Delete\""
+    },
+    {
+     "screen": "schedules",
+     "at": "390x844-default-light",
+     "anchor": "[button] \"Delete\""
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "colour (text): rgb(77, 87, 104) -> rgb(152, 161, 174)",
+   "count": 37,
+   "size": 75,
+   "error": false,
+   "screens": [
+    "accounts",
+    "budget",
+    "schedules"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "path[graphics-symbol]"
+    },
+    {
+     "screen": "accounts",
+     "at": "390x844-default-light",
+     "anchor": "svg[image]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "colour (text): rgb(135, 84, 13) -> rgb(184, 129, 21)",
+   "count": 2,
+   "size": 49,
+   "error": false,
+   "screens": [
+    "accounts"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "path[graphics-symbol]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "colour (text): rgb(20, 125, 100) -> rgb(39, 171, 131)",
+   "count": 40,
+   "size": 46,
+   "error": false,
+   "screens": [
+    "accounts"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "path[graphics-symbol]"
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "svg[image]"
+    }
+   ]
+  },
+  {
+   "client": "web",
+   "what": "colour (text): rgb(207, 17, 36) -> rgb(225, 45, 57)",
+   "count": 2,
+   "size": 28,
+   "error": false,
+   "screens": [
+    "accounts"
+   ],
+   "examples": [
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "svg[image]"
+    },
+    {
+     "screen": "accounts",
+     "at": "1440x900-default-light",
+     "anchor": "path[graphics-symbol]"
+    }
+   ]
+  }
+ ],
+ "replacedErrors": [],
+ "newErrors": [
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Budget\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Budget\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Reports\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Schedules\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Settings\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Budget\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Accounts\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Accounts\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Reports\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Schedules\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Settings\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "budget",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Accounts\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Budget\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Accounts\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.61 (foreground color: #98a1ae, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Budget\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Accounts\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Reports\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Settings\"",
+   "message": "Contrast 2.61:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Budget\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Transaction\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Accounts\"",
+   "message": "Low text contrast: 2.61:1, needs 4.5:1 — #98a1ae on #ffffff."
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Due\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 2.9 (foreground color: #b88115, background color: #fcf088, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio o"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "rule": "axe-core/color-contrast",
+   "anchor": "\"Missed\"",
+   "message": "Fix any of the following: Element has insufficient color contrast of 3.74 (foreground color: #e12d39, background color: #ffe3e3, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio "
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "rule": "playwright-layout-inspector/contrast",
+   "anchor": "\"Due\"",
+   "message": "Contrast 2.9:1, needs 4.5:1"
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Due\"",
+   "message": "Low text contrast: 2.90:1, needs 4.5:1 — #b88115 on #fcf088."
+  },
+  {
+   "client": "web",
+   "screen": "accounts",
+   "at": "1440x900-default-light",
+   "rule": "renderlint/contrast",
+   "anchor": "\"Missed\"",
+   "message": "Low text contrast: 3.74:1, needs 4.5:1 — #e12d39 on #ffe3e3."
+  }
+ ],
+ "acceptedErrors": []
+}

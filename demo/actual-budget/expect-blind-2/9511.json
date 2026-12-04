@@ -1,0 +1,6 @@
+{ "schema": "expect/0.1",
+  "summary": "Zero and neutral amounts in the light theme go from a very pale navy to a mid navy so they are readable.",
+  "changes": [
+    { "id": "zero-amount-colour", "pattern": { "from": "rgb(232, 236, 240)", "to": "rgb(98, 125, 152)" }, "change": "colour" },
+    { "id": "zero-amount-contrast", "pattern": { "from": 1.19 }, "change": "contrast", "direction": "better", "atLeast": 4.2 }
+  ] }

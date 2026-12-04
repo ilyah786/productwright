@@ -1,4 +1,6 @@
 {
+ "status": "provisional",
+ "note": "Provisional. This list was computed from scored runs on a test set that has been withdrawn. It will be recomputed from the new test set before the repository is made public. Until then treat which rules fail a plain run alone as unproven.",
  "failsAlone": [
   "axe-core/aria-prohibited-attr",
   "axe-core/color-contrast",

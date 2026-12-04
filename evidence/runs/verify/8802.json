@@ -17,6 +17,7 @@
    "sideEffects": 66,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -35,7 +36,8 @@
     "payees 1440x900-default-light",
     "payees 700x490-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 6
   }
  ],
  "differences": [
@@ -1174,6 +1176,7 @@
    "changes": []
   }
  ],
+ "tooBroad": [],
  "sideEffectGroups": [
   {
    "client": "web",

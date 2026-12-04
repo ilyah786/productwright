@@ -216,7 +216,7 @@ test('verify: side effects are grouped by what changed and ordered by size; a pa
   assert.equal(token.byClient.web.sideEffects, 3); assert.equal(token.expectations.find((x) => x.id === 'token')!.result, 'as-asked');
   // Other values: nothing is named, and the expectation was not applied.
   const wrong = run([{ id: 'token', pattern: { from: 'rgb(1, 2, 3)', to: 'rgb(90, 90, 90)' }, change: 'colour' }]);
-  assert.equal(wrong.byClient.web.sideEffects, 6); assert.equal(wrong.expectations.find((x) => x.id === 'token')!.result, 'not-applied'); assert.equal(wrong.pass, false);
+  assert.equal(wrong.byClient.web.sideEffects, 6); assert.equal(wrong.expectations.find((x) => x.id === 'token')!.result, 'expectation-error', 'no element shows that value before the change'); assert.equal(wrong.pass, false);
   // A pattern on a region names everything inside the toolbar, and nothing outside it.
   const region = run([{ id: 'bar', pattern: { within: { testId: 'toolbar' } }, change: 'size' }]);
   assert.equal(region.byClient.web.sideEffects, 4); assert.ok(region.sideEffectGroups.every((g) => !g.examples.some((x) => x.anchor.includes('Sort') || x.anchor.includes('Filter'))));
@@ -266,7 +266,7 @@ test('verify: an expectation that does not say "worse" never makes a worsened el
   assert.equal(named.pass, true); assert.equal(named.byClient.web.sideEffects, 0);
   // `to` is read: another value names nothing. An empty matcher string matches nothing. Element and pattern together is a gap.
   assert.equal(run([{ id: 'v', pattern: { from: 'rgb(0, 0, 0)', to: 'rgb(1, 1, 1)' }, change: 'colour' }]).expectations.find((r) => r.id === 'v')!.result, 'not-applied');
-  assert.equal(run([{ id: 'e', element: { selectorContains: '' }, change: 'colour' }]).expectations.find((r) => r.id === 'e')!.result, 'not-applied');
+  assert.equal(run([{ id: 'e', element: { selectorContains: '' }, change: 'colour' }]).expectations.find((r) => r.id === 'e')!.result, 'expectation-error');
   assert.equal(run([{ id: 'b', element: { text: 'Pay' }, pattern: { within: { text: 'Pay' } }, change: 'colour' }]).expectations.find((r) => r.id === 'b')!.result, 'not-checked');
   // Text changes are grouped by their values, not as "the text changed".
   const t = diffCaptures(cap([...top, el('span', [0, 100, 200, 20], { text: 'Mon 3', sel: 'main > span:nth-of-type(1)' }), el('span', [0, 130, 200, 20], { text: 'Pay 10', sel: 'main > span:nth-of-type(2)' })]) as never, cap([...top, notice, el('span', [0, 100, 200, 20], { text: 'Tue 4', sel: 'main > span:nth-of-type(1)' }), el('span', [0, 130, 200, 20], { text: 'Pay 1000', sel: 'main > span:nth-of-type(2)' })]) as never);
@@ -286,4 +286,228 @@ test('verify: a replaced screen alone fails the client, with its own gap, whatev
   assert.equal(v.gaps.filter((g) => g.reason.startsWith('screen replaced')).length, 1);
   const on = verify({ schema: 'expect/0.1', summary: 'x', changes: [{ id: 'k', element: { text: 'Kept 0' }, change: 'colour', screens: ['pay'] }] }, clean as never, pairings, null, {});
   assert.ok(on.expectations[0].why.includes('replaced'));
+});
+
+test('an expectation that names nothing before the change is an expectation error, not "not applied"; check lists what each line names', async () => {
+  const { check } = await import('../src/check.ts');
+  const rows = (n: number) => Array.from({ length: n }, (_, k) => el('span', [0, 300 + 30 * k, 200, 20], { text: `Row ${k}`, depth: 2, sel: `main > div[data-testid="list"] > span:nth-of-type(${k + 1})` }));
+  const list = el('div', [0, 300, 390, 900], { sel: 'main > div[data-testid="list"]' });
+  const base = [...top, btn('Save', [0, 100, 200, 40]), list, ...rows(30)];
+  const head = [...top, notice, btn('Save', [0, 100, 120, 40]), list, ...rows(30)];
+  const p = diffCaptures(cap(base) as never, cap(head) as never); const pairings = new Map([[captureKey('pay', 'default', cond as never, 'web'), p]]) as never;
+  const run = (changes: ExpectFile['changes'], strict = false) => verify({ schema: 'expect/0.1', summary: 'Save is narrower.', changes }, file([], 'h') as never, pairings, null, { strict });
+  const save = { id: 'save', element: { role: 'button', name: 'Save' }, change: 'size' as const };
+  // A matcher that is wrong: the fault is in the expect file.
+  const wrong = run([save, { id: 'ghost', element: { testId: 'no-such-thing' }, change: 'size' }]);
+  const ghost = wrong.expectations.find((r) => r.id === 'ghost')!;
+  assert.equal(ghost.result, 'expectation-error'); assert.equal(ghost.matchedBefore, 0);
+  assert.deepEqual([wrong.byClient.web.expectationErrors, wrong.byClient.web.notApplied], [1, 0]); assert.equal(wrong.pass, false);
+  // A matcher that is right, on an element that did not change: the change was not applied.
+  const still = run([save, { id: 'row', element: { text: 'Row 3' }, change: 'colour' }]);
+  const row = still.expectations.find((r) => r.id === 'row')!;
+  assert.equal(row.result, 'not-applied'); assert.equal(row.matchedBefore, 1); assert.deepEqual([still.byClient.web.expectationErrors, still.byClient.web.notApplied], [0, 1]);
+  // Screens that were not captured: an expectation error too.
+  assert.equal(run([{ ...save, screens: ['elsewhere'] }]).expectations[0].result, 'expectation-error');
+  // An appears line names nothing before the change by design; when nothing like it appears it is "not applied".
+  assert.equal(run([save, { id: 'new', element: { text: 'No such notice' }, change: 'appears' }]).expectations[1].result, 'not-applied');
+  // A line that names more than a third of a screen is flagged; it fails only with --strict.
+  const wide = [save, { id: 'notice', element: { text: 'Notice' }, change: 'appears' as const }, { id: 'all-rows', pattern: { within: { testId: 'list' } }, change: 'size' as const }];
+  const broad = run(wide);
+  const alone = broad.tooBroad.filter((b) => !b.lines); assert.equal(alone.length, 1); assert.equal(alone[0].id, 'all-rows'); assert.equal(alone[0].matched, 31); assert.ok(alone[0].share > 0.33);
+  assert.equal(run([save, wide[1]]).tooBroad.length, 0); assert.equal(run([save, wide[1]]).pass, true);
+  assert.equal(run([save, wide[1]], true).pass, true, 'strict, nothing broad, no side effect');
+  assert.equal(run([...wide.slice(0, 2), { id: 'all-rows', pattern: { within: { testId: 'list' } }, change: 'size' as const }], true).byClient.web.pass, false, 'strict fails a too-broad line');
+  // check: the same resolution on the before capture alone.
+  const c = check({ schema: 'expect/0.1', summary: 's', changes: [save, { id: 'ghost', element: { role: 'button', name: 'Sav' }, change: 'size' }, wide[2], wide[1], { id: 'v', pattern: { to: 'rgb(1, 2, 3)' }, change: 'colour' }, { id: 'black', pattern: { from: 'rgb(0, 0, 0)' }, change: 'colour' }] }, [cap(base)] as never, null);
+  assert.deepEqual(c.lines.map((l) => l.status), ['ok', 'expectation-error', 'too-broad', 'resolved-after', 'resolved-after', 'too-broad']);
+  assert.equal(c.pass, false); assert.equal(c.lines[0].screens[0].matched, 1); assert.ok(c.lines[0].screens[0].examples[0].includes('Save'));
+  // The hint says what each part of the wrong matcher finds alone: the role finds the button, the name finds nothing.
+  assert.deepEqual(c.lines[1].hints!.map((h) => [h.field, h.matched]), [['role', 1], ['name', 0]]); assert.ok(c.lines[1].hints![0].examples[0].includes('Save'));
+  const there = check({ schema: 'expect/0.1', summary: 's', changes: [{ id: 'h', element: { text: 'Checkout' }, change: 'appears' }] }, [cap(base)] as never, null);
+  assert.equal(there.lines[0].status, 'already-there'); assert.equal(there.pass, true);
+});
+
+test('check and verify agree on what a line names (review 7)', async () => {
+  const { check } = await import('../src/check.ts');
+  const rows = (n: number, s: unknown) => Array.from({ length: n }, (_, k) => el('span', [0, 300 + 30 * k, 200, 20], { text: `Row ${k}`, style: s, sel: `main > span:nth-of-type(${k + 1})` }));
+  const grey = { color: 'rgb(200, 200, 200)', fontSize: '14px' }, dark = { color: 'rgb(90, 90, 90)', fontSize: '14px' };
+  const base = [...top, el('span', [0, 100, 200, 20], { text: 'Total', sel: 'main > span.t' }), ...rows(30, grey)];
+  const head = [...top, el('span', [0, 100, 200, 20], { text: 'Totals', sel: 'main > span.t' }), ...rows(30, dark)];
+  const p = diffCaptures(cap(base) as never, cap(head) as never); const pairings = new Map([[captureKey('pay', 'default', cond as never, 'web'), p]]) as never;
+  const f = (changes: ExpectFile['changes'], accept?: ExpectFile['accept']): ExpectFile => ({ schema: 'expect/0.1', summary: 's', changes, ...(accept ? { accept } : {}) });
+  const both2 = (x: ExpectFile) => ({ v: verify(x, file([], 'h') as never, pairings, null, {}), c: check(x, [cap(base)] as never, null) });
+  // Named by the text it has only AFTER the change: nothing before, so an expectation error in both, although it matches afterwards.
+  const after = both2(f([{ id: 't', element: { text: 'Totals' }, change: 'text' }]));
+  assert.equal(after.c.lines[0].status, 'expectation-error'); assert.equal(after.v.expectations[0].result, 'expectation-error'); assert.equal(after.v.pass, false);
+  // Named by the text before, with the new text stated: as asked.
+  const before = both2(f([{ id: 't', element: { text: 'Total' }, change: 'text', text: 'Totals' }, { id: 'rows', pattern: { from: 'rgb(200, 200, 200)', to: 'rgb(90, 90, 90)' }, change: 'colour' }]));
+  assert.equal(before.c.lines[0].status, 'ok'); assert.equal(before.v.expectations[0].result, 'as-asked');
+  // A line both refuse: values for a kind that has none.
+  const refused = both2(f([{ id: 's', pattern: { within: { tag: 'div' }, to: '120' }, change: 'size' }]));
+  assert.equal(refused.c.lines[0].status, 'expectation-error'); assert.equal(refused.v.expectations[0].result, 'not-checked');
+  // A screen it lists that was not captured, or a width: an expectation error in both, even when another listed screen matches.
+  for (const extra of [{ screens: ['pay', 'no-such-screen'] }, { widths: [390, 1440] }]) {
+    const r = both2(f([{ id: 't', element: { text: 'Total' }, change: 'text', ...extra }]));
+    assert.equal(r.c.lines[0].status, 'expectation-error'); assert.equal(r.v.expectations[0].result, 'expectation-error'); assert.ok(r.v.expectations[0].why.includes('not captured'));
+  }
+  // Breadth is measured for every kind of line: a pattern with only `to` (on what it took), and an accept line.
+  const to = verify(f([{ id: 'to', pattern: { to: 'rgb(90, 90, 90)' }, change: 'colour' }]), file([], 'h') as never, pairings, null, { strict: true });
+  assert.equal(to.tooBroad.length, 1); assert.equal(to.tooBroad[0].matched, 30); assert.equal(to.byClient.web.pass, false, 'strict fails a too-broad line');
+  assert.equal(verify(f([{ id: 'to', pattern: { to: 'rgb(90, 90, 90)' }, change: 'colour' }]), file([], 'h') as never, pairings, null, {}).tooBroad.length, 1);
+  const acc = [{ rule: 'c/overlap', element: { tag: 'span' }, screens: ['pay'], reason: 'r' }];
+  const wideAccept = both2(f([{ id: 't', element: { text: 'Total' }, change: 'text', text: 'Totals' }], acc));
+  assert.ok(wideAccept.v.tooBroad.some((b) => b.id.startsWith('accept 1'))); assert.equal(wideAccept.c.lines[1].status, 'too-broad');
+  // check keeps to the screens and widths a line names.
+  const two = check(f([{ id: 't', element: { text: 'Total' }, change: 'text', screens: ['pay'], widths: [390] }]), [cap(base), { ...cap(base), screen: { id: 'home', state: 'default' } }, { ...cap(base), conditions: { ...cond, width: 1440 } }] as never, null);
+  assert.equal(two.lines[0].screens.length, 1); assert.equal(two.lines[0].matched, 1);
+});
+
+test('the "worse" rule: only a line that says "worse" for that very change answers it, and a stray worse change is an error', () => {
+  const pale = { color: 'rgb(230, 230, 230)', fontSize: '14px' };
+  // Pay loses contrast AND its label: two changes for the worse on one element.
+  const base = [...top, btn('Pay', [0, 100, 200, 40], { contrast: 7 })];
+  const head = [...top, notice, el('button', [0, 100, 200, 40], { interactive: true, role: 'button', contrast: 1.2, style: pale })];
+  const p = diffCaptures(cap(base) as never, cap(head) as never); const pairings = new Map([[captureKey('pay', 'default', cond as never, 'web'), p]]) as never;
+  const pay = p.diff.elements.find((e) => e.tag === 'button')!;
+  assert.deepEqual(pay.changes.filter((c) => c.direction === 'worse').map((c) => c.measure).sort(), ['contrast', 'name']);
+  const run = (changes: ExpectFile['changes']) => verify({ schema: 'expect/0.1', summary: 's', changes: [...expect.changes, ...changes] }, file([], 'h') as never, pairings, null, {});
+  const row = (v: ReturnType<typeof run>) => v.differences.find((d) => d.selector.includes('button'))!;
+  // A line with no direction answers neither: side effect, error, and the reason names both changes.
+  const none = run([{ id: 'c', element: { role: 'button' }, change: 'contrast' }]);
+  assert.deepEqual([row(none).sort, row(none).error], ['side-effect', true]); assert.ok(row(none).why.includes('contrast') && row(none).why.includes('name')); assert.equal(none.pass, false);
+  // "worse" for the contrast answers the contrast only: the lost label is still a stray worse change, and still an error.
+  const one = run([{ id: 'c', element: { role: 'button' }, change: 'contrast', direction: 'worse' }]);
+  assert.deepEqual([row(one).sort, row(one).error], ['side-effect', true]); assert.ok(row(one).why.includes('name (') && !row(one).why.includes('contrast (')); assert.equal(one.byClient.web.sideEffectErrors, 1); assert.equal(one.pass, false);
+  // "worse" on a line of another kind (size) answers nothing here.
+  const other = run([{ id: 's', element: { role: 'button' }, change: 'size', direction: 'worse' }]);
+  assert.equal(other.byClient.web.sideEffectErrors, 1);
+  // Both said: no error. (The text went with the name, and no line asks for a text change, so the row is still a side effect.)
+  const two = run([{ id: 'c', element: { role: 'button' }, change: 'contrast', direction: 'worse' }, { id: 'n', element: { role: 'button' }, change: 'name', direction: 'worse' }]);
+  assert.equal(row(two).error, false); assert.equal(two.byClient.web.sideEffectErrors, 0); assert.equal(two.pass, true);
+  // An asked element with an unasked change that is not for the worse: a side effect, and not an error.
+  const b2 = [...top, btn('Go', [0, 100, 200, 40], { contrast: 7 })], h2 = [...top, notice, btn('Go', [0, 100, 120, 40], { contrast: 7, style: { color: 'rgb(10, 10, 10)', fontSize: '14px' } })];
+  const p2 = diffCaptures(cap(b2) as never, cap(h2) as never);
+  const v2 = verify({ schema: 'expect/0.1', summary: 's', changes: [...expect.changes, { id: 'go', element: { name: 'Go' }, change: 'size' }] }, file([], 'h') as never, new Map([[captureKey('pay', 'default', cond as never, 'web'), p2]]) as never, null, {});
+  const go = v2.differences.find((d) => d.anchor.includes('Go'))!; assert.deepEqual([go.sort, go.error], ['side-effect', false]); assert.equal(v2.pass, true);
+});
+
+test('too broad: the share and the smallest screen are pinned, strict alone decides the failure, and lines are also measured together', async () => {
+  const { check } = await import('../src/check.ts');
+  const grey = { color: 'rgb(200, 200, 200)', fontSize: '14px' }, dark = { color: 'rgb(90, 90, 90)', fontSize: '14px' };
+  // 100 elements: the root, the heading, and 98 rows in four groups marked by a class: a 20, b 20, c 31, d 27.
+  const group = (k: number) => (k < 20 ? 'a' : k < 40 ? 'b' : k < 71 ? 'c' : 'd');
+  const rows = (changed: string) => Array.from({ length: 98 }, (_, k) => el('span', [0, 300 + 30 * k, 200, 20], { text: `Row ${k}`, style: changed.includes(group(k)) ? dark : grey, sel: `main > span.g${group(k)}:nth-of-type(${k + 1})` }));
+  const base = [...top, ...rows('')]; assert.equal(base.length, 100);
+  const key = captureKey('pay', 'default', cond as never, 'web');
+  const f = (changes: ExpectFile['changes'], accept?: ExpectFile['accept']): ExpectFile => ({ schema: 'expect/0.1', summary: 's', changes, ...(accept ? { accept } : {}) });
+  const line = (g: string) => ({ id: g, element: { selectorContains: `span.g${g}` }, change: 'colour' as const });
+  const v = (changed: string, x: ExpectFile, strict = false) => verify(x, file([], 'h') as never, new Map([[key, diffCaptures(cap(base) as never, cap([...top, ...rows(changed)]) as never)]]) as never, null, { strict });
+  // 20 of 100 is under the share: no flag, and --strict passes.
+  const a = v('a', f([line('a')]), true); assert.equal(a.tooBroad.length, 0); assert.equal(a.pass, true); assert.equal(a.byClient.web.asAsked, 20);
+  // 31 of 100 is over it. One line: one entry, and nothing "together". A flag without --strict, the only failure with it.
+  const c = v('c', f([line('c')])), cs = v('c', f([line('c')]), true);
+  assert.deepEqual(c.tooBroad.map((b) => [b.id, b.matched, b.of, b.share]), [['c', 31, 100, 0.31]]);
+  assert.deepEqual([c.byClient.web.sideEffects, c.byClient.web.notApplied, c.byClient.web.expectationErrors, c.gaps.length], [0, 0, 0, 0]);
+  assert.equal(c.pass, true, 'too broad is only a flag'); assert.equal(cs.pass, false, '--strict fails on it'); assert.equal(cs.byClient.web.sideEffects, 0);
+  // Two lines of 20: each under the share, 40 of 100 together.
+  const ab = v('ab', f([line('a'), line('b')])), abs = v('ab', f([line('a'), line('b')]), true);
+  assert.deepEqual(ab.tooBroad.map((b) => [b.id, b.matched, b.of, b.share, b.lines]), [['all lines together', 40, 100, 0.4, ['a', 'b']]]);
+  assert.equal(ab.pass, true); assert.equal(abs.pass, false, '--strict fails on lines that are too broad together');
+  // An accept line counts in the sum; an element named by two lines counts once.
+  const acc = (g: string) => [{ rule: 'c/overlap', element: { selectorContains: `span.g${g}` }, screens: ['pay'], reason: 'r' }];
+  assert.deepEqual(v('a', f([line('a')], acc('b'))).tooBroad.map((b) => [b.id, b.matched]), [['all lines together', 40]]);
+  assert.equal(v('a', f([line('a')], acc('a'))).tooBroad.length, 0);
+  // check gives the same on the capture before the change.
+  const ck = (x: ExpectFile) => check(x, [cap(base)] as never, null);
+  assert.deepEqual(ck(f([line('a'), line('b')])).combined.map((b) => [b.matched, b.of, b.lines]), [[40, 100, ['a', 'b']]]);
+  assert.equal(ck(f([line('a')])).combined.length, 0); assert.equal(ck(f([line('a')])).lines[0].status, 'ok');
+  const one = ck(f([line('c')])); assert.equal(one.lines[0].status, 'too-broad'); assert.equal(one.combined.length, 0);
+  assert.deepEqual(ck(f([line('a')], acc('b'))).combined.map((b) => b.matched), [40]);
+  // An accept line that names nothing before the change is not an error in check: its element may come with the change.
+  const late = ck(f([line('a')], [{ rule: 'c/overlap', element: { text: 'Not there yet' }, screens: ['pay'], reason: 'r' }]));
+  assert.equal(late.lines[1].status, 'resolved-after'); assert.equal(late.pass, true);
+  // A screen under 20 elements is never measured.
+  const small = [...top, ...rows('').slice(0, 3)];
+  const sv = verify(f([{ id: 'all', element: { tag: 'span' }, change: 'colour' }]), file([], 'h') as never, new Map([[key, diffCaptures(cap(small) as never, cap([...top, ...rows('a').slice(0, 3)]) as never)]]) as never, null, {});
+  assert.equal(sv.byClient.web.asAsked, 3); assert.equal(sv.tooBroad.length, 0);
+  assert.equal(check(f([{ id: 'all', element: { tag: 'span' }, change: 'colour' }]), [cap(small)] as never, null).lines[0].status, 'ok');
+  // An appears line is measured on the capture after the change, where its elements are.
+  const news = Array.from({ length: 30 }, (_, k) => el('p', [200, 300 + 30 * k, 100, 20], { text: `New ${k}`, sel: `main > p.n:nth-of-type(${k + 1})` }));
+  const ap = verify(f([{ id: 'new', element: { textContains: 'New ' }, change: 'appears' }]), file([], 'h') as never, new Map([[key, diffCaptures(cap(base.slice(0, 40)) as never, cap([...base.slice(0, 40), ...news]) as never)]]) as never, null, {});
+  assert.equal(ap.expectations[0].result, 'as-asked'); assert.deepEqual(ap.tooBroad.map((b) => [b.id, b.matched, b.of]), [['new', 30, 70]]);
+  // A pattern with only `to` that nothing took is "not applied": the capture before the change could not have resolved it.
+  assert.equal(v('a', f([line('a'), { id: 'to', pattern: { to: 'rgb(1, 2, 3)' }, change: 'colour' }])).expectations[1].result, 'not-applied');
+});
+
+test('what a line names: a region asked to go is one element; a contrast value is read to 0.05; groups keep errors apart and count alpha', async () => {
+  const { check } = await import('../src/check.ts');
+  const list = el('div', [0, 300, 390, 900], { sel: 'main > div[data-testid="list"]' });
+  const rows = Array.from({ length: 30 }, (_, k) => el('span', [0, 300 + 30 * k, 200, 20], { text: `Row ${k}`, depth: 2, contrast: k === 0 ? 7.02 : 3, sel: `main > div[data-testid="list"] > span:nth-of-type(${k + 1})` }));
+  const base = [...top, list, ...rows];
+  const c = check({ schema: 'expect/0.1', summary: 's', changes: [{ id: 'g', pattern: { within: { testId: 'list' } }, change: 'goes' }, { id: 's', pattern: { within: { testId: 'list' } }, change: 'size' }, { id: 'seven', pattern: { from: 7 }, change: 'contrast' }] }, [cap(base)] as never, null);
+  assert.deepEqual(c.lines.map((l) => l.matched), [1, 31, 1]);
+  // Two elements with the same change in place: one now reaches past the right edge (worse), one does not. Two groups, never one.
+  const wide = { ...got, scrollWidth: 600 };
+  const b = [...top, el('span', [100, 100, 200, 20], { text: 'Far' }), el('span', [0, 140, 100, 20], { text: 'Near' }), el('i', [0, 200, 20, 20], { style: { color: 'rgba(0, 0, 0, 0.2)', fontSize: '14px' } })];
+  const h = [...top, el('span', [300, 100, 200, 20], { text: 'Far' }), el('span', [200, 140, 100, 20], { text: 'Near' }), el('i', [0, 200, 20, 20], { style: { color: 'rgba(0, 0, 0, 1)', fontSize: '14px' } })];
+  const p = diffCaptures(cap(b) as never, { ...cap(h), got: wide } as never);
+  const v = verify({ schema: 'expect/0.1', summary: 's', changes: [{ id: 'h', element: { text: 'Checkout' }, change: 'colour' }] }, file([], 'h') as never, new Map([[captureKey('pay', 'default', cond as never, 'web'), p]]) as never, null, {});
+  const moved = v.sideEffectGroups.filter((g) => g.what.includes('moved +200'));
+  assert.deepEqual(moved.map((g) => [g.error, g.count]), [[true, 1], [false, 1]]);
+  // A colour that only changed its alpha is sized by the alpha.
+  assert.equal(v.sideEffectGroups.find((g) => g.what.includes('rgba(0, 0, 0, 0.2)'))!.size, 204);
+});
+
+test('review 8: lines are told apart by position, named by what is there before the change, and summed against both captures', async () => {
+  const { check } = await import('../src/check.ts'); const { tooBroad } = await import('../src/verify.ts');
+  // The limits themselves.
+  assert.deepEqual([tooBroad(30, 100), tooBroad(31, 100), tooBroad(19, 19), tooBroad(20, 20), tooBroad(6, 20), tooBroad(7, 20)], [false, true, false, true, false, true]);
+  const grey = { color: 'rgb(200, 200, 200)', fontSize: '14px' }, dark = { color: 'rgb(90, 90, 90)', fontSize: '14px' };
+  const group = (k: number) => (k < 20 ? 'a' : k < 40 ? 'b' : k < 71 ? 'c' : 'd');
+  const rows = (changed: string, text = (k: number) => `Row ${k}`) => Array.from({ length: 98 }, (_, k) => el('span', [0, 300 + 30 * k, 200, 20], { text: text(k), style: changed.includes(group(k)) ? dark : grey, sel: `main > span.g${group(k)}:nth-of-type(${k + 1})` }));
+  const base = [...top, ...rows('')]; const key = captureKey('pay', 'default', cond as never, 'web');
+  const f = (changes: ExpectFile['changes'], accept?: ExpectFile['accept']): ExpectFile => ({ schema: 'expect/0.1', summary: 's', changes, ...(accept ? { accept } : {}) });
+  const line = (g: string, id = g) => ({ id, element: { selectorContains: `span.g${g}` }, change: 'colour' as const });
+  const pair = (head: unknown[], b: unknown[] = base) => new Map([[key, diffCaptures(cap(b) as never, cap(head) as never)]]) as never;
+  const v = (head: unknown[], x: ExpectFile, strict = false, b: unknown[] = base) => verify(x, file([], 'h') as never, pair(head, b), null, { strict });
+  // Two lines with one id are still two lines: summed, and the shared id is a gap. check refuses the second.
+  const same = v([...top, ...rows('ab')], f([line('a', 'x'), line('b', 'x')]));
+  assert.deepEqual(same.tooBroad.map((b) => [b.id, b.matched, b.of]), [['all lines together', 40, 100]]);
+  assert.ok(same.gaps.some((g) => g.reason.includes('share the id "x"'))); assert.equal(same.pass, false);
+  const sameC = check(f([line('a', 'x'), line('b', 'x')]), [cap(base)] as never, null);
+  assert.deepEqual(sameC.lines.map((l) => l.status), ['ok', 'expectation-error']); assert.equal(sameC.pass, false);
+  // A second line with the same id that names nothing before the change is an expectation error of its own (it used to borrow the first line's matches).
+  const base2 = [...top, el('span', [0, 100, 200, 20], { text: 'Total', sel: 'main > span.t' }), ...rows('')], head2 = [...top, el('span', [0, 100, 200, 20], { text: 'Totals', sel: 'main > span.t' }), ...rows('a')];
+  const borrowed = v(head2, f([line('a', 'x'), { id: 'x', element: { text: 'Totals' }, change: 'text' }]), false, base2);
+  assert.deepEqual(borrowed.expectations.map((r) => [r.result, r.matchedBefore]), [['as-asked', 20], ['expectation-error', 0]]);
+  // A line takes only what it names before the change. One element says "Paid" before; forty-one do after: the line is answered by one.
+  const paid = v([...top, ...rows('', (k) => (k < 41 ? `Paid ${k}!` : `Row ${k}`))], f([{ id: 'p', element: { textContains: 'Paid' }, change: 'text' }]), false, [...top, ...rows('', (k) => (k === 0 ? 'Paid 0' : `Row ${k}`))]);
+  assert.deepEqual([paid.byClient.web.asAsked, paid.byClient.web.sideEffects], [1, 40]); assert.equal(paid.expectations[0].matchedBefore, 1);
+  // The sum is measured against the capture before the change even when the capture after it is much larger.
+  const extra = Array.from({ length: 50 }, (_, k) => el('p', [200, 300 + 30 * k, 100, 20], { text: `New ${k}`, sel: `main > p.n:nth-of-type(${k + 1})` }));
+  assert.deepEqual(v([...top, ...rows('ab'), ...extra], f([line('a'), line('b')])).tooBroad.map((b) => [b.id, b.matched, b.of]), [['all lines together', 40, 100]]);
+  // What appeared counts in the sum, against the capture after the change: 20 named before and 30 that appeared are 50 of 130.
+  const ap = v([...top, ...rows('a'), ...extra.slice(0, 30)], f([line('a'), { id: 'new', element: { textContains: 'New ' }, change: 'appears' }]));
+  assert.deepEqual(ap.tooBroad.map((b) => [b.id, b.matched, b.of]), [['all lines together', 50, 130]]);
+  // Two patterns with only `to` are summed on what they took.
+  const mid = { color: 'rgb(120, 120, 120)', fontSize: '14px' };
+  const twoTo = v([...top, ...rows('a').map((e, k) => (k >= 20 && k < 40 ? { ...e, style: mid } : e))], f([{ id: 't1', pattern: { to: 'rgb(90, 90, 90)' }, change: 'colour' }, { id: 't2', pattern: { to: 'rgb(120, 120, 120)' }, change: 'colour' }]));
+  assert.deepEqual(twoTo.tooBroad.map((b) => [b.id, b.matched]), [['all lines together', 40]]);
+  // Two accept lines are two lines.
+  const acc = (g: string) => ({ rule: 'c/overlap', element: { selectorContains: `span.g${g}` }, screens: ['pay'], reason: 'r' });
+  assert.ok(v([...top, ...rows('')], f([{ id: 'h', element: { text: 'Checkout' }, change: 'colour' }], [acc('a'), acc('b')])).tooBroad.some((b) => b.id === 'all lines together' && b.matched === 41 && b.lines!.length === 3));
+  // A direction is read: "better" is not answered by a change that is neither, and never excuses a change for the worse on a tied measure.
+  const b3 = [...top, btn('Pay', [0, 100, 200, 40], { contrast: 7 }), btn('Go', [0, 160, 200, 40], { contrast: 7 })];
+  const h3 = [...top, notice, btn('Pay', [0, 100, 200, 40], { contrast: 1.2, style: { color: 'rgb(230, 230, 230)', fontSize: '14px' } }), btn('Go', [0, 160, 200, 40], { contrast: 6, style: { color: 'rgb(20, 20, 20)', fontSize: '14px' } })];
+  const dir = verify({ schema: 'expect/0.1', summary: 's', changes: [...expect.changes, { id: 'go', element: { name: 'Go' }, change: 'contrast', direction: 'better' }, { id: 'pay', element: { name: 'Pay' }, change: 'colour', direction: 'better' }] }, file([], 'h') as never, pair(h3, b3), null, {});
+  assert.equal(dir.expectations.find((r) => r.id === 'go')!.result, 'not-applied');
+  assert.ok(dir.differences.some((d) => d.anchor.includes('Pay') && d.error)); assert.equal(dir.byClient.web.sideEffectErrors, 1);
+  // A screen a line lists, on which it names nothing, is an expectation error in both commands, although the line names something elsewhere.
+  const home = { ...cap([...top, ...rows('').slice(0, 30)]), screen: { id: 'home', state: 'default' } };
+  const two = new Map([[key, diffCaptures(cap(base2) as never, cap(head2) as never)], [captureKey('home', 'default', cond as never, 'web'), diffCaptures(home as never, home as never)]]) as never;
+  const listed = f([{ id: 't', element: { text: 'Total' }, change: 'text', text: 'Totals', screens: ['pay', 'home'] }]);
+  const lv = verify(listed, { ...(file([], 'h') as object), coverage: { ...(file([], 'h') as { coverage: object }).coverage } } as never, two, null, {});
+  assert.equal(lv.expectations[0].result, 'expectation-error'); assert.ok(lv.expectations[0].why.includes('home'));
+  assert.equal(check(listed, [cap(base2), home] as never, null).lines[0].status, 'expectation-error');
+  assert.equal(check(f([{ id: 't', element: { text: 'Total' }, change: 'text', text: 'Totals', screens: ['pay'] }]), [cap(base2), home] as never, null).lines[0].status, 'ok');
 });

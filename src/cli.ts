@@ -1,4 +1,4 @@
-// Command line. Commands: run, diff, compare, verify, map, select, validate.
+// Command line. Commands: run, diff, compare, check, verify, map, select, validate.
 import fs from 'node:fs';
 import path from 'node:path';
 import { TOOL_NAME, TOOL_VERSION } from './constants.ts';
@@ -7,9 +7,10 @@ import type { Target, RunOptions } from './runner.ts';
 import { validateFile, validate } from './validate.ts';
 import { serveDir } from './serve.ts';
 import { compareFiles } from './compare.ts';
-import { pairRuns } from './rundiff.ts';
+import { pairRuns, loadCaptures } from './rundiff.ts';
 import { diffFile } from './diff.ts';
 import type { DiffFile } from './diff.ts';
+import { check } from './check.ts';
 import { verify } from './verify.ts';
 import type { ExpectFile, Workspace } from './verify.ts';
 import { pathToFileURL } from 'node:url';
@@ -26,10 +27,13 @@ const HELP = `${TOOL_NAME} ${TOOL_VERSION}
                                                              compare two runs element by element on what was measured (their saved captures):
                                                              changed, moved, worsened, appeared, gone. Fails on a worsened element or a new error finding.
                                                              --findings-only: no captures, compare the checker findings by anchor
+  ${TOOL_NAME} check --expect <expect.json> --before <run folder> [--workspace <file>] [--out <folder>]
+                                                             list what each line of an expect file names on the run before the change
   ${TOOL_NAME} verify --expect <expect.json> --base <findings.json> --head <findings.json> --out <folder> [--workspace <file>] [--strict]
                                                              sort every difference against the stated intent: as asked, consequence, side effect, not applied.
-                                                             Fails on a change that was not applied, on a side effect that made something worse, on a new
-                                                             error finding and on a client that was not checked. --strict: any side effect fails.
+                                                             Fails on a change that was not applied, on an expectation that names nothing before the change,
+                                                             on a side effect that made something worse, on a new error finding and on a client that was
+                                                             not checked. --strict: any side effect fails, and any line (or all together) that is too broad.
   ${TOOL_NAME} map --root <app folder> [--out screens.json]  build a screen map for a routed web app
   ${TOOL_NAME} select --screens <screens.json> (--base <ref> [--head <ref>] | --files a,b)   list the screens a change touches
   ${TOOL_NAME} validate <file.json> ...                      check capture or findings files against their schema
@@ -180,6 +184,23 @@ async function main(): Promise<number> {
     return finish({ file: head, timings: [], diff }, outDir);
   }
 
+  if (cmd === 'check') {
+    if (typeof flags.expect !== 'string' || typeof flags.before !== 'string') { console.error('check needs --expect <expect.json> --before <run folder or its findings.json> [--workspace <file>] [--out <folder>]'); return 2; }
+    const expect: ExpectFile = JSON.parse(fs.readFileSync(flags.expect, 'utf8')); const workspace: Workspace | null = typeof flags.workspace === 'string' ? JSON.parse(fs.readFileSync(flags.workspace, 'utf8')) : null;
+    const bad = validate(expect); if (bad.length) { console.error('the expect file does not match its schema:\n  ' + bad.slice(0, 8).join('\n  ')); return 2; }
+    const dir = fs.statSync(flags.before).isDirectory() ? path.resolve(flags.before) : path.dirname(path.resolve(flags.before));
+    const caps = loadCaptures(dir); if (!caps || !caps.size) { console.error('check needs the saved captures of the run before the change (run without --no-captures)'); return 1; }
+    const c = check(expect, [...caps.values()], workspace);
+    if (typeof flags.out === 'string') { fs.mkdirSync(path.resolve(flags.out), { recursive: true }); fs.writeFileSync(path.join(path.resolve(flags.out), 'check.json'), JSON.stringify(c, null, 1)); }
+    console.log(`${c.pass ? 'OK   ' : 'ERROR'} ${c.summary}`);
+    for (const l of c.lines) {
+      console.log(`  ${l.status.padEnd(17)} ${l.id} (${l.client}${l.change ? ', ' + l.change : ''}): ${l.why}`);
+      for (const sc of l.screens) { if (!sc.matched && l.status !== 'ok') continue; console.log(`      ${sc.screen} ${sc.at}: ${sc.matched} of ${sc.of} elements (${Math.round(sc.share * 100)}%)${sc.tooBroad ? '  TOO BROAD' : ''}`); for (const e of sc.examples.slice(0, SHOW_WARNINGS ? 6 : 3)) console.log(`          ${e}`); }
+      for (const h of l.hints || []) { console.log(`      alone, ${h.field} = ${JSON.stringify(h.value)} matches ${h.matched}`); for (const e of h.examples) console.log(`          ${e}`); }
+    }
+    for (const b of c.combined) console.log(`  too broad together: ${b.lines.length} lines (${b.lines.join(', ')}) name ${b.matched} of ${b.of} elements (${Math.round(b.share * 100)}%) on ${b.screen} ${b.at}`);
+    return c.pass ? 0 : 1;
+  }
   if (cmd === 'verify') {
     for (const k of ['expect', 'base', 'head', 'out']) if (typeof flags[k] !== 'string') { console.error('verify needs --expect <expect.json> --base <findings.json> --head <findings.json> --out <folder>'); return 2; }
     const read = (k: string) => JSON.parse(fs.readFileSync(flags[k] as string, 'utf8'));
@@ -199,8 +220,9 @@ async function main(): Promise<number> {
     fs.writeFileSync(path.join(outDir, 'findings.json'), JSON.stringify(head, null, 1));
     fs.writeFileSync(path.join(outDir, 'diff.json'), JSON.stringify(diffFile([...pr.pairings.values()], { startedAt: base.run.startedAt }, { startedAt: head.run.startedAt }, pr.notCompared)));
     console.log(`${v.pass ? 'PASS' : 'FAIL'}  ${v.summary}`);
-    for (const [c, x] of Object.entries(v.byClient)) console.log(`  ${c}: ${x.checked ? `${x.pass ? 'pass' : 'fail'}  as asked ${x.asAsked}, consequences ${x.consequences}, side effects ${x.sideEffects} (${x.sideEffectErrors} made something worse), not applied ${x.notApplied}, new errors ${x.newErrors}${x.acceptedErrors ? `, accepted errors ${x.acceptedErrors}` : ''}` : 'not checked: no capture of this client'}`);
+    for (const [c, x] of Object.entries(v.byClient)) console.log(`  ${c}: ${x.checked ? `${x.pass ? 'pass' : 'fail'}  as asked ${x.asAsked}, consequences ${x.consequences}, side effects ${x.sideEffects} (${x.sideEffectErrors} made something worse), not applied ${x.notApplied}, expectation errors ${x.expectationErrors}, new errors ${x.newErrors}${x.acceptedErrors ? `, accepted errors ${x.acceptedErrors}` : ''}` : 'not checked: no capture of this client'}`);
     for (const r of v.expectations) console.log(`  ${r.result.padEnd(11)} ${r.id} (${r.client}): ${r.why}`);
+    for (const b of [...v.tooBroad.filter((t) => t.lines), ...v.tooBroad.filter((t) => !t.lines).slice(0, 8)]) console.log(`  too broad   ${b.id}${b.lines ? ` [${b.lines.join(', ')}]` : ''} (${b.client}): names ${b.matched} of ${b.of} elements (${Math.round(b.share * 100)}%) on ${b.screen} ${b.at}; it asks for whatever it reaches${v.strict ? '' : ' (fails only with --strict)'}`);
     const bads = v.differences.filter((d) => d.sort === 'side-effect' && d.error);
     // Side effects, grouped: one line for all elements that changed in the same way, the largest change first.
     const gs = v.sideEffectGroups; if (gs.length) console.log(`  side effects in ${gs.length} group(s)${v.strict ? '' : ' (a side effect fails only when it made something worse, or with --strict)'}:`);

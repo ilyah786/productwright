@@ -41,3 +41,7 @@ export type Thresholds = typeof DEFAULT_THRESHOLDS;
 
 // Lets a page script read the role and accessible name the browser computes for an element (Element.computedRole, computedName).
 export const BROWSER_FLAG = '--enable-blink-features=ComputedAccessibilityInfo';
+// A line of an expect file that reaches more than this share of a screen's elements is flagged as too broad (screens of TOO_BROAD_MIN_ELEMENTS or more).
+// Why 0.3: see docs/compare-verify.md, "Too broad". Provisional, like the replaced limits.
+export const TOO_BROAD_SHARE = 0.3;
+export const TOO_BROAD_MIN_ELEMENTS = 20;

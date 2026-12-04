@@ -14,7 +14,7 @@
 // an element that got worse is never a consequence.
 import type { CaptureElement, Client, FindingsFile } from './types.ts';
 import type { Change, ElementDiff, Measure, Pairing } from './diff.ts';
-import { TOOL_NAME, TOOL_VERSION, VERIFY_SCHEMA } from './constants.ts';
+import { TOOL_NAME, TOOL_VERSION, VERIFY_SCHEMA, TOO_BROAD_SHARE, TOO_BROAD_MIN_ELEMENTS } from './constants.ts';
 import { condKey, replacedReason } from './compare.ts';
 import { stableId, parentsOf, isInside, elementIndex, captureKey } from './diff.ts';
 
@@ -52,14 +52,19 @@ export type Sort = 'as-asked' | 'consequence' | 'side-effect';
 // Side effects that share a property and the same before and after values (for a box: the same change in place and size), as one line.
 export type SideEffectGroup = { client: Client; what: string; count: number; size: number; error: boolean; screens: string[]; examples: { screen: string; at: string; anchor: string }[] };
 export type SortedDifference = { client: Client; screen: string; at: string; anchor: string; selector: string; verdict: ElementDiff['verdict']; sort: Sort; error: boolean; why: string; expectation?: string; changes: string[] };
-export type ExpectationResult = { id: string; client: Client; result: 'as-asked' | 'not-applied' | 'not-checked'; why: string; shownAt: string[]; missingAt: string[] };
-export type ClientVerdict = { pass: boolean; checked: boolean; asAsked: number; consequences: number; sideEffects: number; sideEffectErrors: number; notApplied: number; newErrors: number; acceptedErrors: number };
+export type ExpectationResult = { id: string; client: Client; result: 'as-asked' | 'not-applied' | 'not-checked' | 'expectation-error'; why: string; shownAt: string[]; missingAt: string[]; matchedBefore?: number };
+// A line that reaches more than TOO_BROAD_SHARE of a screen's elements: it asks for whatever it reaches, so it explains little.
+// `lines` is set on the combined entry: every line of the file taken together on one capture (id "all lines together").
+export type TooBroad = { id: string; client: Client; screen: string; at: string; matched: number; of: number; share: number; lines?: string[] };
+export const COMBINED = 'all lines together';
+export type ClientVerdict = { pass: boolean; checked: boolean; asAsked: number; consequences: number; sideEffects: number; sideEffectErrors: number; notApplied: number; expectationErrors: number; newErrors: number; acceptedErrors: number };
 export type VerifyFile = {
   schema: string; tool: { name: string; version: string }; summary: string;
   pass: boolean; strict: boolean; gaps: { screen: string; reason: string }[];
   byClient: Record<string, ClientVerdict>;
   expectations: ExpectationResult[];
   differences: SortedDifference[];   // moved elements that are consequences are counted, not listed
+  tooBroad: TooBroad[];                  // lines that reach more than a set share of a screen: flagged, and a failure only with --strict
   sideEffectGroups: SideEffectGroup[];   // every side effect, grouped; ordered by errors first, then by the size of the change
   replacedErrors: NewError[];            // errors on replaced screens from rules that may fail a run alone: not compared, and they fail the run
   newErrors: NewError[];
@@ -69,7 +74,7 @@ export type VerifyFile = {
 export type NewError = { client: Client; screen: string; at: string; rule: string; anchor: string; message: string; affects?: string; why?: string };
 
 export function matches(e: CaptureElement, m: Matcher): boolean {
-  if (Object.values(m).some((v) => v === '')) return false;   // an empty string would match every element
+  if (Object.values(m).some((v) => typeof v === 'string' && v.trim() === '')) return false;   // an empty string would match every element
   if (m.testId !== undefined && !e.sel.endsWith(`[data-testid="${m.testId}"]`)) return false;
   if (m.id !== undefined && stableId(e.sel) !== `#${m.id}` && !e.sel.endsWith(`#${m.id}`)) return false;
   if (m.role !== undefined && e.role !== m.role) return false;
@@ -102,21 +107,57 @@ const answers = (x: Expectation, c: Change): boolean => {
     default: return false;
   }
 };
+// The values an element shows in one capture for a kind of change that has one value (see VALUED).
+export function valuesOf(e: CaptureElement, kind: ChangeKind): string[] {
+  switch (kind) {
+    case 'colour': return [e.style.color, e.style.backgroundColor, e.bg].filter((v): v is string => !!v);
+    case 'contrast': return e.contrast === undefined ? [] : [String(e.contrast)];
+    case 'text': return [e.text || '']; case 'name': return [e.name || e.text || '']; case 'role': return e.role ? [e.role] : [];
+    default: return [];
+  }
+}
+const sameAs = (kind: ChangeKind, got: unknown, want: unknown) => (kind === 'contrast' ? Math.abs(Number(got) - Number(want)) < 0.05 : String(got) === String(want));
+// Which elements of ONE capture a line names, before any comparison. `m` is the matcher of the element or of the region; null for a pattern with values only.
+// With `from`, only elements that show that value now. Returns null when the capture cannot say: a pattern with only `to` and no region.
+export function resolveLine(x: Expectation, m: Matcher | null, els: CaptureElement[]): number[] | null {
+  const from = x.pattern?.from;
+  if (m === null && from === undefined) return null;
+  let idx: number[];
+  if (m === null) idx = els.map((_, j) => j);
+  else { const hit = els.map((e) => matches(e, m));
+    if (!x.pattern || x.change === 'appears' || x.change === 'goes') idx = hit.map((h, j) => (h ? j : -1)).filter((j) => j >= 0);
+    else { const up = parentsOf(els); idx = els.map((_, j) => { for (let k = j; k >= 0; k = up[k]) if (hit[k]) return j; return -1; }).filter((j) => j >= 0); } }
+  return from === undefined ? idx : idx.filter((j) => valuesOf(els[j], x.change).some((v) => sameAs(x.change, v, from)));
+}
+// A line that cannot be read at all, whatever the captures hold. `check` and `verify` both refuse it.
+export function refusal(x: Expectation): string | null {
+  const values = x.pattern && (x.pattern.from !== undefined || x.pattern.to !== undefined);
+  if (x.element !== undefined && x.pattern) return 'the expectation gives both an element and a pattern; give one';
+  if (values && !VALUED.includes(x.change)) return `from and to are read for ${VALUED.join(', ')} only, not for ${x.change}`;
+  if (x.element === undefined && x.pattern?.within === undefined && !values) return 'the expectation names no element and no pattern';
+  return null;
+}
+export const tooBroad = (matched: number, of: number) => of >= TOO_BROAD_MIN_ELEMENTS && matched / of > TOO_BROAD_SHARE;
 const describe = (c: Change) => `${c.measure} (${c.what}): ${c.base} -> ${c.head}${c.direction === 'neutral' ? '' : `, ${c.direction}`}`;
 
 export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<string, Pairing>, workspace: Workspace | null, opts: { strict?: boolean } = {}): VerifyFile {
+  const broad: TooBroad[] = [];
+  // Everything the lines of the file name on one capture, taken together: one broad line split into several is still broad.
+  // Kept as elements of the capture before the change; an element named only after it (appeared, or an accept line) is counted when it has no pair before.
+  // Lines are told apart by their position in the file, never by their id: two lines may carry the same id.
+  const union = new Map<Pairing, { base: Set<number>; headOnly: Set<number>; lines: Map<string, string> }>();
+  const name = (p: Pairing, key: string, id: string, idx: number[], side: 'base' | 'head') => { if (!idx.length) return; const u = union.get(p) || union.set(p, { base: new Set(), headOnly: new Set(), lines: new Map() }).get(p)!; u.lines.set(key, id);
+    for (const j of idx) { if (side === 'base') u.base.add(j); else if (p.baseOf[j] >= 0) u.base.add(p.baseOf[j]); else u.headOnly.add(j); } };
   const clients: Client[] = workspace ? [...new Set(workspace.repositories.map((r) => r.client))] : ['web'];
   const captured = new Set<Client>([...pairings.values()].map((p) => p.diff.client));
   const gaps: VerifyFile['gaps'] = [...head.coverage.gaps];
   const differences: SortedDifference[] = []; const results: ExpectationResult[] = [];
   const by: Record<string, ClientVerdict> = {};
-  for (const c of new Set([...clients, ...captured])) by[c] = { pass: true, checked: captured.has(c), asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, newErrors: 0, acceptedErrors: 0 };
+  for (const c of new Set([...clients, ...captured])) by[c] = { pass: true, checked: captured.has(c), asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, expectationErrors: 0, newErrors: 0, acceptedErrors: 0 };
   // null: a pattern with no region, which looks at every element.
   const matcherFor = (x: Expectation, client: Client): Matcher | string | null => {
-    const el = x.element ?? x.pattern?.within; const values = x.pattern && (x.pattern.from !== undefined || x.pattern.to !== undefined);
-    if (x.element !== undefined && x.pattern) return 'the expectation gives both an element and a pattern; give one';
-    if (values && !VALUED.includes(x.change)) return `from and to are read for ${VALUED.join(', ')} only, not for ${x.change}`;
-    if (el === undefined) return x.pattern && (x.pattern.from !== undefined || x.pattern.to !== undefined) ? null : 'the expectation names no element and no pattern';
+    const el = x.element ?? x.pattern?.within; const no = refusal(x); if (no) return no;
+    if (el === undefined) return null;
     if (typeof el !== 'string') return client === 'web' ? el : `expectation gives a web matcher only; name a workspace element to cover ${client}`;
     const m = workspace?.elements?.[el]?.[client];
     return m || `the workspace does not say how to find "${el}" on ${client}`;
@@ -126,11 +167,11 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   const fromTo = (x: Expectation, c: Change) => !x.pattern || ((x.pattern.from === undefined || sameValue(c, c.base, x.pattern.from)) && (x.pattern.to === undefined || sameValue(c, c.head, x.pattern.to)));
   // per capture: which differing elements an expectation asked for
   const asked = new Map<Pairing, Map<number, { x: Expectation; id: string }[]>>();   // key: index in diff.elements
-  const onReplaced = new Set<string>(); const shown: Record<string, Set<string>> = {}, looked: Record<string, Set<string>> = {}, found: Record<string, Set<string>> = {};
+  const onReplaced = new Set<string>(); const unresolved = new Set<string>(); const matched: Record<string, number> = {}; const matchedOn: Record<string, Map<string, number>> = {}; const shown: Record<string, Set<string>> = {}, looked: Record<string, Set<string>> = {}, found: Record<string, Set<string>> = {};
   expect.changes.forEach((x, n) => {
     const id = x.id || `change ${n + 1}`;
     for (const client of x.clients || clients) {
-      const k = `${id}|${client}`; shown[k] = new Set(); looked[k] = new Set(); found[k] = new Set();
+      const k = `${n}|${client}`; shown[k] = new Set(); looked[k] = new Set(); found[k] = new Set();
       const m = matcherFor(x, client);
       if (!captured.has(client)) { results.push({ id, client, result: 'not-checked', why: `no capture of the ${client} client in these runs`, shownAt: [], missingAt: [] }); continue; }
       if (typeof m === 'string') { results.push({ id, client, result: 'not-checked', why: m, shownAt: [], missingAt: [] }); continue; }
@@ -146,16 +187,27 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
         const reach = (els: CaptureElement[]) => { if (m === null) return els.map((_, j) => j); const hit = els.map((e) => matches(e, m)); if (!x.pattern || x.change === 'appears' || x.change === 'goes') return hit.map((h, j) => (h ? j : -1)).filter((j) => j >= 0);
           const up = parentsOf(els); return els.map((_, j) => { for (let k = j; k >= 0; k = up[k]) if (hit[k]) return j; return -1; }).filter((j) => j >= 0); };
         const inHeadList = reach(p.head.elements), inBaseList = reach(p.base.elements); const inHead = new Set(inHeadList), inBase = new Set(inBaseList);
+        // What the line names on the capture before the change. An appears line is resolved after it: before, it should name nothing.
+        const before = x.change === 'appears' ? resolveLine(x, m, p.head.elements) : resolveLine(x, m, p.base.elements);
+        if (before === null) unresolved.add(k); else { name(p, `c${n}`, id, before, x.change === 'appears' ? 'head' : 'base'); matched[k] = (matched[k] || 0) + before.length; (matchedOn[k] ||= new Map()).set(d.screen, (matchedOn[k].get(d.screen) || 0) + before.length); const of = (x.change === 'appears' ? p.head : p.base).elements.length;
+          if (tooBroad(before.length, of)) broad.push({ id, client, screen: d.screen, at: condKey(d.conditions), matched: before.length, of, share: Math.round((before.length / of) * 1000) / 1000 }); }
         if (inHead.size || inBase.size) found[k].add(where);
+        let hits = 0; const took: number[] = [];
         d.elements.forEach((e, idx) => {
           const at = p.at[idx];
           const hit = x.change === 'appears' ? e.verdict === 'appeared' && inHead.has(at.head)
             : x.change === 'goes' ? e.verdict === 'gone' && inBase.has(at.base)
-            : at.head >= 0 && inHead.has(at.head) && e.changes.some((c) => answers(x, c) && fromTo(x, c));
+            // An element is named by what it is BEFORE the change, as `check` lists it: a text that changes is named by its old text.
+            // (Naming it also by what it is after the change let a line take elements that `check` never listed and that no share measured: review 8.)
+            // A pattern with only `to` has nothing to name before the change, so it is named by what it took.
+            : at.head >= 0 && (before === null ? inHead.has(at.head) : at.base >= 0 && inBase.has(at.base)) && e.changes.some((c) => answers(x, c) && fromTo(x, c));
           if (!hit) return;
-          shown[k].add(where);
+          hits++; shown[k].add(where); if (at.head >= 0) took.push(at.head);
           const mine = asked.get(p) || new Map(); asked.set(p, mine); (mine.get(idx) || mine.set(idx, []).get(idx)!).push({ x, id });
         });
+        // A line the capture before the change could not resolve (a pattern with only `to`) is measured on what it took.
+        if (before === null) name(p, `c${n}`, id, took, 'head');
+        if (before === null && tooBroad(hits, p.head.elements.length)) broad.push({ id, client, screen: d.screen, at: condKey(d.conditions), matched: hits, of: p.head.elements.length, share: Math.round((hits / p.head.elements.length) * 1000) / 1000 });
       }
       // Each dimension the expectation names is strict: the change must show on every screen, width or theme it lists.
       // A dimension it leaves out needs one: one screen, one width, one theme.
@@ -173,7 +225,18 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
         : !found[k].size ? 'the element was not found on any capture looked at'
         : shown[k].size ? `the change does not show everywhere it was asked for: missing on ${bad.slice(0, 4).join(', ')}${bad.length > 4 ? ', ...' : ''}${x.widths || x.themes ? ' at one of the widths or themes named' : ''}`
         : `the element was found, and its ${x.change} did not change${x.direction ? ` for the ${x.direction}` : ''}`;
-      results.push({ id, client, result: ok ? 'as-asked' : 'not-applied', why, shownAt: [...shown[k]].sort(), missingAt: missing.sort() });
+      // An expectation error is a fault in the expect file, not in the change: the line names nothing that is there before the change
+      // (after it, for an appears line: then nothing like it appeared and it is "not applied"), or it names screens that were not captured.
+      // It is decided before "as asked": a line that names nothing before the change is wrong even when it happens to match after it.
+      const resolvable = !unresolved.has(k) && x.change !== 'appears';
+      const nothing = looked[k].size > 0 && resolvable && !matched[k];
+      const all = [...pairings.values()].filter((q) => q.diff.client === client);
+      const lost = [...(x.screens || []).filter((sc) => !all.some((q) => q.diff.screen === sc)).map((sc) => `screen ${sc}`), ...(x.widths || []).filter((wd) => !all.some((q) => q.diff.conditions.width === wd)).map((wd) => `width ${wd}`), ...(x.themes || []).filter((th) => !all.some((q) => q.diff.conditions.theme === th)).map((th) => `theme ${th}`)];
+      const empty = resolvable && !nothing ? (x.screens || []).filter((sc) => cells.some((c) => c.screen === sc) && !matchedOn[k]?.get(sc)) : [];
+      const noScreen = lost.length > 0 || (!looked[k].size && !onReplaced.has(k));
+      const result = nothing || noScreen || empty.length ? 'expectation-error' : ok ? 'as-asked' : 'not-applied';
+      const say = nothing ? `the line matches no element on the capture before the change, on any of the ${looked[k].size} capture(s) it names: the expectation is wrong, or the element is not on these screens. Run "check" on the before capture` : noScreen ? `the line names screens, widths or themes that were not captured${lost.length ? ': ' + lost.join(', ') : ''}` : empty.length ? `the line names nothing before the change on a screen it lists: ${empty.join(', ')}` : why;
+      results.push({ id, client, result, why: say, shownAt: [...shown[k]].sort(), missingAt: missing.sort(), ...(unresolved.has(k) ? {} : { matchedBefore: matched[k] || 0 }) });
     }
   });
 
@@ -207,12 +270,11 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
         const tied = new Set<Measure>(xs.flatMap((q) => TIED[q.x.change]));
         // A change for the worse is answered only by an expectation that says "worse". An expectation with no direction, or a pattern over a
         // whole region, does not make a worsened element "as asked" (review 6: one page-wide pattern passed a full regression).
-        const saysWorse = xs.some((q) => q.x.direction === 'worse');
+        // The diff calls an element worsened only when one of its changes is for the worse, so every worsened element with no "worse" line has a stray change.
         const stray = e.changes.filter((c) => c.direction === 'worse' && !xs.some((q) => q.x.direction === 'worse' && answers(q.x, c)));
-        if (worse && !saysWorse && !stray.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and the element got worse; no expectation says "worse"`, true, xs[0].id);
         if (stray.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and it also got worse: ${stray.map(describe).join('; ')}`, true, xs[0].id);
         const untied = e.changes.filter((c) => !xs.some((q) => answers(q.x, c)) && !tied.has(c.measure));
-        if (untied.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and something not asked also changed on it: ${untied.map(describe).join('; ')}`, worse && !saysWorse, xs[0].id);
+        if (untied.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and something not asked also changed on it: ${untied.map(describe).join('; ')}`, false, xs[0].id);
         return push('as-asked', `answers ${xs.map((q) => q.id).join(', ')}`, false, xs[0].id);
       }
       if (worse) return push('side-effect', `got worse and no expectation names it: ${e.changes.filter((c) => c.direction === 'worse').map(describe).join('; ')}`, true);
@@ -276,7 +338,7 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   const insideAsked = (p: Pairing, j: number): string | undefined => { const up = parentsCache.get(p) || parentsCache.set(p, parentsOf(p.head.elements)).get(p)!; const named = askedHead.get(p); for (let k = up[j]; k >= 0 && named; k = up[k]) if (named.has(k)) return named.get(k); return undefined; };
   const byKey = new Map<string, Pairing>(); for (const p of pairings.values()) byKey.set(captureKey(p.diff.screen, p.diff.state, p.diff.conditions, p.diff.client), p);
   for (const f of head.findings) if (f.status === 'new' && f.checkerSeverity === 'error') {
-    const c = f.client || 'web'; const v = (by[c] ||= { pass: true, checked: true, asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, newErrors: 0, acceptedErrors: 0 });
+    const c = f.client || 'web'; const v = (by[c] ||= { pass: true, checked: true, asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, expectationErrors: 0, newErrors: 0, acceptedErrors: 0 });
     const rule = `${f.rule.checker}/${f.rule.id}`;
     const row: NewError = { client: c, screen: f.screen, at: condKey(f.conditions), rule, anchor: f.element ? f.element.anchor : '(page)', message: f.message.slice(0, 200) };
     // Is the error on an element the change was meant to affect?
@@ -290,14 +352,29 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
     }
     v.newErrors++; newErrors.push(row);
   }
+  // Accept lines are measured for breadth like any other line, on the capture after the change (their errors are there).
+  (expect.accept || []).forEach((a, n) => { for (const p of pairings.values()) { const d = p.diff; if (d.replaced || !a.screens.includes(d.screen) || (a.widths && !a.widths.includes(d.conditions.width))) continue;
+    const m = typeof a.element === 'string' ? workspace?.elements?.[a.element]?.[d.client] : d.client === 'web' ? a.element : undefined; if (!m) continue;
+    const hitAt = p.head.elements.map((e, j) => (matches(e, m) ? j : -1)).filter((j) => j >= 0); const hit = hitAt.length; name(p, `a${n}`, `accept ${n + 1} (${a.rule})`, hitAt, 'head');
+    if (tooBroad(hit, p.head.elements.length)) broad.push({ id: `accept ${n + 1} (${a.rule})`, client: d.client, screen: d.screen, at: condKey(d.conditions), matched: hit, of: p.head.elements.length, share: Math.round((hit / p.head.elements.length) * 1000) / 1000 }); } });
+  // Measured twice, each against its own capture, and flagged when either is over the share: as elements of the capture before the change
+  // (what `check` shows), and as elements of the capture after it (which also holds what appeared).
+  for (const [p, u] of union) { if (u.lines.size < 2) continue;
+    const nb = u.base.size, ob = p.base.elements.length, nh = [...u.base].filter((i) => p.headOf[i] >= 0).length + u.headOnly.size, oh = p.head.elements.length;
+    const [n, of] = tooBroad(nb, ob) ? [nb, ob] : [nh, oh];
+    if (tooBroad(n, of)) broad.unshift({ id: COMBINED, client: p.diff.client, screen: p.diff.screen, at: condKey(p.diff.conditions), matched: n, of, share: Math.round((n / of) * 1000) / 1000, lines: [...u.lines.values()] }); }
+  // Two lines with one id cannot be told apart in the report.
+  const ids = [...expect.changes.map((x, n) => x.id || `change ${n + 1}`), ...(expect.accept || []).map((a, n) => `accept ${n + 1} (${a.rule})`)];
+  for (const d of new Set(ids.filter((v, i) => ids.indexOf(v) !== i))) gaps.push({ screen: '(expectation)', reason: `two lines of the expect file share the id "${d}"; give each line its own id` });
   // An accept line that accepted nothing is stale: it could accept a later error nobody looked at.
   (expect.accept || []).forEach((a, n) => { if (!usedAccept.has(a)) gaps.push({ screen: '(expectation)', reason: `accept line ${n + 1} (${a.rule}) accepted no new error: an accept line applies only to a new error of that rule on an element the change was meant to affect. Remove it or correct it` }); });
   for (const r of results) {
     if (r.result === 'not-applied') by[r.client].notApplied++;
+    if (r.result === 'expectation-error') by[r.client].expectationErrors++;
     if (r.result === 'not-checked') gaps.push({ screen: '(expectation)', reason: `${r.id} was not checked on ${r.client}: ${r.why}` });
   }
-  for (const [c, v] of Object.entries(by)) v.pass = v.checked && !replacedClients.has(c) && v.notApplied === 0 && v.sideEffectErrors === 0 && v.newErrors === 0 && (!opts.strict || v.sideEffects === 0) && !results.some((r) => r.client === c && r.result === 'not-checked');
+  for (const [c, v] of Object.entries(by)) v.pass = v.checked && !replacedClients.has(c) && v.notApplied === 0 && v.expectationErrors === 0 && (!opts.strict || !broad.some((b) => b.client === c)) && v.sideEffectErrors === 0 && v.newErrors === 0 && (!opts.strict || v.sideEffects === 0) && !results.some((r) => r.client === c && r.result === 'not-checked');
   if (!expect.changes.length) gaps.push({ screen: '(expectation)', reason: 'the expect file states no change, so nothing can be as asked' });
   const pass = gaps.length === 0 && Object.values(by).every((v) => v.pass);
-  return { schema: VERIFY_SCHEMA, tool: { name: TOOL_NAME, version: TOOL_VERSION }, summary: expect.summary, pass, strict: !!opts.strict, gaps, byClient: by, expectations: results, differences, sideEffectGroups, replacedErrors, newErrors, acceptedErrors };
+  return { schema: VERIFY_SCHEMA, tool: { name: TOOL_NAME, version: TOOL_VERSION }, summary: expect.summary, pass, strict: !!opts.strict, gaps, byClient: by, expectations: results, differences, tooBroad: broad, sideEffectGroups, replacedErrors, newErrors, acceptedErrors };
 }

@@ -17,6 +17,7 @@
    "sideEffects": 6,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -30,7 +31,8 @@
    "shownAt": [
     "schedules 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 116
   }
  ],
  "differences": [
@@ -687,6 +689,17 @@
    "changes": [
     "box (place and size): 390,428,100,91 -> 390,437,100,94"
    ]
+  }
+ ],
+ "tooBroad": [
+  {
+   "id": "mobile-schedule-names-step-up",
+   "client": "web",
+   "screen": "schedules",
+   "at": "390x844-default-light",
+   "matched": 116,
+   "of": 174,
+   "share": 0.667
   }
  ],
  "sideEffectGroups": [

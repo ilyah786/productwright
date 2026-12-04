@@ -22,6 +22,12 @@ MPL-2.0 (axe-core) is a file-level copyleft licence: the package is used unchang
 | ajv | 8.17.1 | MIT | direct |
 | playwright | 1.62.1 | Apache-2.0 | direct |
 
+## Written independently: how much of an element can be seen
+
+The function `seenOf` in `src/capture.ts` was written for this tool, without reference to any other checker. It uses the browser's standard hit test (`document.elementFromPoint`), as any page script that asks "what is on top here" does.
+
+ViewLint (AGPL-3.0-only) has a rule that uses the same browser call, and the two were compared on 3 December 2026 against ViewLint 1.0.0 as installed from npm: no shared code was found. They differ in what they do. This tool samples 5 points of every element that has text or is a control (the centre and the four corners, set in by at most 3 px); it counts, per element, the points cut off by a clipping box, the points scrolled out of view and the points under another element, and records which element is on top. It raises no finding from that: the counts are stored in the capture and compared between two runs. ViewLint samples 9 points of a control and reports a finding from one page. The limits, the names and the surrounding code are different. ViewLint's own source repository has not been compared yet; that is to be done before this repository is made public.
+
 ## Not installed by this tool
 
 The checkers that were only test subjects are not installed, wrapped or copied here. Their licences: ViewLint (AGPL-3.0-only), rlint (MIT), renderlint (MIT), HTML_CodeSniffer (BSD-3-Clause), IBM Equal Access (Apache-2.0), Siteimprove Alfa (MIT), QualWeb (ISC), Viewport Sentinel (Apache-2.0), Playwright Layout Inspector (MIT), layout-inspector-mcp (MIT), ViewProbe (MIT), responsive-audit (MIT); and Lighthouse (Apache-2.0). No code of ViewLint or of any other GPL or AGPL project is in this repository.

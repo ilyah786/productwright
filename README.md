@@ -68,7 +68,7 @@ Per element: `changed`, `moved` (displaced with its neighbours by the same amoun
 
 `compare` fails on a worsened element, on a control that went (an interactive element with a name that is no longer there), on a new finding that a checker calls an error, and on any coverage gap.
 
-`verify` fails on a change that was not applied, a side effect that made something worse, a control that went without being asked to, a new error finding, a client that was not checked, and any coverage gap. `--strict` fails on any side effect.
+`verify` fails on a change that was not applied, an expectation that names nothing before the change (an expectation error, counted apart), a side effect that made something worse, a control that went without being asked to, a new error finding, a client that was not checked, and any coverage gap. `--strict` fails on any side effect, on any line that names more than 0.3 of a screen's elements, and on a screen where all the lines together name more than that.
 
 Only an element that moved is a consequence of an asked change. A change in size, colour, text or visibility on an element the expect file does not name is a side effect. A new error on an element the change was meant to affect fails too, and says so; the expect file can accept it with an `accept` line (rule, element, screens, reason; one error per capture unless it says more), and an accepted error is still printed on every run.
 
@@ -86,6 +86,7 @@ How "worse", "moved" and "consequence" are decided, and what they miss: [`docs/c
 | `run --screens screens.json --base-url <origin>` | Check every screen in a map (`--only a,b` for some) |
 | `diff --screens screens.json --base-url <origin> --base <git ref>` | Check only the screens a change touches |
 | `compare --base … --head … --out …` | Compare two saved runs element by element |
+| `check --expect … --before <run folder>` | List what each line of an expect file names on the run before the change; a line that names nothing is an expectation error |
 | `verify --expect … --base … --head … --out …` | Sort every difference against the stated intent |
 | `select --screens screens.json --base <ref>` | List the screens a change touches, opening nothing |
 | `map --root <app folder>` | Build a screen map for a routed web app |
@@ -130,7 +131,7 @@ The tool's own rules, plus three wrapped checkers. Licences of every dependency:
 | @spelech/playwright-layout-inspector | 1.0.0 | MIT |
 | @yitec/renderlint | 0.2.0 | MIT |
 
-In a plain run only a rule that is clean on the fixed pages of the test set and has a catch there raises an error (`src/rule-policy.json`; the test set and the script that writes the list are not in this repository yet). Every other rule counts only in a comparison, when its finding is new.
+In a plain run only a rule that is clean on the fixed pages of the test set and has a catch there raises an error (`src/rule-policy.json`; the test set and the script that writes the list are not in this repository yet). Every other rule counts only in a comparison, when its finding is new. **The list is provisional**: it was computed on a test set that has been withdrawn and will be recomputed on the new one.
 
 ## Layout
 
@@ -139,7 +140,7 @@ In a plain run only a rule that is clean on the fixed pages of the test set and 
 | `src/constants.ts` | The name, schema versions, grid and thresholds |
 | `src/capture.ts`, `src/runner.ts`, `src/repeat.ts` | Capture, the run, repeatable rendering |
 | `src/diff.ts`, `src/rundiff.ts`, `src/compare.ts` | Compare on measured values; findings placed on elements |
-| `src/verify.ts` | Expect, workspace, verify |
+| `src/verify.ts`, `src/check.ts` | Expect, workspace, verify; check an expect file against one run |
 | `src/checkers/` | The plug-in interface and its four users |
 | `src/screens.ts` | Screen map and selection from a diff |
 | `schemas/`, `samples/` | The formats |

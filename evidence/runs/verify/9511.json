@@ -17,6 +17,7 @@
    "sideEffects": 38,
    "sideEffectErrors": 0,
    "notApplied": 0,
+   "expectationErrors": 0,
    "newErrors": 0,
    "acceptedErrors": 0
   }
@@ -31,7 +32,8 @@
     "budget 1440x900-default-light",
     "budget 390x844-default-light"
    ],
-   "missingAt": []
+   "missingAt": [],
+   "matchedBefore": 19
   }
  ],
  "differences": [
@@ -824,6 +826,7 @@
    ]
   }
  ],
+ "tooBroad": [],
  "sideEffectGroups": [
   {
    "client": "web",

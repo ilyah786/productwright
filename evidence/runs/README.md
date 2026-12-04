@@ -8,9 +8,11 @@ This file was written fresh on 3 December 2026 from the totals in the JSON files
 |---|---|
 | `round-three.json` | The six changes: commits, screens, widths, and the first compare and verify results |
 | `round-four.json` | The same captures under the round-four rules, with the match rates of every capture pair |
-| `round-five.json` | The same captures under the present rules, with both sets of expect files |
+| `round-five.json` | The same captures under the present rules, with the first two sets of expect files |
 | `verify/<number>.json` | Full verify output, expect files corrected after runs (`demo/actual-budget/expect/`) |
 | `verify-blind/<number>.json` | Full verify output, expect files written blind (`demo/actual-budget/expect-blind/`) |
+| `verify-blind-2/<number>.json` | Full verify output, second blind set, written with `check` (`demo/actual-budget/expect-blind-2/`); and the 9497 file with one accept line added afterwards, with its output |
+| `verify-blind-2-reverse/<number>.json` | The second blind set with base and head swapped, for the three faulty changes |
 | `judge/` | Briefs and answers of the agent judge (section 6) |
 
 ## 1. The same commit twice
@@ -73,6 +75,33 @@ What the two sets show:
 - **Patterns remove side effects by naming them.** The blind 9511 and 9673 files name colour values and regions, and every one of the 38 and 97 side effects becomes "as asked". Whether each was intended, the run cannot say: a pattern asks for what it reaches.
 - **Grouping helps where one cause gives one value** (38 in 1 line, 66 in 3) and little where each width gives another amount (53 in 31 lines).
 - A side effect that made nothing measurably worse does not fail a run unless `--strict` is given.
+
+## 4b. The second blind set, written with `check`
+
+**Blind 2**: the files in `demo/actual-budget/expect-blind-2/`. A new session wrote them from each change's description, its source diff and the output of `check` on the capture before the change; it was given nothing else. Its notes say where it also drew on memory of the app (two colour values, which it dropped, and one belief about a layout). It ran `check` 13 times and says it also used throwaway lines to learn roles, names and colour values on that capture. The files were locked and not edited. Outputs: `verify-blind-2/`. `BRIEF.md` and `NOTES.md` in that folder are the session's brief and its own notes, word for word. They mention files that are not in this repository: `check.sh` (a one-line wrapper around the `check` command), the description and diff of each change (public text of the Actual Budget project), a copy of `schemas/expect.schema.json`, and an `out/` folder, whose five files are the JSON files beside the brief. The same holds for the brief of the first blind set.
+
+| Number | Verdict | Expectations met | As asked | Consequences | Side effects | In lines | Made something worse | New errors | Expectation errors | Too broad |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 9497 | **fail** | 4 of 4 | 14 | 355 | 47 | 24 | 0 | 1 | 0 | 0 |
+| 9511 | pass | 2 of 2 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9673 | pass | 4 of 4 | 62 | 0 | 40 | 1 | 0 | 0 | 0 | 0 |
+| 8802 | pass | 1 of 1 | 6 | 12 | 66 | 3 | 0 | 0 | 0 | 0 |
+| 9002 | pass | 4 of 4 | 7 | 73 | 37 | 6 | 0 | 0 | 0 | 0 |
+
+- **Four of the five good changes pass; the bar was five.** 9497 meets every expectation and fails on the one new checker error (the shortened list scrolls inside the page). A blind file cannot accept an error that shows only in the comparison.
+- **An accept line added afterwards does not let it through either.** The rule accepts an error only on an element the change was meant to affect, and the blind file does not name the list. With the accept line added the run still fails, and the unused accept line is reported as a gap (`verify-blind-2/9497-with-accept-line.expect.json` and its output `9497-with-accept-line.json`; that accept line is itself flagged as too broad, and the file with it).
+- The two failures of the first blind set (a colour that is not on the screens, a guessed test id) did not come back.
+- No line, and no file taken as a whole, is too broad.
+
+The same files with base and head swapped, for the three faulty changes (outputs: `verify-blind-2-reverse/`):
+
+| Number | Verdict | Side effects that made something worse | New errors | Not applied | Expectation errors |
+|---|---|---|---|---|---|
+| 9497 | **fail** | 7 | 30 | 1 | 0 |
+| 9511 | **fail** | 16 | 35 | 1 | 1 |
+| 9673 | **fail** | 21 | 34 | 2 | 2 |
+
+All three fail, and on the regression itself.
 
 ## 5. A replaced screen
 
@@ -137,9 +166,10 @@ Counts can differ by a few findings on another machine: fonts and the Chromium b
 
 ## 8. Limits
 
-- "Review 4", "review 5" and "review 6" in the tool's documents and tests are independent reviews of the rules made while it was built. Their texts are not in this repository; a summary of their findings is to follow.
+- "Review 4" to "review 8" in the tool's documents and tests are independent reviews of the rules made while it was built. Their texts are not in this repository; a summary of their findings is to follow.
 - `docs/demo-actual-budget.md` and `docs/repeatable-compare.md` report earlier runs (among them 9541 and 9648) whose outputs are not kept here.
 - One app, six changes, one machine. The rules for "moved", "consequence" and "replaced" were written after seeing these same changes; this is not a held-out test.
 - The three faulty changes are small colour and layout fixes. Nothing here measures logic, state or data faults.
-- The corrected expect files were written by the author of the tool. The blind files were written once, by one model session.
-- An independent review of the present rules found that an expectation with no direction could turn a worsened element into "as asked". That is corrected, with tests, and the correction has not itself been reviewed.
+- The corrected expect files were written by the author of the tool. Each blind set was written once, by one model session.
+- Three independent reviews of the rules followed the first runs ("review 6" to "review 8"). Each found faults that were then corrected with tests; the corrections made after the last one have not been reviewed. The limits they left open are listed at the end of `docs/compare-verify.md`.
+- The second blind session could resolve its lines against the capture before the change, and did so many times. Its files show what a careful author with `check` writes, not a first guess.
