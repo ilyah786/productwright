@@ -25,6 +25,7 @@ export type Workspace = {
   repositories: { name: string; path: string; client: Client; screens?: string; baseUrl?: string }[];   // each repository is one client of the product
   elements?: Record<string, Partial<Record<Client, Matcher>>>;                                           // a product element, and how to find it on each client
 };
+export type Direction = 'better' | 'worse' | 'larger' | 'smaller' | 'up' | 'down' | 'left' | 'right' | 'lighter' | 'darker' | 'added' | 'removed';
 export type ChangeKind = 'box' | 'place' | 'size' | 'colour' | 'contrast' | 'text' | 'name' | 'role' | 'visibility' | 'appears' | 'goes';
 // A pattern names many elements at once: every element inside a region, and/or every element whose asked measure goes from one value to another.
 //   { "change": "colour", "pattern": { "from": "rgb(152, 161, 174)", "to": "rgb(77, 87, 104)" } }     one colour token, wherever it is read
@@ -35,7 +36,16 @@ export type Expectation = {
   element?: string | Matcher;      // a product element named in the workspace, or a matcher (web). Either this or `pattern`.
   pattern?: Pattern;
   change: ChangeKind;
-  direction?: 'better' | 'worse';  // for a measure that has one (contrast, visibility, box)
+  // Which way the change goes. An expectation must say it: with a direction, or with the value before and the value after (`from` and `to`).
+  //   better, worse        contrast, visibility, box (as the comparison judges it)
+  //   larger, smaller      size, box (the area of the element); contrast (the ratio)
+  //   up, down, left, right   place, box
+  //   lighter, darker      colour
+  //   added, removed       text, name, role (from nothing, or to nothing)
+  // appears and goes say it by themselves.
+  direction?: Direction;
+  from?: string | number;          // element lines, for colour, contrast, text, name, role: the value before
+  to?: string | number;            // and the value after
   text?: string;                   // change "text": the text it should have afterwards
   atLeast?: number;                // change "contrast": the ratio it should reach
   clients?: Client[];              // default: every client in the workspace (web without one)
@@ -45,7 +55,9 @@ export type Expectation = {
 };
 // One new checker error the author accepts. It applies only to an error on an element the change was meant to affect.
 // A line names its screens, and takes at most `count` errors (default 1) on each capture: a broad matcher cannot sweep up every error on a page.
-export type Accept = { rule: string; element: string | Matcher; reason: string; screens: string[]; widths?: number[]; count?: number };   // rule: "<checker>/<rule id>"
+// `afterReview`: the line was added after the first comparison, by a person who read the error. Only such a line may accept an error on an element
+// the expectation does not name. Its errors are marked, and a run that needs one is never a clean pass.
+export type Accept = { rule: string; element: string | Matcher; reason: string; screens: string[]; widths?: number[]; count?: number; afterReview?: boolean };   // rule: "<checker>/<rule id>"
 export type ExpectFile = { schema: string; summary: string; changes: Expectation[]; accept?: Accept[] };
 
 export type Sort = 'as-asked' | 'consequence' | 'side-effect';
@@ -57,10 +69,13 @@ export type ExpectationResult = { id: string; client: Client; result: 'as-asked'
 // `lines` is set on the combined entry: every line of the file taken together on one capture (id "all lines together").
 export type TooBroad = { id: string; client: Client; screen: string; at: string; matched: number; of: number; share: number; lines?: string[] };
 export const COMBINED = 'all lines together';
-export type ClientVerdict = { pass: boolean; checked: boolean; asAsked: number; consequences: number; sideEffects: number; sideEffectErrors: number; notApplied: number; expectationErrors: number; newErrors: number; acceptedErrors: number };
+export type ClientVerdict = { pass: boolean; checked: boolean; newWarnings: number; revealedFaults: number; asAsked: number; consequences: number; sideEffects: number; sideEffectErrors: number; notApplied: number; expectationErrors: number; newErrors: number; acceptedErrors: number };
 export type VerifyFile = {
   schema: string; tool: { name: string; version: string }; summary: string;
-  pass: boolean; strict: boolean; gaps: { screen: string; reason: string }[];
+  pass: boolean;
+  // 'pass' is a clean pass. A run that passes only because an accept line took an error is 'passed-with-accepted-error', never 'pass'.
+  result: 'pass' | 'passed-with-accepted-error' | 'fail';
+  strict: boolean; gaps: { screen: string; reason: string }[];
   byClient: Record<string, ClientVerdict>;
   expectations: ExpectationResult[];
   differences: SortedDifference[];   // moved elements that are consequences are counted, not listed
@@ -68,7 +83,10 @@ export type VerifyFile = {
   sideEffectGroups: SideEffectGroup[];   // every side effect, grouped; ordered by errors first, then by the size of the change
   replacedErrors: NewError[];            // errors on replaced screens from rules that may fail a run alone: not compared, and they fail the run
   newErrors: NewError[];
-  acceptedErrors: (NewError & { reason: string })[];   // new errors the expect file accepts: reported, and they do not fail the run
+  acceptedErrors: (NewError & { reason: string; afterReview?: boolean; note?: string })[];   // new errors the expect file accepts: reported, and they do not fail the run
+  blind?: { ok: boolean; lockedAt?: string; headStartedAt?: string; why?: string };   // set by `verify --blind` (cli.ts)
+  newWarnings: NewError[];               // new findings a checker calls a warning: printed in their own section; they do not fail the run
+  revealedFaults: (NewError & { alsoAt: string[] })[];   // existing fault revealed: see diff.ts `revealed`. Reported apart; they do not fail the run
 };
 // `affects`: the expectation whose element (or consequence) the error is on. `why` says what that means for the run.
 export type NewError = { client: Client; screen: string; at: string; rule: string; anchor: string; message: string; affects?: string; why?: string };
@@ -95,8 +113,38 @@ const TIED: Record<string, Measure[]> = {
 };
 const VALUED: ChangeKind[] = ['colour', 'contrast', 'text', 'name', 'role'];   // kinds whose change has one value before and one after
 const LAYOUT: ChangeKind[] = ['box', 'place', 'size', 'text', 'visibility', 'appears', 'goes'];
+// The directions a kind of change can take. appears and goes need none.
+export const DIRECTIONS: Record<ChangeKind, Direction[]> = {
+  box: ['larger', 'smaller', 'up', 'down', 'left', 'right', 'better', 'worse'], size: ['larger', 'smaller', 'better', 'worse'], place: ['up', 'down', 'left', 'right', 'better', 'worse'],
+  colour: ['lighter', 'darker'], contrast: ['better', 'worse', 'larger', 'smaller'], visibility: ['better', 'worse'],
+  text: ['added', 'removed'], name: ['added', 'removed', 'better', 'worse'], role: ['added', 'removed'], appears: [], goes: [],
+};
+const fromOf = (x: Expectation) => x.pattern?.from ?? x.from;
+const toOf = (x: Expectation) => x.pattern?.to ?? x.to ?? (x.change === 'text' ? x.text : undefined);
+const lum = (v: unknown) => { const n = (String(v).match(/[\d.]+/g) || []).map(Number); if (n.length < 3) return NaN; const f = (u: number) => { const k = u / 255; return k <= 0.03928 ? k / 12.92 : ((k + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(n[0]) + 0.7152 * f(n[1]) + 0.0722 * f(n[2]); };
+// Does the change go the way the line says? A line with no direction says it with from and to (checked by `fromTo`).
+export function goesTheWay(d: Direction | undefined, c: Change): boolean {
+  if (!d) return true;
+  if (d === 'better' || d === 'worse') return c.direction === d;
+  const empty = (v: unknown) => v === null || v === undefined || v === '';
+  if (d === 'added') return empty(c.base) && !empty(c.head);
+  if (d === 'removed') return !empty(c.base) && empty(c.head);
+  // A colour that is partly see-through has no lightness of its own: the line is not met unless both values are opaque.
+  const alpha = (v: unknown) => { const n = (String(v).match(/[\d.]+/g) || []).map(Number); return n.length >= 4 ? n[3] : 1; };
+  if ((d === 'lighter' || d === 'darker') && (alpha(c.base) < 1 || alpha(c.head) < 1)) return false;
+  if (d === 'lighter' || d === 'darker') { const a = lum(c.base), b = lum(c.head); return Number.isFinite(a) && Number.isFinite(b) && (d === 'lighter' ? b > a + 0.001 : b < a - 0.001); }
+  if (c.measure === 'box') {
+    if (c.what === 'place in the page order') return false;
+    const b = String(c.base).split(',').map(Number), h = String(c.head).split(',').map(Number); if (b.length !== 4 || h.length !== 4) return false;
+    if (d === 'larger') return h[2] * h[3] > b[2] * b[3] + 0.5; if (d === 'smaller') return h[2] * h[3] < b[2] * b[3] - 0.5;
+    if (d === 'up') return h[1] < b[1] - 0.5; if (d === 'down') return h[1] > b[1] + 0.5; if (d === 'left') return h[0] < b[0] - 0.5; return h[0] > b[0] + 0.5;
+  }
+  if (d === 'larger') return Number(c.head) > Number(c.base); if (d === 'smaller') return Number(c.head) < Number(c.base);
+  return false;
+}
+const OPPOSITE: Partial<Record<Direction, Direction>> = { better: 'worse', worse: 'better', larger: 'smaller', smaller: 'larger', up: 'down', down: 'up', left: 'right', right: 'left', lighter: 'darker', darker: 'lighter', added: 'removed', removed: 'added' };
 const answers = (x: Expectation, c: Change): boolean => {
-  if (x.direction && c.direction !== x.direction) return false;
+  if (!goesTheWay(x.direction, c)) return false;
   switch (x.change) {
     case 'box': return c.measure === 'box';
     case 'place': return c.measure === 'box' && c.what.includes('place');
@@ -131,10 +179,14 @@ export function resolveLine(x: Expectation, m: Matcher | null, els: CaptureEleme
 }
 // A line that cannot be read at all, whatever the captures hold. `check` and `verify` both refuse it.
 export function refusal(x: Expectation): string | null {
-  const values = x.pattern && (x.pattern.from !== undefined || x.pattern.to !== undefined);
+  const values = fromOf(x) !== undefined || toOf(x) !== undefined;
   if (x.element !== undefined && x.pattern) return 'the expectation gives both an element and a pattern; give one';
-  if (values && !VALUED.includes(x.change)) return `from and to are read for ${VALUED.join(', ')} only, not for ${x.change}`;
+  if ((fromOf(x) !== undefined || (x.pattern?.to ?? x.to) !== undefined) && !VALUED.includes(x.change)) return `from and to are read for ${VALUED.join(', ')} only, not for ${x.change}`;
   if (x.element === undefined && x.pattern?.within === undefined && !values) return 'the expectation names no element and no pattern';
+  if (x.change === 'appears' || x.change === 'goes') return x.direction ? `${x.change} says its direction by itself; leave "direction" out` : null;
+  if (x.direction && !DIRECTIONS[x.change].includes(x.direction)) return `a ${x.change} change cannot go "${x.direction}"; say one of: ${DIRECTIONS[x.change].join(', ')}`;
+  // "Met" needs the direction: without one, a line is met by the change and by its reverse alike (review 9).
+  if (!x.direction && !(fromOf(x) !== undefined && toOf(x) !== undefined)) return `the expectation does not say which way the ${x.change} changes: give a direction (${DIRECTIONS[x.change].join(', ')})${VALUED.includes(x.change) ? ', or the value before and after (from and to)' : ''}`;
   return null;
 }
 export const tooBroad = (matched: number, of: number) => of >= TOO_BROAD_MIN_ELEMENTS && matched / of > TOO_BROAD_SHARE;
@@ -153,7 +205,7 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   const gaps: VerifyFile['gaps'] = [...head.coverage.gaps];
   const differences: SortedDifference[] = []; const results: ExpectationResult[] = [];
   const by: Record<string, ClientVerdict> = {};
-  for (const c of new Set([...clients, ...captured])) by[c] = { pass: true, checked: captured.has(c), asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, expectationErrors: 0, newErrors: 0, acceptedErrors: 0 };
+  for (const c of new Set([...clients, ...captured])) by[c] = { pass: true, checked: captured.has(c), newWarnings: 0, revealedFaults: 0, asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, expectationErrors: 0, newErrors: 0, acceptedErrors: 0 };
   // null: a pattern with no region, which looks at every element.
   const matcherFor = (x: Expectation, client: Client): Matcher | string | null => {
     const el = x.element ?? x.pattern?.within; const no = refusal(x); if (no) return no;
@@ -164,7 +216,7 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   };
   // Contrast is compared as a number, to 0.05; every other value as written.
   const sameValue = (c: Change, got: unknown, want: unknown) => (c.measure === 'contrast' ? Math.abs(Number(got) - Number(want)) < 0.05 : String(got) === String(want));
-  const fromTo = (x: Expectation, c: Change) => !x.pattern || ((x.pattern.from === undefined || sameValue(c, c.base, x.pattern.from)) && (x.pattern.to === undefined || sameValue(c, c.head, x.pattern.to)));
+  const fromTo = (x: Expectation, c: Change) => (fromOf(x) === undefined || sameValue(c, c.base, fromOf(x))) && ((x.pattern?.to ?? x.to) === undefined || sameValue(c, c.head, x.pattern?.to ?? x.to));
   // per capture: which differing elements an expectation asked for
   const asked = new Map<Pairing, Map<number, { x: Expectation; id: string }[]>>();   // key: index in diff.elements
   const onReplaced = new Set<string>(); const unresolved = new Set<string>(); const matched: Record<string, number> = {}; const matchedOn: Record<string, Map<string, number>> = {}; const shown: Record<string, Set<string>> = {}, looked: Record<string, Set<string>> = {}, found: Record<string, Set<string>> = {};
@@ -172,6 +224,8 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
     const id = x.id || `change ${n + 1}`;
     for (const client of x.clients || clients) {
       const k = `${n}|${client}`; shown[k] = new Set(); looked[k] = new Set(); found[k] = new Set();
+      // The same line with its direction turned round: where a named element changed the other way.
+      const turned: Expectation | null = x.direction && OPPOSITE[x.direction] ? { ...x, direction: OPPOSITE[x.direction], atLeast: undefined, text: undefined } : null; const against = new Set<string>();
       const m = matcherFor(x, client);
       if (!captured.has(client)) { results.push({ id, client, result: 'not-checked', why: `no capture of the ${client} client in these runs`, shownAt: [], missingAt: [] }); continue; }
       if (typeof m === 'string') { results.push({ id, client, result: 'not-checked', why: m, shownAt: [], missingAt: [] }); continue; }
@@ -201,6 +255,7 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
             // (Naming it also by what it is after the change let a line take elements that `check` never listed and that no share measured: review 8.)
             // A pattern with only `to` has nothing to name before the change, so it is named by what it took.
             : at.head >= 0 && (before === null ? inHead.has(at.head) : at.base >= 0 && inBase.has(at.base)) && e.changes.some((c) => answers(x, c) && fromTo(x, c));
+          if (!hit && turned && x.change !== 'appears' && x.change !== 'goes' && at.head >= 0 && at.base >= 0 && inBase.has(at.base) && e.changes.some((c) => answers(turned, c))) against.add(where);
           if (!hit) return;
           hits++; shown[k].add(where); if (at.head >= 0) took.push(at.head);
           const mine = asked.get(p) || new Map(); asked.set(p, mine); (mine.get(idx) || mine.set(idx, []).get(idx)!).push({ x, id });
@@ -218,9 +273,12 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
         return mine.length > 0 && widths.every((wd) => themes.every((th) => mine.some((c) => c.shown && (wd === null || c.width === wd) && (th === null || c.theme === th))));
       };
       const bad = screens.filter((sc) => !okScreen(sc));
-      const ok = screens.length > 0 && (x.screens ? bad.length === 0 : bad.length < screens.length);
-      const missing = ok ? [] : cells.filter((c) => bad.includes(c.screen) && !c.shown).map((c) => c.w);
-      const why = ok ? `the ${x.change} change shows on ${shown[k].size} of ${looked[k].size} capture(s) looked at`
+      // A direction is met by the captures, not by one of them: where the named elements changed the other way on more captures than the asked way, the line is not met.
+      const opposed = [...against].filter((w) => !shown[k].has(w)); const outvoted = opposed.length > shown[k].size;
+      const ok = screens.length > 0 && (x.screens ? bad.length === 0 : bad.length < screens.length) && !outvoted;
+      const missing = ok ? [] : outvoted ? opposed : cells.filter((c) => bad.includes(c.screen) && !c.shown).map((c) => c.w);
+      const why = ok ? `the ${x.change} change shows on ${shown[k].size} of ${looked[k].size} capture(s) looked at${opposed.length ? `; the opposite change shows on ${opposed.length} (${opposed.slice(0, 3).join(', ')})` : ''}`
+        : outvoted ? `the ${x.change} changed for the ${x.direction} on ${shown[k].size} capture(s) and the other way on ${opposed.length}: the change mostly goes against the direction asked`
         : !looked[k].size ? (onReplaced.has(k) ? 'the screen it names was replaced and was not compared' : 'no capture matches the screens, widths or themes it names')
         : !found[k].size ? 'the element was not found on any capture looked at'
         : shown[k].size ? `the change does not show everywhere it was asked for: missing on ${bad.slice(0, 4).join(', ')}${bad.length > 4 ? ', ...' : ''}${x.widths || x.themes ? ' at one of the widths or themes named' : ''}`
@@ -273,7 +331,9 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
         // The diff calls an element worsened only when one of its changes is for the worse, so every worsened element with no "worse" line has a stray change.
         const stray = e.changes.filter((c) => c.direction === 'worse' && !xs.some((q) => q.x.direction === 'worse' && answers(q.x, c)));
         if (stray.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and it also got worse: ${stray.map(describe).join('; ')}`, true, xs[0].id);
-        const untied = e.changes.filter((c) => !xs.some((q) => answers(q.x, c)) && !tied.has(c.measure));
+        // A line about place does not ask for a change of size: a box that also changed size is answered only by a size, box or text line.
+        const sizeToo = (c: Change) => c.measure === 'box' && c.what === 'place and size' && !xs.some((q) => (q.x.change === 'size' || q.x.change === 'box' || q.x.change === 'text') && (q.x.change === 'text' || answers(q.x, c)));
+        const untied = e.changes.filter((c) => sizeToo(c) || (!xs.some((q) => answers(q.x, c)) && !tied.has(c.measure)));
         if (untied.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and something not asked also changed on it: ${untied.map(describe).join('; ')}`, false, xs[0].id);
         return push('as-asked', `answers ${xs.map((q) => q.id).join(', ')}`, false, xs[0].id);
       }
@@ -311,6 +371,8 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   const rgb = (v: unknown) => { const n = (String(v).match(/[\d.]+/g) || []).map(Number); return n.length >= 3 ? [n[0], n[1], n[2], (n[3] ?? 1) * 255] : []; };
   const sign = (n: number) => `${n >= 0 ? '+' : ''}${Math.round(n * 10) / 10}`;
   const signature = (c: Change): { what: string; size: number } => {
+    if (c.what === 'place in the page order') return { what: 'place in the page order', size: 300 };
+    if (c.measure === 'box' && (c.base === null || c.head === null)) return { what: `box (${c.what}): ${c.base} -> ${c.head}`, size: 300 };
     if (c.measure === 'box') { const b = nums(c.base), h = nums(c.head); const d = h.map((x, k) => x - b[k]); const parts = [d[0] || d[1] ? `moved ${sign(d[0])},${sign(d[1])} px` : '', d[2] || d[3] ? `size ${sign(d[2])},${sign(d[3])} px` : ''].filter(Boolean);
       return { what: `box: ${parts.join(', ') || 'under 0.1 px'}`, size: Math.max(...d.map(Math.abs)) }; }
     const what = `${c.measure} (${c.what}): ${c.base} -> ${c.head}`;
@@ -337,8 +399,19 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   const parentsCache = new Map<Pairing, Int32Array>();
   const insideAsked = (p: Pairing, j: number): string | undefined => { const up = parentsCache.get(p) || parentsCache.set(p, parentsOf(p.head.elements)).get(p)!; const named = askedHead.get(p); for (let k = up[j]; k >= 0 && named; k = up[k]) if (named.has(k)) return named.get(k); return undefined; };
   const byKey = new Map<string, Pairing>(); for (const p of pairings.values()) byKey.set(captureKey(p.diff.screen, p.diff.state, p.diff.conditions, p.diff.client), p);
+  const rowOf = (f: FindingsFile['findings'][number]): NewError => ({ client: f.client || 'web', screen: f.screen, at: condKey(f.conditions), rule: `${f.rule.checker}/${f.rule.id}`, anchor: f.element ? f.element.anchor : '(page)', message: f.message.slice(0, 200) });
+  // New findings a checker calls a warning: listed on their own, above the side effects. They do not fail the run.
+  const newWarnings: NewError[] = head.findings.filter((f) => f.status === 'new' && f.checkerSeverity === 'warning').map(rowOf);
+  for (const w of newWarnings) if (by[w.client]) by[w.client].newWarnings++;
+  // Existing fault revealed (marked by the comparison). The same rule on the same element under other conditions, where it was already reported, is supporting evidence only.
+  const revealedFaults: VerifyFile['revealedFaults'] = head.findings.filter((f) => f.status === 'revealed').map((f) => ({ ...rowOf(f), why: 'existing fault revealed: the element was hidden or covered before the change and is visible after it, and its own measured values did not change',
+    alsoAt: [...new Set(head.findings.filter((g) => g !== f && g.status === 'present' && g.screen === f.screen && g.rule.id === f.rule.id && g.rule.checker === f.rule.checker && g.element?.anchor === f.element?.anchor && condKey(g.conditions) !== condKey(f.conditions)).map((g) => condKey(g.conditions)))] }));
+  for (const w of revealedFaults) if (by[w.client]) by[w.client].revealedFaults++;
+  // A line added after review takes one error on a capture, whatever its count.
+  const acceptMatch = (a: Accept, n: number, f: FindingsFile['findings'][number], rule: string, el: CaptureElement, c: Client): 'yes' | 'no' | 'full' => { if (a.rule !== rule || !a.screens.includes(f.screen) || (a.widths && !a.widths.includes(f.conditions.width))) return 'no'; const m = typeof a.element === 'string' ? workspace?.elements?.[a.element]?.[c] : c === 'web' ? a.element : undefined; if (!m || !matches(el, m)) return 'no'; const k = `${n}|${f.screen}|${condKey(f.conditions)}`; if ((taken.get(k) || 0) >= (a.afterReview ? 1 : a.count ?? 1)) return 'full'; taken.set(k, (taken.get(k) || 0) + 1); return 'yes'; };
+  const AFTER = 'accepted after review';
   for (const f of head.findings) if (f.status === 'new' && f.checkerSeverity === 'error') {
-    const c = f.client || 'web'; const v = (by[c] ||= { pass: true, checked: true, asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, expectationErrors: 0, newErrors: 0, acceptedErrors: 0 });
+    const c = f.client || 'web'; const v = (by[c] ||= { pass: true, checked: true, newWarnings: 0, revealedFaults: 0, asAsked: 0, consequences: 0, sideEffects: 0, sideEffectErrors: 0, notApplied: 0, expectationErrors: 0, newErrors: 0, acceptedErrors: 0 });
     const rule = `${f.rule.checker}/${f.rule.id}`;
     const row: NewError = { client: c, screen: f.screen, at: condKey(f.conditions), rule, anchor: f.element ? f.element.anchor : '(page)', message: f.message.slice(0, 200) };
     // Is the error on an element the change was meant to affect?
@@ -346,9 +419,14 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
     if (id !== undefined) {
       const el = p!.head.elements[j];
       let full = false;
-      const ok = (expect.accept || []).find((a, n) => { if (a.rule !== rule || !a.screens.includes(f.screen) || (a.widths && !a.widths.includes(f.conditions.width))) return false; const m = typeof a.element === 'string' ? workspace?.elements?.[a.element]?.[c] : c === 'web' ? a.element : undefined; if (!m || !matches(el, m)) return false; const k = `${n}|${f.screen}|${condKey(f.conditions)}`; if ((taken.get(k) || 0) >= (a.count ?? 1)) { full = true; return false; } taken.set(k, (taken.get(k) || 0) + 1); return true; });
-      if (ok) { usedAccept.add(ok); v.acceptedErrors++; acceptedErrors.push({ ...row, affects: id, reason: ok.reason }); continue; }
+      const ok = (expect.accept || []).find((a, n) => { const r = acceptMatch(a, n, f, rule, el, c); if (r === 'full') full = true; return r === 'yes'; });
+      if (ok) { usedAccept.add(ok); v.acceptedErrors++; acceptedErrors.push({ ...row, affects: id, reason: ok.reason, ...(ok.afterReview ? { afterReview: true, note: AFTER } : {}) }); continue; }
       row.affects = id; row.why = `on an element the change was meant to affect (${id}). ${full ? 'An accept line matches it, and that line has already accepted as many errors on this capture as its count allows' : 'It fails the run unless the expect file accepts it with an "accept" line that names this rule, this screen and this element'}`;
+    }
+    else if (p && j >= 0) {
+      // On an element the expectation does not name, only a line added after the first comparison may accept the error, and the output says so.
+      const ok = (expect.accept || []).find((a, n) => !!a.afterReview && acceptMatch(a, n, f, rule, p.head.elements[j], c) === 'yes');
+      if (ok) { usedAccept.add(ok); v.acceptedErrors++; acceptedErrors.push({ ...row, affects: '(not named)', reason: ok.reason, afterReview: true, note: `${AFTER}, not named in the expectation` }); continue; }
     }
     v.newErrors++; newErrors.push(row);
   }
@@ -367,14 +445,16 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
   const ids = [...expect.changes.map((x, n) => x.id || `change ${n + 1}`), ...(expect.accept || []).map((a, n) => `accept ${n + 1} (${a.rule})`)];
   for (const d of new Set(ids.filter((v, i) => ids.indexOf(v) !== i))) gaps.push({ screen: '(expectation)', reason: `two lines of the expect file share the id "${d}"; give each line its own id` });
   // An accept line that accepted nothing is stale: it could accept a later error nobody looked at.
-  (expect.accept || []).forEach((a, n) => { if (!usedAccept.has(a)) gaps.push({ screen: '(expectation)', reason: `accept line ${n + 1} (${a.rule}) accepted no new error: an accept line applies only to a new error of that rule on an element the change was meant to affect. Remove it or correct it` }); });
+  (expect.accept || []).forEach((a, n) => { if (!usedAccept.has(a)) gaps.push({ screen: '(expectation)', reason: `accept line ${n + 1} (${a.rule}) accepted no new error: an accept line applies only to a new error of that rule on an element the change was meant to affect${a.afterReview ? ' (or, as a line added after review, on the element it names)' : ''}. Remove it or correct it` }); });
   for (const r of results) {
     if (r.result === 'not-applied') by[r.client].notApplied++;
     if (r.result === 'expectation-error') by[r.client].expectationErrors++;
     if (r.result === 'not-checked') gaps.push({ screen: '(expectation)', reason: `${r.id} was not checked on ${r.client}: ${r.why}` });
   }
   for (const [c, v] of Object.entries(by)) v.pass = v.checked && !replacedClients.has(c) && v.notApplied === 0 && v.expectationErrors === 0 && (!opts.strict || !broad.some((b) => b.client === c)) && v.sideEffectErrors === 0 && v.newErrors === 0 && (!opts.strict || v.sideEffects === 0) && !results.some((r) => r.client === c && r.result === 'not-checked');
+  if ((expect.accept || []).filter((a) => a.afterReview).length > 1) gaps.push({ screen: '(expectation)', reason: 'more than one accept line is marked afterReview: one line may be added after the first comparison' });
   if (!expect.changes.length) gaps.push({ screen: '(expectation)', reason: 'the expect file states no change, so nothing can be as asked' });
   const pass = gaps.length === 0 && Object.values(by).every((v) => v.pass);
-  return { schema: VERIFY_SCHEMA, tool: { name: TOOL_NAME, version: TOOL_VERSION }, summary: expect.summary, pass, strict: !!opts.strict, gaps, byClient: by, expectations: results, differences, tooBroad: broad, sideEffectGroups, replacedErrors, newErrors, acceptedErrors };
+  const result: VerifyFile['result'] = !pass ? 'fail' : acceptedErrors.length ? 'passed-with-accepted-error' : 'pass';
+  return { schema: VERIFY_SCHEMA, tool: { name: TOOL_NAME, version: TOOL_VERSION }, summary: expect.summary, pass, result, strict: !!opts.strict, gaps, byClient: by, expectations: results, differences, tooBroad: broad, sideEffectGroups, replacedErrors, newErrors, acceptedErrors, newWarnings, revealedFaults };
 }

@@ -4,7 +4,7 @@
 // so the same content inside a new wrapper still matches.
 import crypto from 'node:crypto';
 import type { Box, Conditions, Finding, FindingsFile } from './types.ts';
-import { markByElements } from './diff.ts';
+import { markByElements, revealed, elementIndex } from './diff.ts';
 import type { Pairing } from './diff.ts';
 import { REPLACED_MATCH_RATE, REPLACED_PAIRED_RATE } from './constants.ts';
 
@@ -90,7 +90,10 @@ export function compareFiles(head: FindingsFile, base: FindingsFile, pairings?: 
     for (const f of restH) if (f.status === 'present') f.matched = 'anchor';
     for (const f of head.findings) if (missing.has(f.screen)) { f.status = 'new'; delete f.matched; }
   } else { markStatus(head.findings, base.findings, undefined, missing); for (const f of head.findings) if (f.status === 'present') f.matched = 'anchor'; }
+  // Existing fault revealed: reported apart, and it does not fail the run.
+  if (pairings) for (const f of head.findings) { if (f.status !== 'new' || !f.element) continue; const p = pairings.get(`${f.client || 'web'}|${f.screen}|${f.state}|${condKey(f.conditions)}`); if (p && !p.diff.replaced && revealed(p, elementIndex(f, p.head.elements))) f.status = 'revealed'; }
   const errors = head.findings.filter((f) => f.severity === 'error').length;
+  const newWarnings = head.findings.filter((f) => f.checkerSeverity === 'warning' && f.status === 'new').length, revealedFaults = head.findings.filter((f) => f.status === 'revealed').length;
   const newErrors = head.findings.filter((f) => f.checkerSeverity === 'error' && f.status === 'new').length;
   // On a replaced screen nothing is compared, but an error from a rule that may fail a run alone (severity error after the policy) still fails it.
   const replacedErrors = head.findings.filter((f) => f.status === 'not-compared' && f.severity === 'error' && replacedKeys.has(`${f.client || 'web'}|${f.screen}|${f.state}|${condKey(f.conditions)}`)).length;
@@ -100,6 +103,6 @@ export function compareFiles(head: FindingsFile, base: FindingsFile, pairings?: 
     const mine = head.findings.filter((f) => (f.client || 'web') === c); const ne = mine.filter((f) => f.checkerSeverity === 'error' && f.status === 'new').length; const w = pairings ? worsenedBy[c] || 0 : null;
     byClient[c] = { pass: ne === 0 && !w && !goneBy[c] && !replacedBy[c], errors: mine.filter((f) => f.severity === 'error').length, newErrors: ne, worsened: w };
   }
-  head.verdict = { pass: newErrors === 0 && !worsened && !goneControls && head.coverage.gaps.length === 0, findings: head.findings.length, errors, warnings: head.findings.filter((f) => f.severity === 'warning').length, newErrors, worsened, ...(goneControls === null ? {} : { goneControls }), ...(replacedErrors ? { replacedErrors } : {}), gaps: head.coverage.gaps.length, byClient };
+  head.verdict = { pass: newErrors === 0 && !worsened && !goneControls && head.coverage.gaps.length === 0, findings: head.findings.length, errors, warnings: head.findings.filter((f) => f.severity === 'warning').length, newErrors, newWarnings, revealedFaults, worsened, ...(goneControls === null ? {} : { goneControls }), ...(replacedErrors ? { replacedErrors } : {}), gaps: head.coverage.gaps.length, byClient };
   return head;
 }

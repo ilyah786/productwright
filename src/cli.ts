@@ -1,4 +1,4 @@
-// Command line. Commands: run, diff, compare, check, verify, map, select, validate.
+// Command line. Commands: run, diff, compare, check, lock, verify, map, select, validate.
 import fs from 'node:fs';
 import path from 'node:path';
 import { TOOL_NAME, TOOL_VERSION } from './constants.ts';
@@ -12,7 +12,8 @@ import { diffFile } from './diff.ts';
 import type { DiffFile } from './diff.ts';
 import { check } from './check.ts';
 import { verify } from './verify.ts';
-import type { ExpectFile, Workspace } from './verify.ts';
+import type { ExpectFile, Workspace, VerifyFile, NewError } from './verify.ts';
+import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import type { Finding, FindingsFile } from './types.ts';
 
@@ -27,6 +28,8 @@ const HELP = `${TOOL_NAME} ${TOOL_VERSION}
                                                              compare two runs element by element on what was measured (their saved captures):
                                                              changed, moved, worsened, appeared, gone. Fails on a worsened element or a new error finding.
                                                              --findings-only: no captures, compare the checker findings by anchor
+  ${TOOL_NAME} lock --expect <expect.json> --before <findings.json> [--workspace <file>]
+                                                             lock an expect file before the run after the change is made (writes <expect>.lock.json)
   ${TOOL_NAME} check --expect <expect.json> --before <run folder> [--workspace <file>] [--out <folder>]
                                                              list what each line of an expect file names on the run before the change
   ${TOOL_NAME} verify --expect <expect.json> --base <findings.json> --head <findings.json> --out <folder> [--workspace <file>] [--strict]
@@ -34,6 +37,7 @@ const HELP = `${TOOL_NAME} ${TOOL_VERSION}
                                                              Fails on a change that was not applied, on an expectation that names nothing before the change,
                                                              on a side effect that made something worse, on a new error finding and on a client that was
                                                              not checked. --strict: any side effect fails, and any line (or all together) that is too broad.
+                                                             --blind: fail unless the expect file was locked before the head run started and is unchanged.
   ${TOOL_NAME} map --root <app folder> [--out screens.json]  build a screen map for a routed web app
   ${TOOL_NAME} select --screens <screens.json> (--base <ref> [--head <ref>] | --files a,b)   list the screens a change touches
   ${TOOL_NAME} validate <file.json> ...                      check capture or findings files against their schema
@@ -129,6 +133,12 @@ function compareRuns(head: FindingsFile, base: FindingsFile, headDir: string, ba
 }
 
 let SHOW_WARNINGS = false;
+// What a lock covers: the summary, the expectations and every accept line that was there when the file was locked.
+// An accept line marked afterReview is added after the first comparison and is left out, so adding one keeps the lock.
+// With a workspace file, the lock covers it too: its matchers decide what a line names.
+// The lock file is plain JSON with no signature: it records the order of two moments for an honest user, and does not stop one who rewrites it.
+const lockedPart = (x: ExpectFile, w: Workspace | null) => crypto.createHash('sha256').update(JSON.stringify({ summary: x.summary, changes: x.changes, accept: (x.accept || []).filter((a) => !a.afterReview), workspace: w })).digest('hex');
+type Lock = { schema: 'lock/0.1'; sha256: string; lockedAt: string; before: { startedAt: string }; workspace: boolean };
 function finish(result: Awaited<ReturnType<typeof run>> & { diff?: DiffFile | null }, outDir: string): number {
   const problems = validate(result.file);
   if (problems.length) { console.error('internal error: findings file does not match its schema:\n  ' + problems.slice(0, 5).join('\n  ')); return 2; }
@@ -139,7 +149,7 @@ function finish(result: Awaited<ReturnType<typeof run>> & { diff?: DiffFile | nu
   // Errors only by default: in a plain run the findings that fail it, in compare mode the new findings a checker calls an error. Warnings stay in the file.
   const failing = f.findings.filter((x) => (cmp ? x.status === 'new' && x.checkerSeverity === 'error' : x.severity === 'error'));
   const quietOnes = f.findings.filter((x) => !failing.includes(x) && (x.severity === 'warning' || x.checkerSeverity === 'error') && (!cmp || x.status === 'new'));
-  console.log(`${f.verdict.pass ? 'PASS' : 'FAIL'}  screens checked ${f.coverage.checked.length} of ${f.coverage.selected.length}  ${cmp ? `${f.verdict.worsened === null ? '' : `worsened elements ${f.verdict.worsened}  ${f.verdict.goneControls ? `controls gone ${f.verdict.goneControls}  ` : ''}`}new errors ${f.verdict.newErrors}` : `errors ${f.verdict.errors}`}  gaps ${f.verdict.gaps}  (${f.verdict.findings} findings in the file, ${f.verdict.warnings} of them warnings${SHOW_WARNINGS ? '' : '; --show-warnings prints them'})`);
+  console.log(`${f.verdict.pass ? 'PASS' : 'FAIL'}  screens checked ${f.coverage.checked.length} of ${f.coverage.selected.length}  ${cmp ? `${f.verdict.worsened === null ? '' : `worsened elements ${f.verdict.worsened}  ${f.verdict.goneControls ? `controls gone ${f.verdict.goneControls}  ` : ''}`}new errors ${f.verdict.newErrors}  new warnings ${f.verdict.newWarnings ?? 0}${f.verdict.revealedFaults ? `  existing faults revealed ${f.verdict.revealedFaults}` : ''}` : `errors ${f.verdict.errors}`}  gaps ${f.verdict.gaps}  (${f.verdict.findings} findings in the file, ${f.verdict.warnings} of them warnings${SHOW_WARNINGS ? '' : '; --show-warnings prints them'})`);
   if (cmp) console.log(`  findings against the base run: ${f.findings.filter((x) => x.status === 'new').length} new, ${f.findings.filter((x) => x.status === 'present').length} already present. Only new errors fail the run.`);
   if (result.diff) {
     for (const [client, t] of Object.entries(result.diff.totals)) console.log(`  elements (${client}): ${t.worsened} worsened, ${t.changed} changed, ${t.moved} moved, ${t.appeared} appeared, ${t.gone} gone`);
@@ -157,6 +167,8 @@ function finish(result: Awaited<ReturnType<typeof run>> & { diff?: DiffFile | nu
     if (xs.length > max) console.log(`  … ${xs.length - max} more in the file`);
   };
   table(failing, 'error', 30);
+  if (cmp) { const rv = f.findings.filter((x) => x.status === 'revealed'); if (rv.length) console.log(`  existing faults revealed (hidden or covered before, visible now, own values unchanged; they do not fail): ${rv.length}`); for (const x of rv.slice(0, 12)) console.log(`  revealed  ${x.screen} @${x.conditions.width} ${x.conditions.theme} ${key(x)} ${x.element ? x.element.anchor : '(page)'}: ${x.message.slice(0, 100)}`);
+    const nw = f.findings.filter((x) => x.status === 'new' && x.checkerSeverity === 'warning'); if (nw.length && !SHOW_WARNINGS) { const byRule: Record<string, number> = {}; for (const x of nw) byRule[key(x)] = (byRule[key(x)] || 0) + 1; console.log(`  new warnings (they do not fail): ${Object.entries(byRule).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(', ').slice(0, 400)}`); } }
   if (SHOW_WARNINGS) table(quietOnes, 'warning', 30);
   for (const g of f.coverage.gaps.slice(0, 10)) console.log(`  gap: ${g.screen}: ${g.reason}`);
   console.log(`  results: ${path.join(outDir, 'findings.json')}`);
@@ -201,6 +213,19 @@ async function main(): Promise<number> {
     for (const b of c.combined) console.log(`  too broad together: ${b.lines.length} lines (${b.lines.join(', ')}) name ${b.matched} of ${b.of} elements (${Math.round(b.share * 100)}%) on ${b.screen} ${b.at}`);
     return c.pass ? 0 : 1;
   }
+  if (cmd === 'lock') {
+    if (typeof flags.expect !== 'string' || typeof flags.before !== 'string') { console.error('lock needs --expect <expect.json> --before <findings.json of the run before the change> [--workspace <file>]'); return 2; }
+    const file = path.resolve(flags.expect), lockFile = file + '.lock.json';
+    if (fs.existsSync(lockFile)) { console.error(`lock: ${lockFile} is already there; a locked expect file is not locked again`); return 1; }
+    const expect: ExpectFile = JSON.parse(fs.readFileSync(file, 'utf8')); const bad = validate(expect); if (bad.length) { console.error('the expect file does not match its schema:\n  ' + bad.slice(0, 8).join('\n  ')); return 2; }
+    if ((expect.accept || []).some((a) => a.afterReview)) { console.error('lock: the file already has an accept line marked afterReview; such a line is added after the first comparison'); return 1; }
+    const before: FindingsFile = JSON.parse(fs.readFileSync(fs.statSync(flags.before).isDirectory() ? path.join(flags.before, 'findings.json') : flags.before, 'utf8'));
+    const ws: Workspace | null = typeof flags.workspace === 'string' ? JSON.parse(fs.readFileSync(flags.workspace, 'utf8')) : null;
+    const lock: Lock = { schema: 'lock/0.1', sha256: lockedPart(expect, ws), lockedAt: new Date().toISOString(), before: { startedAt: before.run.startedAt }, workspace: !!ws };
+    fs.writeFileSync(lockFile, JSON.stringify(lock, null, 1)); fs.chmodSync(lockFile, 0o444);
+    console.log(`locked ${file} at ${lock.lockedAt} against the run that started ${lock.before.startedAt}. "verify --blind" accepts it only with a head run that starts after this moment.`);
+    return 0;
+  }
   if (cmd === 'verify') {
     for (const k of ['expect', 'base', 'head', 'out']) if (typeof flags[k] !== 'string') { console.error('verify needs --expect <expect.json> --base <findings.json> --head <findings.json> --out <folder>'); return 2; }
     const read = (k: string) => JSON.parse(fs.readFileSync(flags[k] as string, 'utf8'));
@@ -210,19 +235,38 @@ async function main(): Promise<number> {
     const outDir = path.resolve(flags.out as string); fs.mkdirSync(outDir, { recursive: true });
     const headDir = path.dirname(path.resolve(flags.head as string)), baseDir = path.dirname(path.resolve(flags.base as string));
     if (headDir === outDir || baseDir === outDir) { console.error('verify: --out would overwrite one of the two runs'); return 2; }
+    // --blind: the expect file was locked before the run after the change started, and has not been changed since (but for accept lines marked afterReview).
+    let blind: VerifyFile['blind'];
+    if (flags.blind) {
+      const lockFile = path.resolve(flags.expect as string) + '.lock.json';
+      if (!fs.existsSync(lockFile)) blind = { ok: false, why: 'no lock file beside the expect file: run "lock" before the run after the change is made' };
+      else { const lock: Lock = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+        const why = lock.workspace !== !!workspace ? 'the file was locked with a workspace file and verified without one, or the other way round' : lock.sha256 !== lockedPart(expect, workspace) ? 'the expect file or the workspace file was changed after it was locked (only an accept line marked afterReview may be added)'
+          : lock.before.startedAt !== base.run.startedAt ? 'the file was locked against another base run than the one given'
+          : !(Date.parse(head.run.startedAt) > Date.parse(lock.lockedAt)) ? `the run after the change started ${head.run.startedAt}, not after the lock (${lock.lockedAt}): the expectation was not written blind` : '';
+        blind = { ok: !why, lockedAt: lock.lockedAt, headStartedAt: head.run.startedAt, ...(why ? { why } : {}) }; }
+      if (!blind.ok) head.coverage.gaps.push({ screen: '(expectation)', reason: `not blind: ${blind.why}` });
+    }
     const pr = pairRuns(baseDir, headDir, head.run.thresholds);
     if (!pr) { console.error('verify needs the saved captures of both runs (run without --no-captures)'); return 1; }
     for (const n of pr.notCompared) head.coverage.gaps.push({ screen: n.screen, reason: `not compared on measured values: ${n.reason}` });
     compareFiles(head, base, pr.pairings);
     const v = verify(expect, head, pr.pairings, workspace, { strict: !!flags.strict });
+    if (blind) v.blind = blind;
     const bad = validate(v); if (bad.length) { console.error('internal error: verify file does not match its schema:\n  ' + bad.slice(0, 5).join('\n  ')); return 2; }
     fs.writeFileSync(path.join(outDir, 'verify.json'), JSON.stringify(v, null, 1));
     fs.writeFileSync(path.join(outDir, 'findings.json'), JSON.stringify(head, null, 1));
     fs.writeFileSync(path.join(outDir, 'diff.json'), JSON.stringify(diffFile([...pr.pairings.values()], { startedAt: base.run.startedAt }, { startedAt: head.run.startedAt }, pr.notCompared)));
-    console.log(`${v.pass ? 'PASS' : 'FAIL'}  ${v.summary}`);
-    for (const [c, x] of Object.entries(v.byClient)) console.log(`  ${c}: ${x.checked ? `${x.pass ? 'pass' : 'fail'}  as asked ${x.asAsked}, consequences ${x.consequences}, side effects ${x.sideEffects} (${x.sideEffectErrors} made something worse), not applied ${x.notApplied}, expectation errors ${x.expectationErrors}, new errors ${x.newErrors}${x.acceptedErrors ? `, accepted errors ${x.acceptedErrors}` : ''}` : 'not checked: no capture of this client'}`);
+    console.log(`${v.result === 'pass' ? 'PASS' : v.result === 'fail' ? 'FAIL' : 'PASSED WITH AN ACCEPTED ERROR (not a clean pass)'}  ${v.summary}`);
+    if (blind) console.log(blind.ok ? `  blind: the expect file was locked ${blind.lockedAt}, before the run after the change started (${blind.headStartedAt})` : `  NOT BLIND: ${blind.why}`);
+    for (const [c, x] of Object.entries(v.byClient)) console.log(`  ${c}: ${x.checked ? `${x.pass ? 'pass' : 'fail'}  as asked ${x.asAsked}, consequences ${x.consequences}, side effects ${x.sideEffects} (${x.sideEffectErrors} made something worse), not applied ${x.notApplied}, expectation errors ${x.expectationErrors}, new errors ${x.newErrors}, new warnings ${x.newWarnings}${x.revealedFaults ? `, existing faults revealed ${x.revealedFaults}` : ''}${x.acceptedErrors ? `, accepted errors ${x.acceptedErrors}` : ''}` : 'not checked: no capture of this client'}`);
     for (const r of v.expectations) console.log(`  ${r.result.padEnd(11)} ${r.id} (${r.client}): ${r.why}`);
     for (const b of [...v.tooBroad.filter((t) => t.lines), ...v.tooBroad.filter((t) => !t.lines).slice(0, 8)]) console.log(`  too broad   ${b.id}${b.lines ? ` [${b.lines.join(', ')}]` : ''} (${b.client}): names ${b.matched} of ${b.of} elements (${Math.round(b.share * 100)}%) on ${b.screen} ${b.at}; it asks for whatever it reaches${v.strict ? '' : ' (fails only with --strict)'}`);
+    // New warnings, in their own section above the side effects: by rule, with examples. They do not fail the run.
+    if (v.newWarnings.length) { console.log(`  new warnings: ${v.newWarnings.length} (a new warning does not fail the run)`); const byRule = new Map<string, NewError[]>(); for (const w of v.newWarnings) (byRule.get(w.rule) || byRule.set(w.rule, []).get(w.rule)!).push(w);
+      for (const [rule, ws] of [...byRule].sort((a, b) => b[1].length - a[1].length).slice(0, SHOW_WARNINGS ? 100 : 12)) { console.log(`      x${String(ws.length).padEnd(4)} ${rule}`); for (const w of ws.slice(0, SHOW_WARNINGS ? 10 : 2)) console.log(`            ${w.screen} ${w.at} ${w.anchor.slice(0, 40)}: ${w.message.slice(0, 100)}`); } }
+    for (const e of v.revealedFaults.slice(0, 20)) console.log(`  existing fault revealed (does not fail)  ${e.screen} ${e.at} ${e.rule} ${e.anchor}: ${e.message.slice(0, 80)}${e.alsoAt.length ? `   [the same error is already reported at ${e.alsoAt.slice(0, 3).join(', ')}]` : ''}`);
+    if (v.revealedFaults.length > 20) console.log(`  … ${v.revealedFaults.length - 20} more revealed faults in verify.json`);
     const bads = v.differences.filter((d) => d.sort === 'side-effect' && d.error);
     // Side effects, grouped: one line for all elements that changed in the same way, the largest change first.
     const gs = v.sideEffectGroups; if (gs.length) console.log(`  side effects in ${gs.length} group(s)${v.strict ? '' : ' (a side effect fails only when it made something worse, or with --strict)'}:`);
@@ -234,7 +278,7 @@ async function main(): Promise<number> {
     for (const d of bads.slice(0, 25)) console.log(`  side effect${d.error ? ' (worse)' : ''}  ${d.screen} ${d.at} ${d.anchor}: ${d.why.slice(0, 150)}`);
     if (bads.length > 25) console.log(`  … ${bads.length - 25} more in verify.json`);
     for (const e of v.newErrors.slice(0, 25)) { console.log(`  new error  ${e.screen} ${e.at} ${e.rule} ${e.anchor}: ${e.message.slice(0, 100)}`); if (e.why) console.log(`             ${e.why}`); }
-    for (const e of v.acceptedErrors) console.log(`  accepted error (does not fail)  ${e.screen} ${e.at} ${e.rule} ${e.anchor}: accepted by the expect file for ${e.affects}: ${e.reason}`);
+    for (const e of v.acceptedErrors) console.log(`  accepted error (does not fail)  ${e.screen} ${e.at} ${e.rule} ${e.anchor}: ${e.note ? e.note.toUpperCase() + ': ' : `accepted by the expect file for ${e.affects}: `}${e.reason}`);
     for (const g of v.gaps.slice(0, 10)) console.log(`  gap: ${g.screen}: ${g.reason}`);
     console.log(`  results: ${path.join(outDir, 'verify.json')}`);
     return v.pass ? 0 : 1;

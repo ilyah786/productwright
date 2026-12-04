@@ -29,7 +29,7 @@ A box that hides overflow does not "cut" an element when a scrolling box sits be
 
 Elements are taken in document order. The longest common run of elements with the same tag, role, name, text and stable id (a hand-written id or a test id) is paired first; an element that says something counts four times a bare wrapper. A bare wrapper is keyed by the first element inside it that says something, so it stays with its content when a sibling is added before it. Between two paired elements, what is left on both sides is paired in order when the tags agree, which is how an element whose text changed stays the same element. An interactive element that lost all its text is still paired (review 4).
 
-Not handled: an element that changed places in the document order is reported as gone and appeared.
+An element that changed places in the document order (round eight): what is left over on both sides with the same tag, role, name, text and stable id is the same element. It is paired, measured like any other, and carries one more change, "place in the page order". Only elements that say something are paired this way; several with one key are paired in order. A control is paired this way before the leftovers between two neighbours are paired in order; plain text only after. The same text in the next row of a table (a time that moved on by a minute) is more often another cell than a cell that moved, so for plain text the place between the same neighbours wins. Limit: a plain text that really moved to where another text of the same tag was is read as two texts that changed. Before this, such an element was read as gone and appeared and was never measured: a button that swapped places with its neighbour and shrank to nothing passed.
 
 ## 4. Verdicts
 
@@ -76,7 +76,7 @@ A compare run fails on a worsened element, on a control that went, on a new find
 An expect file states the intended change (`samples/expect.sample.json`):
 
 ```json
-{ "schema": "expect/0.1",
+{ "schema": "expect/0.2",
   "summary": "On narrow screens the Add button gets its own row.",
   "changes": [ { "id": "add-button-clear", "element": "add-button", "change": "visibility", "direction": "better", "widths": [520, 700] } ] }
 ```
@@ -135,6 +135,39 @@ An accept line needs the rule, the element, the screens and a reason; it can nam
 
 `verify` fails on: a change that was not applied; an expectation error; a side-effect error (an element that got worse, a control that went); a new error finding; a client in the workspace that was not checked; any coverage gap. With `--strict` any side effect fails, and so does any line, or all lines together, that is too broad.
 
+## 6a. Round eight: direction, accepted after review, revealed faults, new warnings, lock
+
+**Direction (format `expect/0.2`).** Every expectation says which way the change goes: a `direction`, or the value before and after (`from` and `to`; on the line for an element, in `pattern` for a pattern; `text` counts as `to`). A line is as asked only when the change goes that way, so the same line is not met by the reverse of the change. A line that says neither is an expectation error in `check` and is not checked in `verify`; both fail.
+
+| Kind | Directions | How it is read |
+|---|---|---|
+| size | larger, smaller | area of the box, to 0.5 px² |
+| place | up, down, left, right | the box's corner, to 0.5 px |
+| box | all six | as above |
+| colour | lighter, darker | relative luminance of the value before and after |
+| contrast | better, worse; larger, smaller | as the comparison judges it against the target; or the ratio |
+| visibility | better, worse | as the comparison judges it |
+| text, name, role | added, removed | from nothing, or to nothing; else `from` and `to` |
+
+`better` and `worse` are also taken where the comparison judges a change for the better or the worse: on size, place, box and name.
+| appears, goes | none | they say it by themselves |
+
+Files in the old format `expect/0.1` no longer validate: `demo/actual-budget/expect/`, `expect-blind/` and `expect-blind-2/`, and `demo/superset/expect-blind/`. They are kept as they were run. The output of `verify` is now `verify/0.2` (it gained `result`, `newWarnings` and `revealedFaults`); outputs of earlier rounds are `verify/0.1` and are not validated by this version.
+
+**Accepted after review.** An accept line marked `"afterReview": true` was added after the first comparison by a person who read the error. Only such a line may accept an error on an element the expectation does not name. The row says "accepted after review, not named in the expectation". The result of the run is then `passed-with-accepted-error`, never `pass`; the command prints "PASSED WITH AN ACCEPTED ERROR (not a clean pass)". The same holds for any accepted error. A file may hold one such line, and it takes one error on a capture whatever its `count`.
+
+**Existing fault revealed.** A finding that is new on an element is set apart, and does not fail, when all three hold: at least three of the element's five sample points were cut off or covered before the change; it has none after; and nothing else measured on it changed (the same box, text, name, role, colours, contrast, opacity). The same error on the same element under other conditions is printed as supporting evidence and is not part of the test. Status `revealed` in the findings; `revealedFaults` in `verify`.
+
+**An element that appeared.** An element with no pair is "appeared" whatever state it is in: there is nothing to compare it with. A rule that called such an element worsened when it appeared faint, covered or small was tried in round eight and taken out again, because it failed healthy additions (review 11). So this is a limit: a control that moved, was renamed and broke is read as one control gone and one appeared, and a text or control that moved and broke while a new one took its old place is read as a text change plus "appeared". In both cases only a checker's finding on the new element fails the run. A control that went fails `compare`; `verify` lists it as a side effect that made something worse unless a line names it.
+
+**Direction over captures.** A line with a direction is not met when the named elements changed the other way on more captures than the asked way. Where the opposite shows on fewer, the line is met and the output says on how many captures the opposite shows. (Before this rule one capture out of twelve met a line with the change reversed. The rule was added after that result was seen, on the change where it was seen; it is fitted to one failure and has no held-out test.) It counts captures, not elements or pixels: a small opposite change on two captures outvotes a large asked change on one, and inside a pattern one element going the asked way meets the line on that capture.
+
+**Direction, finer points.** `lighter` and `darker` are not met when a colour value is partly see-through. A `place` line does not ask for a change of size: a box that also changed size on the same element is a side effect unless a size or box line names it. A direction on `box` or `place` binds one axis only.
+
+**New warnings.** New findings a checker calls a warning are printed in their own section above the side effects, by rule, and counted (`newWarnings`). They do not fail.
+
+**Lock.** `lock --expect <file> --before <findings.json>` writes `<file>.lock.json`: a checksum of the summary, the expectations and the accept lines (and of a workspace file, when one is given), the moment, and which base run. `verify --blind` fails unless the lock is there, the checksum agrees (accept lines marked `afterReview` are left out of it, so one may be added; a workspace file given to `lock` is covered too), the base run is the locked one, and the head run started after the lock. So the tool, not a brief, says that the expectation was written before the run after the change existed. Limits: it proves the order of the two moments on one machine's clock, not what the writer had read. The lock file is plain JSON with no signature; it does not stop someone who rewrites it.
+
 ## 7. Limits
 
 - Five sample points. An overlap that touches none of them is not seen as "covered". The checkers' own overlap rules still report it as a new finding.
@@ -154,11 +187,11 @@ An accept line needs the rule, the element, the screens and a reason; it can nam
 - `check` cannot test an `appears` line: its element is not there yet. A wrong matcher on such a line still shows only as `not-applied`.
 - A pattern with values only (`from`, `to`) reaches every element on every screen that shows those values, intended or not. Name a region with it where the change has one.
 - Nine ways of breaking the round-four rules were not caught by a test at review 5. Tests were added for the accept matcher, screens, width and count, for "inside a named element", and for the replaced measure on four ordinary changes; the exact limits (0.5, 0.7, 10) are still not pinned by a test.
-- A control that went is judged by tag, role, name, text and id. A control that was renamed and moved at once reads as one gone and one appeared, and fails.
+- A control that went is judged by tag, role, name, text and id. A control that was renamed and moved at once reads as one gone and one appeared; the one gone fails `compare`.
 - The consequence rules are geometry and document order. An unrelated element later in the document that happens to move by the same amount as its neighbour when a layout change was asked is called a consequence.
 - Content pushed out of a box that hides overflow, with a scrolling box in between, is "out", not "cut", and never worse. A scrolling list whose own frame is cut by a card that hides overflow has rows nobody can reach, and they are missed. Not fixed; no test page has that shape.
 - Bold text of 18.66 px counts as large text in WCAG; the capture does not record weight, so it is held to 4.5:1.
-- Reordered elements read as gone and appeared.
+- Reordered elements with the same tag, role, name, text and stable id are paired and measured (round eight); others read as gone and appeared.
 - Contrast is measured for text only. An icon whose colour fades is "changed", never "worsened".
 - A consequence is looked for after the asked element in the document. Neighbours displaced before it (a new button that pushes the buttons on its left) are called side effects.
 - A new checker error always counts against the run, also when it describes an intended consequence (a list that now scrolls because a toolbar took a second row), unless the expect file accepts it by rule and element. Nothing checks that the reason given is true.

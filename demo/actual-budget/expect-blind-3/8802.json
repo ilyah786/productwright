@@ -1,0 +1,5 @@
+{ "schema": "expect/0.2",
+  "summary": "A Notifications bell button is added to the titlebar (after the privacy button), opening a new Notifications page of release highlights and announcements.",
+  "changes": [
+   {"id":"notifications-bell-appears","element":{"role":"button","nameContains":"Notifications"},"change":"appears","screens":["accounts","budget","payees"],"widths":[700,1440]}
+  ]}

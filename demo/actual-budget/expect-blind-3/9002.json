@@ -1,0 +1,5 @@
+{ "schema": "expect/0.2",
+  "summary": "Button, Text and Input get standard size presets; migrated text keeps its look on desktop, and on the narrow layout the schedule names in the mobile schedules list step up from 15px to the large preset (16px).",
+  "changes": [
+   {"id":"mobile-schedule-name-larger","element":{"tag":"span","selectorContains":" > div > div:nth-of-type(1) > span"},"change":"size","direction":"larger","screens":["schedules"],"widths":[390]}
+  ]}

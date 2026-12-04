@@ -78,8 +78,8 @@ function keysOf(els: CaptureElement[]): string[] {
 // Elements are taken in document order. The longest common run of elements with the same tag, role, name, text and stable id is paired first
 // (an element that says something counts for more than a bare wrapper). Then, between two paired elements, what is left over on both sides
 // is paired in order when the tags agree: that is an element whose text or name changed.
-// Limit: an element that changed places in the document order is reported as gone and appeared.
-export function matchElements(base: CaptureElement[], head: CaptureElement[]): { baseOf: Int32Array; headOf: Int32Array } {
+// An element that changed places in the document order is paired afterwards by the same key (step 2 below).
+export function matchElements(base: CaptureElement[], head: CaptureElement[]): { baseOf: Int32Array; headOf: Int32Array; reordered: Set<number> } {
   const n = base.length, m = head.length; const kb = keysOf(base), kh = keysOf(head);
   const wb = base.map((e) => (hasContent(e) ? 4 : 1));
   const dp = new Int32Array((n + 1) * (m + 1)); const W = m + 1;
@@ -89,20 +89,38 @@ export function matchElements(base: CaptureElement[], head: CaptureElement[]): {
   }
   const baseOf = new Int32Array(m).fill(-1), headOf = new Int32Array(n).fill(-1);
   const pair = (i: number, j: number) => { baseOf[j] = i; headOf[i] = j; };
+  // 1. The common run, in order.
+  const gaps: [number, number, number, number][] = [];   // base[gi..ei) and head[gj..ej) left over between two paired elements
   let i = 0, j = 0, gi = 0, gj = 0;
-  const closeGap = (ei: number, ej: number) => {   // base[gi..ei) and head[gj..ej) were left over between two paired elements
-    let a = gi, b = gj;
+  while (i < n && j < m) {
+    if (kb[i] === kh[j] && dp[i * W + j] === dp[(i + 1) * W + j + 1] + wb[i]) { gaps.push([gi, i, gj, j]); pair(i, j); i++; j++; gi = i; gj = j; }
+    // On a tie the side that is behind catches up, so that equal texts in neighbouring rows are not paired across rows.
+    else if (dp[(i + 1) * W + j] > dp[i * W + j + 1] || (dp[(i + 1) * W + j] === dp[i * W + j + 1] && i <= j)) i++; else j++;
+  }
+  gaps.push([gi, n, gj, m]);
+  // 2. An element that changed its place in the document order: left over on both sides with the same tag, role, name, text and stable id.
+  // It is the same element, so it is paired and measured like any other (review 9: read as gone and appeared, a broken button was never measured).
+  // Only elements that say something are paired this way; several with one key are paired in order.
+  // Controls first, before step 3; other elements after it. The same text in the next row of a table (a time that moved on by a minute) is
+  // more often another cell than a cell that moved, so for plain text the place between the same neighbours wins; for a control the key wins.
+  const reordered = new Set<number>();
+  const byKey = (only: (e: CaptureElement) => boolean) => {
+    const left = new Map<string, number[]>();
+    for (let a = 0; a < n; a++) if (headOf[a] < 0 && hasContent(base[a]) && only(base[a])) (left.get(kb[a]) || left.set(kb[a], []).get(kb[a])!).push(a);
+    for (let b = 0; b < m; b++) { if (baseOf[b] >= 0 || !hasContent(head[b]) || !only(head[b])) continue; const q = left.get(kh[b]); if (q && q.length) { pair(q.shift()!, b); reordered.add(b); } }
+  };
+  byKey((e) => !!e.interactive);
+  // 3. Between two paired elements of the common run, what is still left over on both sides is paired in order when the tags agree.
+  for (const [g0, ei, h0, ej] of gaps) {
+    let a = g0, b = h0;
     while (a < ei && b < ej) {
+      if (headOf[a] >= 0) { a++; continue; } if (baseOf[b] >= 0) { b++; continue; }
       if (base[a].tag === head[b].tag && (hasContent(base[a]) === hasContent(head[b]) || (!!base[a].interactive && !!head[b].interactive))) { pair(a, b); a++; b++; }
       else if (ei - a > ej - b) a++; else b++;
     }
-  };
-  while (i < n && j < m) {
-    if (kb[i] === kh[j] && dp[i * W + j] === dp[(i + 1) * W + j + 1] + wb[i]) { closeGap(i, j); pair(i, j); i++; j++; gi = i; gj = j; }
-    else if (dp[(i + 1) * W + j] >= dp[i * W + j + 1]) i++; else j++;
   }
-  closeGap(n, m);
-  return { baseOf, headOf };
+  byKey(() => true);
+  return { baseOf, headOf, reordered };
 }
 
 const near = (a: number, b: number, tol = 0.5) => Math.abs(a - b) <= tol;
@@ -132,6 +150,8 @@ function changesOf(b: CaptureElement, h: CaptureElement, basePage: Capture['got'
     const offB = b.box[0] < -1 || b.box[1] < -1, offH = h.box[0] < -1 || h.box[1] < -1;
     if (offH && !offB && h.box[2] > 0 && h.box[3] > 0) { dir = 'worse'; note = 'now starts before the left or the top edge of the page, where nothing can be scrolled into view'; }
     const sb = Math.min(b.box[2], b.box[3]), sh = Math.min(h.box[2], h.box[3]);
+    // A control that shrank under the target size got worse, also when it stopped being a control at the same time.
+    if (b.interactive && !h.interactive && sb >= touchPx && sh < touchPx) { dir = 'worse'; note = `the target is now under ${touchPx} px, and it is no longer a control`; }
     if (h.interactive && b.interactive) {
       if (sb >= touchPx && sh < touchPx) { dir = 'worse'; note = `the target is now under ${touchPx} px`; }
       else if (sb < touchPx && sh >= touchPx && dir !== 'worse') { dir = 'better'; note = `the target is no longer under ${touchPx} px`; }
@@ -174,10 +194,12 @@ const round = (v: number) => Math.round(v * 2) / 2;
 
 // Compares two captures of the same screen under the same conditions.
 export function diffCaptures(base: Capture, head: Capture, opts: { touchTargetPx?: number; clippedLinePx?: number } = {}): Pairing {
-  const { baseOf, headOf } = matchElements(base.elements, head.elements);
+  const { baseOf, headOf, reordered } = matchElements(base.elements, head.elements);
   const touch = opts.touchTargetPx ?? DEFAULT_THRESHOLDS.touchTargetPx, clip = opts.clippedLinePx ?? DEFAULT_THRESHOLDS.clippedLinePx;
   const H = head.elements, B = base.elements;
   const changes: (Change[] | null)[] = H.map((h, j) => (baseOf[j] >= 0 ? changesOf(B[baseOf[j]], h, base.got, head.got, touch, clip) : null));
+  // An element that changed its place in the document order says so, whatever else changed on it: the reading and tab order changed.
+  for (const j of reordered) changes[j]!.push({ measure: 'box', what: 'place in the page order', base: baseOf[j], head: j, direction: 'neutral', note: 'element number in document order; it comes before or after other elements than it did' });
   // Moved with its neighbours: the same size, another place, and the paired element before or after it in the document was displaced by the same amount.
   const vec: (string | null)[] = H.map((h, j) => {
     if (baseOf[j] < 0) return null; const b = B[baseOf[j]];
@@ -239,6 +261,18 @@ export function diffCaptures(base: Capture, head: Capture, opts: { touchTargetPx
 
 // For each element, the index of its nearest captured ancestor (-1: none). Elements are in document order and carry their depth.
 // Captures made before depth was recorded fall back to the selector path.
+// Existing fault revealed: the element at head index `j` was hidden or covered before the change (some of its sample points were cut off or
+// covered) and is fully visible after it, and nothing else that is measured on it changed: the same box, text, name, role, colours, contrast
+// and opacity. A finding that is new on such an element was there before the change and could not be seen. The comparison lists every change
+// on a paired element, so "nothing else changed" is read from that list.
+export function revealed(p: Pairing, j: number): boolean {
+  const i = j >= 0 ? p.baseOf[j] : -1; if (i < 0) return false;
+  const b = p.base.elements[i].seen, h = p.head.elements[j].seen;
+  // "Hidden or covered before": more than half of the five sample points.
+  if (!b || (b.covered || 0) + (b.cut || 0) < 3 || (h && ((h.covered || 0) > 0 || (h.cut || 0) > 0))) return false;
+  const k = p.at.findIndex((a) => a.head === j); if (k < 0) return false;
+  return p.diff.elements[k].changes.every((c) => c.measure === 'visibility' && (c.what.startsWith('points covered') || c.what.startsWith('points cut')));
+}
 export function parentsOf(els: CaptureElement[]): Int32Array {
   const out = new Int32Array(els.length).fill(-1); const stack: number[] = [];
   if (els.some((e) => e.depth === undefined)) { const at = new Map(els.map((e, k) => [e.sel, k])); els.forEach((e, k) => { const parts = e.sel.split(' > '); for (let n = parts.length - 1; n > 0; n--) { const p = at.get(parts.slice(0, n).join(' > ')); if (p !== undefined) { out[k] = p; break; } } }); return out; }

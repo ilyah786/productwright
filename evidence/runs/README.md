@@ -164,6 +164,16 @@ node src/cli.ts verify --expect demo/actual-budget/expect/9497.json --base out/9
 
 Counts can differ by a few findings on another machine: fonts and the Chromium build change sub-pixel sizes.
 
+## 7a. Round eight: a real side effect in a merged change (9497)
+
+On 4 December 2026 all five changes were captured again, with fresh blind expect files that were locked before the run after each change started (`demo/actual-budget/expect-blind-3/`, results in `docs/round-eight.md`). Four pass outright. 9497 fails on one new error, as it did in every earlier round, and this round the error was read against the captures.
+
+**The tool found a real side effect in a merged change.** The fix for the covered add button lets the filter box wrap onto a second row. At 700 px wide on the rules page the list below it becomes 18 px shorter (437 px to 419 px) and then scrolls inside the page. The change's description does not mention it. Nothing is broken by it; whether it is acceptable is for the app's maintainers to say.
+
+The commands in section 7 use expect files in the old format `expect/0.1`, and the outputs in the `verify*/` folders are `verify/0.1`. The tool as it is now refuses the first and does not validate the second: run those commands with the previous commit of this repository, or use the files in `demo/actual-budget/expect-blind-3/`.
+
+The result is recorded as "passed with an accepted error", never as a clean pass: one accept line was added after the first comparison (`demo/actual-budget/expect-blind-3/accepted-after-review/9497.json`), and the output marks it "accepted after review, not named in the expectation". Earlier sections of this file call the same error a consequence of the fix that the checker cannot tell from a fault; that reading was made without measuring the list.
+
 ## 8. Limits
 
 - "Review 4" to "review 8" in the tool's documents and tests are independent reviews of the rules made while it was built. Their texts are not in this repository; a summary of their findings is to follow.

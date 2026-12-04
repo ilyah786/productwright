@@ -17,7 +17,7 @@ export default async function setup(page, target) {
   const want = new URL(target.url);
   if (new URL(page.url()).pathname !== want.pathname) await page.goto(target.url, { waitUntil: 'load', timeout: 60000 });
   // List pages draw their rows after an API call answers; the home page fills its sections one by one.
-  await page.locator('[data-test="listview-table"] tbody tr, .ant-empty, [data-test="welcome-page"], .ant-collapse').first().waitFor({ timeout: 60000 }).catch(() => {});
+  await page.locator('table tbody tr, .ant-empty, .ant-collapse').first().waitFor({ timeout: 60000 }).catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(1000);
 }

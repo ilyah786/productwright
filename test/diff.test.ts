@@ -98,7 +98,7 @@ test('matching survives a new wrapper and a changed text', () => {
 test('verify sorts differences: as asked, consequence, side effect, not applied; one verdict per client', async () => {
   const t = await versions(['', 'tall', 'tall,colour', 'tall,faint']);
   try {
-    const hint: ExpectFile = { schema: 'expect/0.1', summary: 'Add a hint line under the header.', changes: [{ id: 'hint', element: { id: 'hint' }, change: 'appears' }] };
+    const hint: ExpectFile = { schema: 'expect/0.2', summary: 'Add a hint line under the header.', changes: [{ id: 'hint', element: { id: 'hint' }, change: 'appears' }] };
     assert.deepEqual(validate(hint), []);
     const go = (head: string, x: ExpectFile, ws: Workspace | null = null, strict = false) => { const c = t.compare('', head); return verify(x, c.file, c.pr.pairings, ws, { strict }); };
 
@@ -126,18 +126,18 @@ test('verify sorts differences: as asked, consequence, side effect, not applied;
     const worseOnly = verify(hint, quiet.file, quiet.pr.pairings, null, {});
     assert.equal(worseOnly.byClient.web.newErrors, 0); assert.equal(worseOnly.byClient.web.sideEffectErrors, 16); assert.equal(worseOnly.pass, false, 'a side effect that made something worse fails by itself');
 
-    const notApplied = go('tall', { schema: 'expect/0.1', summary: 'Rename the page.', changes: [{ id: 'rename', element: { id: 'title' }, change: 'text', text: 'People' }] });
+    const notApplied = go('tall', { schema: 'expect/0.2', summary: 'Rename the page.', changes: [{ id: 'rename', element: { id: 'title' }, change: 'text', from: 'Payees', text: 'People' }] });
     assert.equal(notApplied.pass, false); assert.equal(notApplied.expectations[0].result, 'not-applied');
     assert.ok(notApplied.byClient.web.sideEffects > 0, 'and what did change was not asked for');
 
     // Two clients in the workspace, one captured: the other is reported as not checked, and the run fails.
     const ws: Workspace = { schema: 'workspace/0.1', repositories: [{ name: 'site', path: '.', client: 'web' }, { name: 'app', path: '../app', client: 'ios' }], elements: { hint: { web: { id: 'hint' }, ios: { id: 'hintLabel' } } } };
     assert.deepEqual(validate(ws), []);
-    const two = go('tall', { schema: 'expect/0.1', summary: 'Add a hint line under the header.', changes: [{ id: 'hint', element: 'hint', change: 'appears' }] }, ws);
+    const two = go('tall', { schema: 'expect/0.2', summary: 'Add a hint line under the header.', changes: [{ id: 'hint', element: 'hint', change: 'appears' }] }, ws);
     assert.equal(two.byClient.web.pass, true); assert.equal(two.byClient.ios.checked, false); assert.equal(two.byClient.ios.pass, false);
     assert.equal(two.pass, false, 'a client that was not checked is not a pass');
     assert.equal(two.expectations.find((r) => r.client === 'ios')!.result, 'not-checked');
-    const webOnly = go('tall', { schema: 'expect/0.1', summary: 'Add a hint line under the header.', changes: [{ id: 'hint', element: 'hint', change: 'appears', clients: ['web'] }] }, ws);
+    const webOnly = go('tall', { schema: 'expect/0.2', summary: 'Add a hint line under the header.', changes: [{ id: 'hint', element: 'hint', change: 'appears', clients: ['web'] }] }, ws);
     assert.equal(webOnly.byClient.web.pass, true); assert.equal(webOnly.pass, false, 'the workspace has an ios client with no capture: still not a pass for the product');
   } finally { t.done(); }
 });

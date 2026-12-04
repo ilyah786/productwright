@@ -1,0 +1,10 @@
+{ "schema": "expect/0.2",
+  "summary": "Theme colours that missed the contrast targets are raised: in the light theme error text (red500 to red600), warning text (orange700 to orange800), notice text, light table text and the unselected mobile navigation items get darker.",
+  "changes": [
+   {"id":"error-text-red500-to-red600","pattern":{"from":"rgb(225, 45, 57)","to":"rgb(207, 17, 36)"},"change":"colour"},
+   {"id":"warning-text-orange700-to-orange800","pattern":{"from":"rgb(184, 129, 21)","to":"rgb(135, 84, 13)"},"change":"colour"},
+   {"id":"missed-status-contrast","element":{"text":"Missed"},"change":"contrast","direction":"larger"},
+   {"id":"due-status-contrast","element":{"text":"Due"},"change":"contrast","direction":"better"},
+   {"id":"mobile-nav-items-darker","pattern":{"within":{"role":"link","selectorContains":"> a:nth-of-type("}},"change":"colour","direction":"darker","widths":[390]},
+   {"id":"mobile-nav-items-contrast","element":{"role":"link","selectorContains":"> a:nth-of-type("},"change":"contrast","direction":"better","widths":[390]}
+  ]}

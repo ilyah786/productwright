@@ -1,0 +1,6 @@
+{ "schema": "expect/0.2",
+  "summary": "Zero and neutral amounts (and other subdued table text) in the light theme go from navy100 to navy500 so they are easier to read.",
+  "changes": [
+   {"id":"subdued-colour-navy100-to-navy500","pattern":{"from":"rgb(232, 236, 240)","to":"rgb(98, 125, 152)"},"change":"colour"},
+   {"id":"zero-amount-contrast","element":{"text":"0.00"},"change":"contrast","direction":"larger"}
+  ]}

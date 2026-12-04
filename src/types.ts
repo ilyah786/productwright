@@ -48,7 +48,9 @@ export type Severity = 'error' | 'warning' | 'info';
 export type Finding = {
   id: string;                  // hash of screen, state, conditions, checker, rule, element anchor and an ordinal. No selector path in it, so it survives a wrapper being added or removed.
   client: Client;
-  status: 'new' | 'present' | 'not-compared';   // against the base run: new in this run, or already there. 'not-compared' when the run had no base.
+  // against the base run: new in this run, or already there. 'not-compared' when the run had no base.
+  // 'revealed': new as a finding, on an element that was hidden or covered before and is visible now with nothing else changed on it (diff.ts `revealed`).
+  status: 'new' | 'present' | 'not-compared' | 'revealed';
   matched?: 'element' | 'group' | 'moved' | 'anchor';   // why it is 'present': the same element has it in the base; it changed hands inside a group of elements that moved together; or (no captures to compare) a finding with the same anchor is in the base
   screen: string;
   state: string;
@@ -68,7 +70,7 @@ export type FindingsFile = {
   tool: { name: string; version: string };
   run: { startedAt: string; finishedAt: string; checkers: { id: string; version: string; licence: string }[]; thresholds: Thresholds; repeat: { time?: number; seed?: number; offline?: boolean }; unseededWorkers: { screen: string; at: string; url: string }[]; largestTextPx: number; comparedWith: { startedAt: string; screens: number; findings: number } | null };
   coverage: { selected: string[]; checked: string[]; gaps: { screen: string; reason: string }[]; ratio: number };
-  verdict: { pass: boolean; findings: number; errors: number; warnings: number; newErrors: number | null; worsened: number | null; goneControls?: number; replacedErrors?: number; gaps: number; byClient: Record<string, { pass: boolean; errors: number; newErrors: number | null; worsened: number | null }> };   // pass: no gap and no error (with a base: no new error and no element that got worse)
+  verdict: { pass: boolean; findings: number; errors: number; warnings: number; newErrors: number | null; newWarnings?: number; revealedFaults?: number; worsened: number | null; goneControls?: number; replacedErrors?: number; gaps: number; byClient: Record<string, { pass: boolean; errors: number; newErrors: number | null; worsened: number | null }> };   // pass: no gap and no error (with a base: no new error and no element that got worse)
   findings: Finding[];
 };
 

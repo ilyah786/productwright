@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "expect/0.1",
+  "$id": "expect/0.2",
   "title": "Expect: what the author says the change should do",
   "type": "object",
   "required": [
@@ -11,7 +11,7 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "expect/0.1"
+      "const": "expect/0.2"
     },
     "summary": {
       "type": "string",
@@ -58,8 +58,19 @@
           "direction": {
             "enum": [
               "better",
-              "worse"
-            ]
+              "worse",
+              "larger",
+              "smaller",
+              "up",
+              "down",
+              "left",
+              "right",
+              "lighter",
+              "darker",
+              "added",
+              "removed"
+            ],
+            "description": "Which way the change goes. Every line needs a direction, or from and to. better/worse: contrast, visibility, box. larger/smaller: size, box, contrast. up/down/left/right: place, box. lighter/darker: colour. added/removed: text, name, role. appears and goes take none."
           },
           "text": {
             "type": "string"
@@ -130,6 +141,20 @@
                 ]
               }
             }
+          },
+          "from": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "Element lines, for colour, contrast, text, name, role: the value before."
+          },
+          "to": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "The value after."
           }
         },
         "oneOf": [
@@ -196,6 +221,10 @@
             "type": "integer",
             "minimum": 1,
             "description": "How many errors this line may accept on one capture. Default 1."
+          },
+          "afterReview": {
+            "type": "boolean",
+            "description": "The line was added after the first comparison, by a person who read the error. Only such a line may accept an error on an element the expectation does not name. Its errors are marked \"accepted after review\", and the run is never a clean pass."
           }
         }
       }

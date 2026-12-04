@@ -54,13 +54,15 @@ A minimal `expect.json`:
 
 ```json
 {
-  "schema": "expect/0.1",
+  "schema": "expect/0.2",
   "summary": "On narrow screens the Add button gets its own row.",
   "changes": [
-    { "id": "add-button", "element": { "role": "button", "nameContains": "Add new" }, "change": "box" }
+    { "id": "add-button", "element": { "role": "button", "nameContains": "Add new" }, "change": "place", "direction": "down" }
   ]
 }
 ```
+
+Every line says which way the change goes (a `direction`, or `from` and `to`), so that the reverse of the change does not meet it. `lock` fixes an expect file before the run after the change is made, and `verify --blind` checks that. See `docs/compare-verify.md`, section 6a.
 
 ## What the verdicts mean
 
@@ -114,8 +116,8 @@ Useful options: `--widths 320,390,768,1440`, `--text default,largest`, `--themes
 | `captures/<screen>/<state>-<conditions>.json` | `capture/0.2` | What was measured on one screen under one set of conditions |
 | `findings.json` | `findings/0.3` | Checker findings, coverage, gaps, the verdict per client |
 | `diff.json` | `diff/0.1` | Every element that differs between two runs, with its verdict |
-| `verify.json` | `verify/0.1` | Every difference sorted against the expect file |
-| expect file | `expect/0.1` | The intended change |
+| `verify.json` | `verify/0.2` | Every difference sorted against the expect file |
+| expect file | `expect/0.2` | The intended change |
 | workspace file | `workspace/0.1` | The repositories of a product, the client each one is, and its named elements |
 
 Design notes: [`docs/design-formats.md`](docs/design-formats.md), [`docs/design-clients.md`](docs/design-clients.md) (several repositories; how iOS and Android would be captured, not built).

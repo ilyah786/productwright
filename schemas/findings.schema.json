@@ -285,6 +285,14 @@
           "type": "integer",
           "minimum": 0,
           "description": "Errors from rules that may fail a run alone, on screens that were replaced and so not compared."
+        },
+        "newWarnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revealedFaults": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
@@ -484,7 +492,8 @@
             "enum": [
               "new",
               "present",
-              "not-compared"
+              "not-compared",
+              "revealed"
             ]
           },
           "checkerSeverity": {

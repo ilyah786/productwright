@@ -1,0 +1,46 @@
+{
+ "schema": "expect/0.2",
+ "summary": "On the manage pages (tags, rules, schedules; payees shares the layout) the filter search box shrinks at narrow widths instead of covering the add button.",
+ "changes": [
+  {
+   "id": "add-button-uncovered",
+   "element": {
+    "role": "button",
+    "nameContains": "Add new"
+   },
+   "change": "visibility",
+   "direction": "better",
+   "screens": [
+    "rules",
+    "schedules",
+    "tags"
+   ]
+  },
+  {
+   "id": "search-box-shrinks",
+   "element": {
+    "role": "textbox",
+    "nameContains": "Filter"
+   },
+   "change": "size",
+   "direction": "smaller"
+  }
+ ],
+ "accept": [
+  {
+   "rule": "playwright-layout-inspector/scrollTrap",
+   "element": {
+    "tag": "div",
+    "selectorContains": "[data-testid=\"table\"] > div"
+   },
+   "screens": [
+    "rules"
+   ],
+   "widths": [
+    700
+   ],
+   "reason": "Added after the first comparison by the session that ran it, under the owner's round-eight decision 1. A real layout change, not a miscount: at 700 px on the rules page the filter box wraps to a second row and the list gets 18 px shorter (437 to 419), so it scrolls inside the page. Accepted as a small cost of the fix; the owner has not confirmed that. Not named in the blind file.",
+   "afterReview": true
+  }
+ ]
+}

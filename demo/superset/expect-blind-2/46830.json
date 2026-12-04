@@ -1,0 +1,8 @@
+{ "schema": "expect/0.2",
+  "summary": "At narrow widths, where the main navbar tabs wrap onto a second row, the navbar grows to the height of its wrapped content and pushes the page down, so it no longer covers the page title and the Bulk select button; at wide widths nothing changes.",
+  "changes": [
+   { "id": "navbar-grows", "element": {"id": "main-menu"}, "change": "size", "direction": "larger", "widths": [790] },
+   { "id": "page-pushed-down", "element": {"tag": "main", "role": "main"}, "change": "place", "direction": "down", "widths": [790] },
+   { "id": "bulk-select-uncovered", "element": {"role": "button", "name": "Bulk select"}, "change": "visibility", "direction": "better", "widths": [790] },
+   { "id": "sql-title-uncovered", "element": {"text": "SQL", "selectorContains": "main > div > div:nth-of-type(1) > nav > div > div:nth-of-type(1)"}, "change": "visibility", "direction": "better", "screens": ["savedqueries"], "widths": [790] }
+  ] }

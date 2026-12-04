@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "verify/0.1",
+  "$id": "verify/0.2",
   "title": "Verify: every difference between two runs, sorted against the stated intent",
   "type": "object",
   "required": [
@@ -17,12 +17,15 @@
     "acceptedErrors",
     "sideEffectGroups",
     "replacedErrors",
-    "tooBroad"
+    "tooBroad",
+    "result",
+    "newWarnings",
+    "revealedFaults"
   ],
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "verify/0.1"
+      "const": "verify/0.2"
     },
     "tool": {
       "type": "object",
@@ -85,7 +88,9 @@
           "notApplied",
           "newErrors",
           "acceptedErrors",
-          "expectationErrors"
+          "expectationErrors",
+          "newWarnings",
+          "revealedFaults"
         ],
         "additionalProperties": false,
         "properties": {
@@ -124,6 +129,14 @@
             "minimum": 0
           },
           "expectationErrors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "newWarnings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revealedFaults": {
             "type": "integer",
             "minimum": 0
           }
@@ -358,6 +371,12 @@
           },
           "reason": {
             "type": "string"
+          },
+          "afterReview": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
           }
         }
       }
@@ -523,6 +542,140 @@
           "share": {
             "type": "number"
           }
+        }
+      }
+    },
+    "result": {
+      "enum": [
+        "pass",
+        "passed-with-accepted-error",
+        "fail"
+      ],
+      "description": "pass is a clean pass. A run that passes only because an accept line took an error is passed-with-accepted-error."
+    },
+    "newWarnings": {
+      "type": "array",
+      "description": "New findings a checker calls a warning. Listed apart; they do not fail the run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "at",
+          "rule",
+          "anchor",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "affects": {
+            "type": "string",
+            "description": "The expectation whose element, or consequence, this error is on."
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "revealedFaults": {
+      "type": "array",
+      "description": "Existing fault revealed: the element was hidden or covered before and is visible after, and its own measured values did not change. Does not fail the run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "client",
+          "screen",
+          "at",
+          "rule",
+          "anchor",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "enum": [
+              "web",
+              "admin",
+              "ios",
+              "android",
+              "desktop"
+            ]
+          },
+          "screen": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "affects": {
+            "type": "string",
+            "description": "The expectation whose element, or consequence, this error is on."
+          },
+          "why": {
+            "type": "string"
+          },
+          "alsoAt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "blind": {
+      "type": "object",
+      "description": "Set by verify --blind: was the expect file locked before the run after the change started, and unchanged since.",
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "lockedAt": {
+          "type": "string"
+        },
+        "headStartedAt": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
         }
       }
     }

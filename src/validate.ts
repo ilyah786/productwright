@@ -12,9 +12,9 @@ const validators: Record<string, any> = {
   'capture/0.2': ajv.compile(load('capture.schema.json')),
   'findings/0.3': ajv.compile(load('findings.schema.json')),
   'diff/0.1': ajv.compile(load('diff.schema.json')),
-  'expect/0.1': ajv.compile(load('expect.schema.json')),
+  'expect/0.2': ajv.compile(load('expect.schema.json')),
   'workspace/0.1': ajv.compile(load('workspace.schema.json')),
-  'verify/0.1': ajv.compile(load('verify.schema.json')),
+  'verify/0.2': ajv.compile(load('verify.schema.json')),
 };
 
 // Returns a list of problems; empty means the document is valid.

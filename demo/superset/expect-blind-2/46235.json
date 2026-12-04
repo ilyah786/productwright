@@ -1,0 +1,6 @@
+{ "schema": "expect/0.2",
+  "summary": "On Home, the Thumbnails switch gets the accessible name \"Thumbnails\" and is no longer nested inside a button, so the row has one control instead of two.",
+  "changes": [
+   { "id": "switch-named", "element": {"role": "switch"}, "change": "name", "direction": "added", "to": "Thumbnails" },
+   { "id": "wrapping-button-goes", "element": {"role": "button", "name": "Thumbnails"}, "change": "goes" }
+  ] }

@@ -1,0 +1,9 @@
+{
+ "schema": "lock/0.1",
+ "sha256": "fc3c163ee6feca1fe8cee5ed5142e6a50c02df8f3cc04183f9431c1f7a8dfd61",
+ "lockedAt": "2026-12-04T10:22:24.243Z",
+ "before": {
+  "startedAt": "2026-12-04T10:07:31.240Z"
+ },
+ "workspace": false
+}

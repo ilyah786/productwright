@@ -1,5 +1,5 @@
 {
- "schema": "expect/0.1",
+ "schema": "expect/0.2",
  "summary": "On narrow screens the Add button gets its own row and is no longer under the search box.",
  "changes": [
   {

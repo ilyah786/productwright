@@ -1,0 +1,6 @@
+{ "schema": "expect/0.2",
+  "summary": "On the manage pages (tags, rules, schedules; payees shares the layout) the filter search box shrinks at narrow widths instead of covering the add button.",
+  "changes": [
+   {"id":"add-button-uncovered","element":{"role":"button","nameContains":"Add new"},"change":"visibility","direction":"better","screens":["rules","schedules","tags"]},
+   {"id":"search-box-shrinks","element":{"role":"textbox","nameContains":"Filter"},"change":"size","direction":"smaller"}
+  ]}

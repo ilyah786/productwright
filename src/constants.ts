@@ -4,9 +4,9 @@ export const TOOL_VERSION = '0.0.1';
 export const CAPTURE_SCHEMA = 'capture/0.2';
 export const FINDINGS_SCHEMA = 'findings/0.3';
 export const DIFF_SCHEMA = 'diff/0.1';
-export const EXPECT_SCHEMA = 'expect/0.1';
+export const EXPECT_SCHEMA = 'expect/0.2';
 export const WORKSPACE_SCHEMA = 'workspace/0.1';
-export const VERIFY_SCHEMA = 'verify/0.1';
+export const VERIFY_SCHEMA = 'verify/0.2';
 export const SCREEN_MAP_SCHEMA = 'screens/0.1';
 
 // The default grid. Every screen is opened once per combination.
