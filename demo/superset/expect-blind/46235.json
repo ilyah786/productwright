@@ -1,0 +1,5 @@
+{ "schema": "expect/0.1", "summary": "The Home page Thumbnails switch gets the accessible name Thumbnails and is no longer nested inside a button.",
+  "changes": [
+    { "id": "switch-named", "element": { "role": "switch" }, "change": "name", "text": "Thumbnails" },
+    { "id": "wrapping-button-goes", "element": { "role": "button", "name": "Thumbnails", "selectorContains": "nav > div > div:nth-of-type(3) > button" }, "change": "goes" }
+  ] }

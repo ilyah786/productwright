@@ -1,0 +1,14 @@
+{
+ "schema": "screens/0.1",
+ "root": "superset-frontend",
+ "framework": "hand-written",
+ "screens": [
+  { "id": "home", "route": "/welcome/", "files": ["src/pages/Home/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] },
+  { "id": "dashboards", "route": "/dashboard/list/", "files": ["src/pages/DashboardList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] },
+  { "id": "charts", "route": "/chart/list/", "files": ["src/pages/ChartList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] },
+  { "id": "datasets", "route": "/tablemodelview/list/", "files": ["src/pages/DatasetList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] },
+  { "id": "savedqueries", "route": "/savedqueryview/list/", "files": ["src/pages/SavedQueryList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] },
+  { "id": "databases", "route": "/databaseview/list/", "files": ["src/pages/DatabaseList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] }
+ ],
+ "shared": ["package.json", "packages/superset-ui-core/src/components/Menu/index.tsx"]
+}

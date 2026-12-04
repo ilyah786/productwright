@@ -1,0 +1,5 @@
+{ "schema": "expect/0.1", "summary": "On the Datasets list the New dropdown button regains its 8px gap after Bulk select, because it is no longer wrapped in a span.",
+  "changes": [
+    { "id": "header-buttons-respaced", "pattern": { "within": { "tag": "div", "selectorContains": "nav > div > div:nth-of-type(3)" } }, "change": "box", "screens": ["datasets"] },
+    { "id": "wrapper-span-goes", "pattern": { "within": { "tag": "span", "selectorContains": "nav > div > div:nth-of-type(3) > span" } }, "change": "goes" }
+  ] }
