@@ -1,6 +1,6 @@
 {
  "status": "provisional",
- "note": "Provisional. This list was computed on 8 December 2026 from the published test set (54 cases, test set commit 2e95142). The tool, at commit b1c9a8a of its published repository, was run on the pairs of pages by case and by grid (19 cases at that test set commit; the other 35, whose pages did not change, at the commit before it), and reviewers judged each finding that was on a faulty page and not on its fixed page. The list is computed from the same pages the tool is scored on, and from one test set only, so treat which rules fail a plain run alone as unproven on other pages.",
+ "note": "Provisional. This list was computed on 8 December 2026 from the published test set (54 cases, test set commit c8e7df1). The tool, at commit b1c9a8a of its published repository, was run on the pairs of pages by case and by grid (4 cases at that test set commit, 16 at 2e95142 and 34 at 78618b3; no page of a case changed after the commit it was run at), and reviewers judged each finding that was on a faulty page and not on its fixed page. The list is computed from the same pages the tool is scored on, and from one test set only, so treat which rules fail a plain run alone as unproven on other pages.",
  "failsAlone": [
   "axe-core/aria-prohibited-attr",
   "axe-core/color-contrast",
