@@ -153,7 +153,8 @@ function changesOf(b: CaptureElement, h: CaptureElement, basePage: Capture['got'
     // A control that shrank under the target size got worse, also when it stopped being a control at the same time.
     if (b.interactive && !h.interactive && sb >= touchPx && sh < touchPx) { dir = 'worse'; note = `the target is now under ${touchPx} px, and it is no longer a control`; }
     if (h.interactive && b.interactive) {
-      if (sb >= touchPx && sh < touchPx) { dir = 'worse'; note = `the target is now under ${touchPx} px`; }
+      // A link inside a sentence is not held to the target size (src/inline-target.ts).
+      if (sb >= touchPx && sh < touchPx && !h.inSentence) { dir = 'worse'; note = `the target is now under ${touchPx} px`; }
       else if (sb < touchPx && sh >= touchPx && dir !== 'worse') { dir = 'better'; note = `the target is no longer under ${touchPx} px`; }
     }
     add('box', moved && sized ? 'place and size' : moved ? 'place' : 'size', boxStr(b.box), boxStr(h.box), dir, note);

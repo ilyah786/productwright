@@ -129,7 +129,7 @@ test('a volatile name must match before and after; a field the tool does not kno
   for (const bad of [[{ testid: 'when', reason: 'x' }], [{ selector: 'span', textMatches: 'ago', reason: 'x' }], [{ textMatches: 'ago', reason: 'FILL IN: why' }], [{ textMatches: 'ago', reason: 'NEEDS APPROVAL: suggested' }], [{ textMatches: 'ago' }], [{ reason: 'names nothing' }], [{ textMatches: '(', reason: 'x' }]]) assert.equal(cmp(root, base, head, null, null, ['--screens', mapOf(root, bad)]).code, 2, JSON.stringify(bad));
 });
 
-test('the share of a screen named volatile is always printed; over half it is flagged as too broad and fails only with --strict', () => {
+test('the share of a screen named volatile is printed; the screens of this test that are over half are flagged as too broad and fail only with --strict', () => {
   const root = tmp(); const b = writeRun(root, 'b1', [...top(), ...rows(ago(5))]), h = writeRun(root, 'h1', [...top(), ...rows(ago(9))]);
   const few = cmp(root, b, h, null, null, ['--screens', mapOf(root, AGO)]); assert.equal(few.code, 0); assert.match(few.out, /largest share of one screen's elements with a text or a volatile name: 6\.6% \(orders 390x844-default-light\)/); assert.doesNotMatch(few.out, /too broad/);
   const wide = mapOf(root, [{ tag: 'span', reason: 'too wide' }]);
@@ -234,7 +234,7 @@ test('verify with a screen map, a second run and --strict (review 15: no test ra
   const err = v(b1, bad, ['--screens', map]); assert.equal(err.code, 1, err.out); assert.equal(err.f.pass, false);
 });
 
-test('review 16, finding 4: the share is counted over the smaller side, so plain texts that make one side the larger do not lower it', () => {
+test('review 16, finding 4: the share is counted over the smaller side, and in these cases plain texts that make one side the larger do not lower it', () => {
   const root = tmp(); const wide = mapOf(root, [{ role: 'button', reason: 'too wide' }]);
   const notes = (m: number) => Array.from({ length: m }, (_, k) => el('p', [120, 60 + k * 30, 200, 24], { text: `Note ${k}`, sel: `main > p:nth-of-type(${k})` }));
   const btns = (text: (k: number) => string) => Array.from({ length: 40 }, (_, k) => el('button', [0, 60 + k * 30, 100, 24], { role: 'button', interactive: true, sel: `main > button:nth-of-type(${k})`, ...(text(k) ? { text: text(k) } : {}) }));

@@ -2,6 +2,7 @@
 // One capture = one screen, in one state, under one set of conditions (width, text size, theme).
 import type { Page, BrowserContext, Browser } from 'playwright';
 import type { Capture, Conditions } from './types.ts';
+import { IN_SENTENCE } from './inline-target.ts';
 import { CAPTURE_SCHEMA, TOOL_NAME, TOOL_VERSION, DEFAULT_TEXT_PX, LARGEST_TEXT_PX } from './constants.ts';
 
 export type CaptureOptions = {
@@ -129,6 +130,7 @@ const COLLECT = `(opts) => {
     }
     return cut || out || covered ? Object.assign({ cut, out, covered }, by ? { by: selOf(by) } : {}) : null;
   };
+  const inSentence = opts.inSentence;
   const INTERACTIVE = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=checkbox],[role=switch],[tabindex]:not([tabindex="-1"])';
   const elements = []; let truncated = false;
   const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_ELEMENT);
@@ -160,6 +162,7 @@ const COLLECT = `(opts) => {
     if (name) e.name = name.replace(/\\s+/g, ' ').trim().slice(0, 80);
     if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) e.scroll = [el.scrollWidth, el.scrollHeight, el.clientWidth, el.clientHeight];
     if (el.matches(INTERACTIVE)) e.interactive = true;
+    if (e.interactive && inSentence(el)) e.inSentence = true;
     const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
     if (own.length) {
       e.text = own.map((n) => n.textContent.trim()).join(' ').replace(/\\s+/g, ' ').slice(0, 80);
@@ -263,7 +266,7 @@ export async function capturePage(context: BrowserContext, screen: { id: string;
   while (loading.length && Date.now() < loadingUntil) { await page.waitForTimeout(500); loading = await lookLoading(); }
   const loadMs = Date.now() - t0;
   const t1 = Date.now();
-  const got: any = await page.evaluate(`(${COLLECT})(${JSON.stringify({ maxElements: opts.maxElements ?? 1500, markSelectors: opts.markSelectors || [] })})`);
+  const got: any = await page.evaluate(`((opts) => (${COLLECT})({ ...opts, inSentence: ${IN_SENTENCE} }))(${JSON.stringify({ maxElements: opts.maxElements ?? 1500, markSelectors: opts.markSelectors || [] })})`);
   let a11y = '';
   try { a11y = (await page.locator('body').ariaSnapshot({ timeout: 5000 })).slice(0, 200000); } catch { a11y = ''; }
   const capture: Capture = {

@@ -31,9 +31,9 @@ type Th = { touchTargetPx?: number; clippedLinePx?: number };
 export const STABILITY_HELP = `--base-repeat <run> --head-repeat <run>: a second run of the same commit. Anything that differs between the two
                                                              runs of one commit is a gap that fails the run; for a text the output suggests a volatile name.
                                                              --screens <screens.json>: its "volatile" entries name elements whose own text and accessible name
-                                                             are never compared. Nothing else is ever left out. A screen where more than half of the
-                                                             elements with a text or a volatile name are named volatile is flagged as too broad (fails
-                                                             with --strict)`;
+                                                             are never compared. Nothing else is ever left out. A screen is flagged as too broad
+                                                             (fails with --strict) when the share of volatile names among its elements with a text or a
+                                                             volatile name is over 0.5; docs/compare-verify.md, section 6b, says how the share is counted`;
 
 // The two changes that are left out on a named element: its own text and its own accessible name.
 const own = (c: Change) => (c.measure === 'text' && c.what === 'text') || c.measure === 'name';

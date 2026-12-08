@@ -123,7 +123,7 @@ All in one place (`src/constants.ts`), all overridable from the command line. Ea
 
 | Threshold | Default | Note |
 |---|---|---|
-| Touch target | 24 px | The WCAG 2.2 AA minimum. A house value such as 44 px is one flag: `--touch-target 44`. |
+| Touch target | 24 px | The WCAG 2.2 AA minimum. A house value such as 44 px is one flag: `--touch-target 44`. A link inside a sentence is not held to it (WCAG 2.2 success criterion 2.5.8, the inline exception): a touch-target finding on such a link is not kept. The test for "inside a sentence" is in `src/inline-target.ts`. |
 | Largest text | 24 px browser default font size | `--largest-text 32` gives 200%. It changes only text sized relative to the browser default (rem, em, keywords, %). |
 | Layout shift | 0.1 | The browser metric's "good" limit. Under it the shift is still reported, as `info`. |
 | Clipped line | 2 px, or a tenth of the line height if larger | |

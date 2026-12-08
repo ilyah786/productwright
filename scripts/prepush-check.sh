@@ -1,9 +1,9 @@
 #!/bin/sh
 # prepush-check.sh: refuses a push when a tracked file holds a local path or a private word.
 #
-# As a git pre-push hook it reads "<local ref> <local sha> <remote ref> <remote sha>" lines and checks the files of every commit that the
-# push adds: for a new branch, every commit no remote branch has; for an old one, every commit after the remote's. Run by hand with
-# no input it checks HEAD alone. It reads tracked text files only: not binary files, commit messages, author names or ref names. Exit 0: nothing found. Exit 1: something found, or the check could not be made.
+# As a git pre-push hook it reads "<local ref> <local sha> <remote ref> <remote sha>" lines and checks the files of these commits:
+# for a new branch, every commit no remote branch has; for an old one, every commit after the remote's. Run by hand with
+# no input it checks HEAD alone. It reads tracked text files, and looks for private words in file names too: not binary files, commit messages, author names or ref names. Exit 0: nothing found. Exit 1: something found, or the check could not be made.
 #
 # Local paths: a home folder on macOS, Linux or Windows, and the machine's temporary folders.
 # Private words: one per line in <git folder>/private-words (never tracked), or in the file PRIVATE_WORDS_FILE names. Case is ignored.

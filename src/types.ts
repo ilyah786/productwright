@@ -20,6 +20,7 @@ export type CaptureElement = {
   clip?: Box;                  // the box that clips this element (nearest overflow-clipping ancestors, intersected)
   lines?: Box[];               // boxes of the element's own text lines (first 8)
   interactive?: boolean;
+  inSentence?: boolean;        // a link inside a sentence (src/inline-target.ts): not held to the touch-target size
   marks?: string[];            // names of "regions of interest" this element carries (see runner option markAttribute)
 };
 

@@ -4,7 +4,7 @@ export const TOOL_VERSION = '0.0.1';
 export const CAPTURE_SCHEMA = 'capture/0.2';
 export const FINDINGS_SCHEMA = 'findings/0.3';
 export const DIFF_SCHEMA = 'diff/0.1';
-// A screen where more than half of the elements with a text or a volatile name are named volatile is flagged as too broad (fails with --strict). Provisional.
+// The share of volatile names over which a screen is flagged as too broad (fails with --strict). Provisional. docs/compare-verify.md, section 6b, says how the share is counted.
 export const VOLATILE_SHARE = 0.5;
 export const EXPECT_SCHEMA = 'expect/0.2';
 export const WORKSPACE_SCHEMA = 'workspace/0.1';
@@ -29,6 +29,8 @@ export const DEFAULT_THRESHOLDS = {
   clippedLinePx: 2,         // a text line cut by more than this is a finding
   settleMutations: 20,      // DOM changes in the last second of the wait that mean "the page never settles"
 };
+// A link counts as "inside a sentence" (src/inline-target.ts) when its line box container holds at least this many words that count; that file says which words count. Provisional.
+export const INLINE_SENTENCE_MIN_WORDS = 3;
 // "Screen replaced": the comparison reports a gap and lists no verdicts for a capture when BOTH hold:
 //   text:      under REPLACED_MATCH_RATE of the texts and names of the smaller capture are found in the other one (in any order), and
 //   structure: under REPLACED_PAIRED_RATE of the elements of the larger capture were paired with an element of the other one.

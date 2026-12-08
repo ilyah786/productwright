@@ -349,6 +349,10 @@
           "interactive": {
             "type": "boolean"
           },
+          "inSentence": {
+            "type": "boolean",
+            "description": "A link inside a sentence: not held to the touch-target size."
+          },
           "marks": {
             "type": "array",
             "items": {

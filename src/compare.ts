@@ -53,8 +53,8 @@ export function markStatus(head: Finding[], base: Finding[], baseScreen: (id: st
   return { fresh, present };
 }
 
-// Marks a whole head file against a base file and recomputes its verdict: with a base, only new errors fail the run.
-// "Error" here is what the checker said (`checkerSeverity`): a rule that may not fail a plain run still fails a comparison when its finding is new.
+// Marks a whole head file against a base file and recomputes its verdict.
+// "Error" here is what the checker said (`checkerSeverity`): a rule that may not fail a plain run still fails a comparison when its finding is new, unless the rule is listed as warning-only.
 // Reasons why two runs cannot be compared. Any of them is a coverage gap on the head run: a comparison that proves nothing must not pass.
 export function comparable(head: FindingsFile, base: FindingsFile): string[] {
   const why: string[] = []; const ids = (f: FindingsFile) => f.run.checkers.map((c) => `${c.id}@${c.version}`).sort().join(', ');

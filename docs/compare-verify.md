@@ -49,7 +49,7 @@ A gone element is marked `control` when it was interactive, had a name or text, 
 |---|---|
 | Contrast | It dropped and is now under the target (4.5:1; 3:1 for text of 24 px and more) |
 | Visibility | More points are covered or cut; opacity fell under 0.4; a text line sticks further out of the box that clips it |
-| Box | It now reaches past the right edge of a page that scrolls sideways; it now starts before the left or the top edge of the page (review 4); an interactive target fell under the touch-target size |
+| Box | It now reaches past the right edge of a page that scrolls sideways; it now starts before the left or the top edge of the page (review 4); an interactive target fell under the touch-target size (not a link inside a sentence: `src/inline-target.ts`) |
 | Name | An interactive element had a name or text and now has neither. The capture leaves `name` out when it equals the text, so the rule reads name or text (review 4) |
 | Text, colour, role, points scrolled out | Never worse by themselves |
 
@@ -245,7 +245,7 @@ Limits:
 - A new checker error always counts against the run, also when it describes an intended consequence (a list that now scrolls because a toolbar took a second row), unless the expect file accepts it by rule and element. Nothing checks that the reason given is true.
 - The mouse is parked at the top-left corner after the setup step. An element that only shows on hover or focus is captured in its resting state.
 - The rules were written after seeing the five Actual Budget changes they are tested on (`evidence/runs/README.md`), and the review-4 rules after seeing the reviewer's seven made-up regressions. Neither is a held-out test.
-- Rules with no test of their own, by the reviewer's reading: the right-edge and touch-target rules for box, text cut by its box, opacity under 0.4, role change, the 3:1 target for large text, `matched: group`, the `screens`, `widths` and `themes` strictness of an expectation, every matcher except `id`, `text` and `name`, `direction`, `atLeast`, and the change kinds size, place, visibility and colour.
+- Rules with no test of their own, by the reviewer's reading: text cut by its box, the 3:1 target for large text, `matched: group`, the `screens`, `widths` and `themes` strictness of an expectation, every matcher except `id`, `text` and `name`, `direction`, `atLeast`, and the change kinds size, place, visibility and colour.
 
 ## 6c. A finding on a part of an element (rounds eleven to thirteen)
 

@@ -1,0 +1,28 @@
+{
+  "name": "harness-checkers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The checkers the measurement harness runs, pinned. Test subjects only: nothing here is imported by the tool itself.",
+  "dependencies": {
+    "@playwright/test": "1.62.1",
+    "@qualweb/act-rules": "0.8.6",
+    "@qualweb/best-practices": "0.7.13",
+    "@qualweb/core": "0.9.5",
+    "@qualweb/wcag-techniques": "0.4.9",
+    "@siteimprove/alfa-act": "0.120.0",
+    "@siteimprove/alfa-playwright": "0.84.4",
+    "@siteimprove/alfa-rules": "0.120.0",
+    "@spelech/playwright-layout-inspector": "1.0.0",
+    "@viewlint/rules": "1.0.0",
+    "@yitec/renderlint": "0.2.0",
+    "accessibility-checker-engine": "4.0.35",
+    "axe-core": "4.13.0",
+    "html_codesniffer": "2.5.1",
+    "lighthouse": "13.4.0",
+    "playwright": "1.62.1",
+    "rlint": "0.6.0",
+    "viewlint": "1.0.0",
+    "viewport-sentinel": "https://codeload.github.com/massimomazzariol/Viewport-Sentinel/tar.gz/3e3b984b6264cb124476c25ce115ba17989066d5",
+    "viewprobe": "0.2.0"
+  }
+}

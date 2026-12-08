@@ -1,0 +1,3 @@
+# What the two Python checkers import. Versions as in layout-inspector's own lock file at the pinned commit.
+playwright==1.62.0
+fastmcp==3.4.7

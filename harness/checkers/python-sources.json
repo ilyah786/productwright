@@ -1,0 +1,4 @@
+{
+  "layout-inspector": { "repository": "https://github.com/Rixmerz/layout-inspector", "commit": "5c629d6d76769492fe50a67f7ebdd82b17006030" },
+  "responsive-audit": { "repository": "https://github.com/lareesahu/responsive-audit", "commit": "37b84d31ecd221f3256e0aaf16d388835d3a4d3a" }
+}

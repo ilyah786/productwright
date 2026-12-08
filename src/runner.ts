@@ -12,6 +12,7 @@ import { pickCheckers } from './checkers/index.ts';
 import { condKey, hash, anchorFromSelector } from './compare.ts';
 import { effectiveSeverity, capSeverity } from './severity.ts';
 import { installRepeat } from './repeat.ts';
+import { IN_SENTENCE } from './inline-target.ts';
 import type { Repeat } from './repeat.ts';
 import { LARGEST_TEXT_PX, DEFAULT_TEXT_PX, BROWSER_FLAG } from './constants.ts';
 
@@ -63,6 +64,7 @@ export { condKey };
 // Runs in the page. For each finding's element: the element the selector means (the one nearest the checker's box when several match), its box, and its anchor.
 // Anchor = a unique id, else a test id, else the element's accessible label or leading text, else its tag. No path, no classes, no position.
 const LOCATE = `(items) => {
+  const inSentence = ${IN_SENTENCE};
   const sx = window.scrollX, sy = window.scrollY;
   const clean = (s) => String(s || '').replace(/\\s+/g, ' ').trim().slice(0, 40);
   const anchorOf = (el) => {
@@ -82,7 +84,7 @@ const LOCATE = `(items) => {
     let el = els[0];
     if (it.box && els.length > 1) { let best = 1e12; for (const c of els.slice(0, 200)) { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + sx - it.box[0]) + Math.abs(r.top + sy - it.box[1]) + Math.abs(r.width - it.box[2]) + Math.abs(r.height - it.box[3]); if (d < best) { best = d; el = c; } } }
     const r = el.getBoundingClientRect();
-    return { anchor: anchorOf(el), box: [r.left + sx, r.top + sy, r.width, r.height].map((v) => Math.round(v * 10) / 10) };
+    return { anchor: anchorOf(el), box: [r.left + sx, r.top + sy, r.width, r.height].map((v) => Math.round(v * 10) / 10), inSentence: inSentence(el) };
   });
 }`;
 const safe = (s: string) => s.replace(/[^A-Za-z0-9._-]+/g, '_');
@@ -142,7 +144,7 @@ export async function run(targets: Target[], opts: RunOptions): Promise<{ file: 
             for (const r of raw) raws.push({ ch, r });
           }
           // Ask the page, once, where each named element is and what it is: its box (when the checker gave none) and its anchor (what the finding id is built from).
-          let located: ({ anchor: string; box: number[] } | null)[] = [];
+          let located: ({ anchor: string; box: number[]; inSentence?: boolean } | null)[] = [];
           try { located = await page.evaluate(`(${LOCATE})(${JSON.stringify(raws.map(({ r }) => (r.element ? { selector: r.element.selector, box: r.element.box || null } : null)))})`) as any; }
           catch (e: any) { threw = true; gaps.push({ screen: t.id, reason: `could not locate the findings' elements at ${condKey(c)}, so their ids are not stable: ${String(e?.message || e).split('\n')[0].slice(0, 120)}` }); }
           // What the browser gave must be what was asked for; if not, the capture is of some other condition and does not count.
@@ -153,6 +155,8 @@ export async function run(targets: Target[], opts: RunOptions): Promise<{ file: 
           if (off.length) { threw = true; gaps.push({ screen: t.id, reason: `the browser did not give the conditions asked for at ${condKey(c)}: ${off.join('; ')}` }); }
           const mine: Finding[] = []; const seen: Record<string, number> = {};
           raws.forEach(({ ch, r }, i) => {
+            // A touch-target finding on a link inside a sentence is not kept: WCAG 2.2 SC 2.5.8 excepts it (src/inline-target.ts).
+            if (r.kind === 'target' && located[i]?.inSentence) return;
             mine.push(toFinding(r, { client: capture.client, screen: t.id, state: capture.screen.state, conditions: c }, ch, located[i], seen));
           });
           if (opts.shots) {
