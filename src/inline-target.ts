@@ -16,7 +16,9 @@
 //        - has a drawn box with a width and a height (text at font size 0 has none).
 // Nothing else is tested. In particular:
 //   - the test does not prove that a person can see the words: text that is transparent, in the colour of its background,
-//     clipped, masked, under another box, pushed off the page or very small still counts;
+//     under another box, very small, cut off by the container's overflow, or moved off the page by a text indent on the
+//     container still counts. Words in a nested box whose display is not "inline" (an absolutely placed box, for one) do not
+//     count, as said above;
 //   - a word that the markup splits over several text nodes counts once for each part.
 // Anything else is not "in a sentence" and is measured as before.
 import { INLINE_SENTENCE_MIN_WORDS } from './constants.ts';
