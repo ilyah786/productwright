@@ -678,6 +678,31 @@
           "type": "string"
         }
       }
+    },
+    "unstable": {
+      "type": "object",
+      "description": "Set when a second run of a commit or a screen map with volatile names was given. leftOut: texts not compared because they differ between the two runs of the base commit. volatile: elements whose text was not compared because the screen map names them. The list is in unstable.json.",
+      "required": [
+        "leftOut",
+        "volatile",
+        "captures",
+        "suggested"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "leftOut": {
+          "type": "integer"
+        },
+        "volatile": {
+          "type": "integer"
+        },
+        "captures": {
+          "type": "integer"
+        },
+        "suggested": {
+          "type": "integer"
+        }
+      }
     }
   }
 }

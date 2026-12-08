@@ -4,6 +4,8 @@ export const TOOL_VERSION = '0.0.1';
 export const CAPTURE_SCHEMA = 'capture/0.2';
 export const FINDINGS_SCHEMA = 'findings/0.3';
 export const DIFF_SCHEMA = 'diff/0.1';
+// A screen where more than half of the elements with a text or a volatile name are named volatile is flagged as too broad (fails with --strict). Provisional.
+export const VOLATILE_SHARE = 0.5;
 export const EXPECT_SCHEMA = 'expect/0.2';
 export const WORKSPACE_SCHEMA = 'workspace/0.1';
 export const VERIFY_SCHEMA = 'verify/0.2';

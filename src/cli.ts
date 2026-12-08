@@ -13,6 +13,7 @@ import type { DiffFile } from './diff.ts';
 import { check } from './check.ts';
 import { verify } from './verify.ts';
 import type { ExpectFile, Workspace, VerifyFile, NewError } from './verify.ts';
+import { applyStability, printUnstable, usesRepeats, STABILITY_HELP } from './unstable.ts';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import type { Finding, FindingsFile } from './types.ts';
@@ -28,6 +29,7 @@ const HELP = `${TOOL_NAME} ${TOOL_VERSION}
                                                              compare two runs element by element on what was measured (their saved captures):
                                                              changed, moved, worsened, appeared, gone. Fails on a worsened element or a new error finding.
                                                              --findings-only: no captures, compare the checker findings by anchor
+                                                             ${STABILITY_HELP}
   ${TOOL_NAME} lock --expect <expect.json> --before <findings.json> [--workspace <file>]
                                                              lock an expect file before the run after the change is made (writes <expect>.lock.json)
   ${TOOL_NAME} check --expect <expect.json> --before <run folder> [--workspace <file>] [--out <folder>]
@@ -38,6 +40,7 @@ const HELP = `${TOOL_NAME} ${TOOL_VERSION}
                                                              on a side effect that made something worse, on a new error finding and on a client that was
                                                              not checked. --strict: any side effect fails, and any line (or all together) that is too broad.
                                                              --blind: fail unless the expect file was locked before the head run started and is unchanged.
+                                                             --base-repeat, --head-repeat, --screens: as for compare
   ${TOOL_NAME} map --root <app folder> [--out screens.json]  build a screen map for a routed web app
   ${TOOL_NAME} select --screens <screens.json> (--base <ref> [--head <ref>] | --files a,b)   list the screens a change touches
   ${TOOL_NAME} validate <file.json> ...                      check capture or findings files against their schema
@@ -118,17 +121,20 @@ async function runWithBase(flags: Record<string, string | true>, targets: Target
   const base = await baseRun(flags, targets, opts, origin);
   const result = await run(targets, opts);
   let diff: DiffFile | null = null;
-  if (base) diff = compareRuns(result.file, base, opts.outDir, typeof flags.against === 'string' ? path.dirname(path.resolve(flags.against)) : path.join(opts.outDir, 'base'), !!flags['findings-only']);
+  if (base) diff = compareRuns(result.file, base, opts.outDir, typeof flags.against === 'string' ? path.dirname(path.resolve(flags.against)) : path.join(opts.outDir, 'base'), !!flags['findings-only'], flags, opts.outDir);
   return { ...result, diff };
 }
 
 // Compares a head run with a base run: element by element on the saved captures, then the findings placed on those elements.
 // Without captures the comparison rests on checker findings alone; that is a coverage gap unless --findings-only asked for it.
-function compareRuns(head: FindingsFile, base: FindingsFile, headDir: string, baseDir: string, findingsOnly: boolean): DiffFile | null {
+function compareRuns(head: FindingsFile, base: FindingsFile, headDir: string, baseDir: string, findingsOnly: boolean, flags: Record<string, string | true> = {}, outDir?: string): DiffFile | null {
   const pr = findingsOnly ? null : pairRuns(baseDir, headDir, head.run.thresholds);
+  if (findingsOnly && (flags['base-repeat'] || flags['head-repeat'])) throw new Error('--findings-only compares no captures, so a second run of a commit cannot be used with it');
+  const un = pr ? applyStability(flags, pr.pairings, base, head, outDir || null) : null;
   if (!pr && !findingsOnly) head.coverage.gaps.push({ screen: '(comparison)', reason: 'one of the two runs has no saved captures, so nothing was compared on measured values (pass --findings-only to compare checker findings by anchor)' });
   if (pr) for (const n of pr.notCompared) head.coverage.gaps.push({ screen: n.screen, reason: `not compared on measured values: ${n.reason}` });
   compareFiles(head, base, pr?.pairings);
+  if (un) printUnstable(un.file, usesRepeats(flags), !!flags.strict);
   return pr ? diffFile([...pr.pairings.values()], { startedAt: base.run.startedAt }, { startedAt: head.run.startedAt }, pr.notCompared) : null;
 }
 
@@ -192,7 +198,7 @@ async function main(): Promise<number> {
     if (typeof flags.out !== 'string') { console.error('compare needs --out <folder> (it writes findings.json there and must not overwrite its input)'); return 2; }
     const outDir = path.resolve(flags.out); fs.mkdirSync(outDir, { recursive: true });
     if (path.resolve(flags.head) === path.join(outDir, 'findings.json') || path.resolve(flags.base) === path.join(outDir, 'findings.json')) { console.error('compare: --out would overwrite one of the two input files'); return 2; }
-    const diff = compareRuns(head, base, path.dirname(path.resolve(flags.head)), path.dirname(path.resolve(flags.base)), !!flags['findings-only']);
+    const diff = compareRuns(head, base, path.dirname(path.resolve(flags.head)), path.dirname(path.resolve(flags.base)), !!flags['findings-only'], { 'base-repeat': flags['base-repeat'], 'head-repeat': flags['head-repeat'], screens: flags.screens, strict: flags.strict }, outDir);
     return finish({ file: head, timings: [], diff }, outDir);
   }
 
@@ -249,16 +255,19 @@ async function main(): Promise<number> {
     }
     const pr = pairRuns(baseDir, headDir, head.run.thresholds);
     if (!pr) { console.error('verify needs the saved captures of both runs (run without --no-captures)'); return 1; }
+    const un = applyStability(flags, pr.pairings, base, head, outDir);
     for (const n of pr.notCompared) head.coverage.gaps.push({ screen: n.screen, reason: `not compared on measured values: ${n.reason}` });
     compareFiles(head, base, pr.pairings);
     const v = verify(expect, head, pr.pairings, workspace, { strict: !!flags.strict });
     if (blind) v.blind = blind;
+    if (un) v.unstable = un.summary;
     const bad = validate(v); if (bad.length) { console.error('internal error: verify file does not match its schema:\n  ' + bad.slice(0, 5).join('\n  ')); return 2; }
     fs.writeFileSync(path.join(outDir, 'verify.json'), JSON.stringify(v, null, 1));
     fs.writeFileSync(path.join(outDir, 'findings.json'), JSON.stringify(head, null, 1));
     fs.writeFileSync(path.join(outDir, 'diff.json'), JSON.stringify(diffFile([...pr.pairings.values()], { startedAt: base.run.startedAt }, { startedAt: head.run.startedAt }, pr.notCompared)));
     console.log(`${v.result === 'pass' ? 'PASS' : v.result === 'fail' ? 'FAIL' : 'PASSED WITH AN ACCEPTED ERROR (not a clean pass)'}  ${v.summary}`);
     if (blind) console.log(blind.ok ? `  blind: the expect file was locked ${blind.lockedAt}, before the run after the change started (${blind.headStartedAt})` : `  NOT BLIND: ${blind.why}`);
+    if (un) printUnstable(un.file, usesRepeats(flags), !!flags.strict);
     for (const [c, x] of Object.entries(v.byClient)) console.log(`  ${c}: ${x.checked ? `${x.pass ? 'pass' : 'fail'}  as asked ${x.asAsked}, consequences ${x.consequences}, side effects ${x.sideEffects} (${x.sideEffectErrors} made something worse), not applied ${x.notApplied}, expectation errors ${x.expectationErrors}, new errors ${x.newErrors}, new warnings ${x.newWarnings}${x.revealedFaults ? `, existing faults revealed ${x.revealedFaults}` : ''}${x.acceptedErrors ? `, accepted errors ${x.acceptedErrors}` : ''}` : 'not checked: no capture of this client'}`);
     for (const r of v.expectations) console.log(`  ${r.result.padEnd(11)} ${r.id} (${r.client}): ${r.why}`);
     for (const b of [...v.tooBroad.filter((t) => t.lines), ...v.tooBroad.filter((t) => !t.lines).slice(0, 8)]) console.log(`  too broad   ${b.id}${b.lines ? ` [${b.lines.join(', ')}]` : ''} (${b.client}): names ${b.matched} of ${b.of} elements (${Math.round(b.share * 100)}%) on ${b.screen} ${b.at}; it asks for whatever it reaches${v.strict ? '' : ' (fails only with --strict)'}`);

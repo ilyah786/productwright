@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { assertBrowserAllowed } from './browser-guard.ts';
 import type { Browser } from 'playwright';
 import type { Capture, Checker, CheckerContext, Conditions, Finding, FindingsFile, RawFinding } from './types.ts';
 import { DEFAULT_GRID, DEFAULT_THRESHOLDS, FINDINGS_SCHEMA, HEIGHT_FOR_WIDTH, TOOL_NAME, TOOL_VERSION } from './constants.ts';
@@ -9,10 +10,26 @@ import type { Thresholds } from './constants.ts';
 import { capturePage, openContext } from './capture.ts';
 import { pickCheckers } from './checkers/index.ts';
 import { condKey, hash, anchorFromSelector } from './compare.ts';
-import { effectiveSeverity } from './severity.ts';
+import { effectiveSeverity, capSeverity } from './severity.ts';
 import { installRepeat } from './repeat.ts';
 import type { Repeat } from './repeat.ts';
 import { LARGEST_TEXT_PX, DEFAULT_TEXT_PX, BROWSER_FLAG } from './constants.ts';
+
+// What a run records for one finding of a checker. No browser: `loc` is what the page said about the finding's element (its anchor, and its
+// box when the checker gave none); `seen` counts the findings with the same key so far, so that each gets its own id.
+// Severity: the checker's own word, capped for a rule that is never an error ("warningOnly"), is kept as `checkerSeverity`; `severity` is
+// what a plain run acts on.
+export function toFinding(r: RawFinding, at: { client: Finding['client']; screen: string; state: string; conditions: Conditions }, ch: { id: string; version: string; licence: string }, loc: { anchor?: string; box?: number[] } | null | undefined, seen: Record<string, number>): Finding {
+  const { rule, kind, element, severity, ...rest } = r;
+  let el: Finding['element'] = null;
+  if (element) {
+    const box = element.box && element.box.every((v) => Number.isFinite(v)) ? element.box : loc?.box && loc.box[2] > 0 ? (loc.box as any) : undefined;   // a checker gave a broken box: keep the finding, drop the box
+    el = { selector: element.selector, anchor: loc?.anchor || anchorFromSelector(element.selector), ...(box ? { box } : {}), ...(element.text ? { text: element.text } : {}) };
+  }
+  const base = [at.screen, at.state, condKey(at.conditions), ch.id, rule, el ? el.anchor : ''].join('|'); seen[base] = (seen[base] || 0) + 1;
+  return { id: hash([base, String(seen[base])]), client: at.client, status: 'not-compared', screen: at.screen, state: at.state, conditions: at.conditions, element: el,
+    rule: { id: rule, checker: ch.id, checkerVersion: ch.version, licence: ch.licence, kind }, severity: effectiveSeverity(ch.id, rule, capSeverity(ch.id, rule, severity)), checkerSeverity: capSeverity(ch.id, rule, severity), ...rest, screenshot: null };
+}
 
 export type Target = { id: string; url: string; state?: string; marks?: string[]; conditions?: Conditions[] };
 export type Grid = { widths: number[]; text: ('default' | 'largest')[]; themes: ('light' | 'dark')[] };
@@ -93,6 +110,7 @@ export async function run(targets: Target[], opts: RunOptions): Promise<{ file: 
   const jobs: { t: Target; c: Conditions }[] = [];
   for (const t of targets) { const cs = t.conditions || conditionsOf(opts.grid); wantCells[t.id] = (wantCells[t.id] || 0) + cs.length; for (const c of cs) jobs.push({ t, c }); }
 
+  assertBrowserAllowed();
   const browser: Browser = await chromium.launch({ headless: true, args: [BROWSER_FLAG] });
   try {
     let next = 0;
@@ -135,15 +153,7 @@ export async function run(targets: Target[], opts: RunOptions): Promise<{ file: 
           if (off.length) { threw = true; gaps.push({ screen: t.id, reason: `the browser did not give the conditions asked for at ${condKey(c)}: ${off.join('; ')}` }); }
           const mine: Finding[] = []; const seen: Record<string, number> = {};
           raws.forEach(({ ch, r }, i) => {
-            const { rule, kind, element, severity, ...rest } = r; const loc = located[i];
-            let el: Finding['element'] = null;
-            if (element) {
-              const box = element.box && element.box.every((v) => Number.isFinite(v)) ? element.box : loc?.box && loc.box[2] > 0 ? (loc.box as any) : undefined;   // a checker gave a broken box: keep the finding, drop the box
-              el = { selector: element.selector, anchor: loc?.anchor || anchorFromSelector(element.selector), ...(box ? { box } : {}), ...(element.text ? { text: element.text } : {}) };
-            }
-            const base = [t.id, capture.screen.state, condKey(c), ch.id, rule, el ? el.anchor : ''].join('|'); seen[base] = (seen[base] || 0) + 1;
-            mine.push({ id: hash([base, String(seen[base])]), client: capture.client, status: 'not-compared', screen: t.id, state: capture.screen.state, conditions: c, element: el,
-              rule: { id: rule, checker: ch.id, checkerVersion: ch.version, licence: ch.licence, kind }, severity: effectiveSeverity(ch.id, rule, severity), checkerSeverity: severity, ...rest, screenshot: null });
+            mine.push(toFinding(r, { client: capture.client, screen: t.id, state: capture.screen.state, conditions: c }, ch, located[i], seen));
           });
           if (opts.shots) {
             let n = 0;

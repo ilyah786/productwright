@@ -57,19 +57,19 @@ A gone element is marked `control` when it was interactive, had a name or text, 
 
 ## 5. Findings on elements
 
-Each checker finding is placed on the capture element with the same box. When a wrapper and the text inside it share a box, the finding goes to the element with text (review 4). Then:
+Each checker finding is placed on the capture element with the same box: the four numbers of the two boxes differ by less than 2 px in all. When a wrapper and the text inside it share a box, the finding goes to the element with text (review 4). Then:
 
 | Status | When |
 |---|---|
 | present, matched `element` | The base has the same rule on the same element, and it was not much better there |
 | present, matched `group` | The same rule left another element of the group that moved with it |
 | present, matched `moved` | The element only moved with its neighbours, no measured value of it got worse, and more or less of it is now inside the window or its scrolling box (review 4: without the last condition any new error on a moved element was excused) |
-| present, matched `anchor` | No element could be found for the finding; the old comparison by anchor was used |
+| present, matched `anchor` | The finding could not be placed on any element, neither on a whole one nor on a part of one (6c); the old comparison by anchor was used, with the base findings that could not be placed either |
 | new | Everything else |
 
 A contrast finding on an element whose measured contrast got worse is new even when the base had the same finding. That closes the hole left in round two for checkers that give no measured value.
 
-A compare run fails on a worsened element, on a control that went, on a new finding a checker calls an error, and on any coverage gap. Runs without saved captures cannot be compared on measured values; that is a gap unless `--findings-only` asks for the old comparison.
+A compare run fails on a worsened element, on a control that went, on a new finding, and on any coverage gap. A new finding fails the run only when its checker calls it an error and its rule is not listed under `warningOnly` in `src/rule-policy.json` (section 6d). One rule is listed there today, the rule about how a button's text wraps: a new finding of it is a warning and does not fail the run. Runs without saved captures cannot be compared on measured values; that is a gap unless `--findings-only` asks for the old comparison.
 
 ## 6. Expect and verify
 
@@ -168,6 +168,54 @@ Files in the old format `expect/0.1` no longer validate: `demo/actual-budget/exp
 
 **Lock.** `lock --expect <file> --before <findings.json>` writes `<file>.lock.json`: a checksum of the summary, the expectations and the accept lines (and of a workspace file, when one is given), the moment, and which base run. `verify --blind` fails unless the lock is there, the checksum agrees (accept lines marked `afterReview` are left out of it, so one may be added; a workspace file given to `lock` is covered too), the base run is the locked one, and the head run started after the lock. So the tool, not a brief, says that the expectation was written before the run after the change existed. Limits: it proves the order of the two moments on one machine's clock, not what the writer had read. The lock file is plain JSON with no signature; it does not stop someone who rewrites it.
 
+## 6b. Content that differs with no change: volatile names (round ten)
+
+Rounds eight and nine let the tool leave out content that differed between two runs of one commit. Five reviews each found a way that passed a real fault. The owner changed the design:
+
+**The tool leaves nothing out by itself.** `--base-repeat <run>` and `--head-repeat <run>` give a second run of the base commit and of the head commit. Whatever differs between the two runs of one commit is a gap, and a gap fails the run:
+
+| What differs between the two runs of one commit | What happens |
+|---|---|
+| A text | A gap. The output suggests a volatile name for it |
+| Anything else: an accessible name, an element in one run only, a place, a size, a colour, a contrast, a visibility, a role, a computed style, whether the element is a control, the page's own width or scroll size | A gap |
+| A finding that one run reports and the other does not (compared on the paired elements, as two commits are) | A gap. No finding is set aside |
+| A second run that is the other side of the comparison, the same run, has no `findings.json` or no captures, or was made with another version, other checkers, thresholds or clock, seed and network settings | Refused, with a gap |
+
+It makes no difference which of the two commits is unstable.
+
+**Volatile names.** Only what a person named is left out. A screen map may name elements, for the whole map or for one screen: `"volatile": [{ "textMatches": "^\\d+ hours ago$", "reason": "..." }]`. An entry is a matcher as in an expect file (`role`, `name`, `text`, `testId`, `selectorContains`, ...), or `textMatches` (a regular expression on the element's own text, or on its name when it has no text), or both, and it must give a `reason`. `compare` and `verify` read it with `--screens <screens.json>`.
+
+- For a named element, **its own text and its own accessible name** are left out of every comparison: between base and head, and between two runs of one commit. Nothing else about it is: a named element that shrinks, moves, changes colour or goes is compared like any other.
+- Nothing is left out on any other element. A table cell that takes its name from a relative time inside it is another element: it is left out only if a name matches it too (a `textMatches` pattern does, because it is tried on the name of an element that has no text).
+- An element is volatile only when a name matches it before and after: a text that stops being a relative time, or becomes one, is a change.
+- An element with anything left out is never an "existing fault revealed": a new error on it counts as new.
+- An entry with a field the tool does not know, without a reason, or with a reason that still starts "FILL IN" or "NEEDS APPROVAL" is refused.
+
+**Suggestions.** The output suggests names and never applies them: one for each text that differed between two runs of a commit, and one for each text that changed between base and head in its digits only ("2 hours ago" to "3 hours ago"). The pattern is the text with every run of digits replaced by `\d+`. No suggestion is made for a text without a word in it. A person approves a name by copying it into `volatile` in the screen map and writing its reason.
+
+**The share.** A run in which a volatile name matched an element before and after prints one line: the largest share of any one screen, with the screen and the size it was measured at. For a screen and size where no name matched, no share is recorded.
+
+- What is counted: the elements named volatile. A named element counts whether it has a text before, after or neither. So a name that covers buttons whose text went, or cells that carry only an accessible name, is counted (review 15 found that it was not; corrected in round eleven).
+- Over what: the elements with a text or a volatile name. Each side of the comparison has its own number of them. The share is taken over the smaller of the two numbers, and never over less than the number of named elements.
+- Texts that a change adds can lower the share; the code does not prevent it. A text added to the smaller side can raise the number the share is counted over (review 18: 40 texts added to the smaller side took a screen from 97.6%, flagged, to 49.4%, not flagged). A plain text added to the larger side can take a named element's pair; the named element is then matched on one side only and is not counted (review 23: one such text took a screen from 30 of 31 to 29 of 31; with one such text for each named row no share was printed, and `--strict` passed where it had failed). Review 16 found a third way, which is corrected: the larger number was used, and 60 plain texts added by the change took a screen from 98% to 40%.
+- Every printed line that gives the share says "elements with a text or a volatile name".
+
+A limit of the flag: `--strict` can be dodged. Plain text added to the larger side can take a named element's pair, as above, and the share falls under the limit or is not printed. Nothing catches this today, and no test pins it. `--strict` stays provisional. Open item 1 in `docs/open-items.md`.
+
+A limit of counting over the smaller side: it flags too much when one side has few texts. Before: 3 named buttons and 1 other text. After: the same 3 buttons and 97 new texts. The share is 3 of 4, 75%, and the screen is flagged, though 3% of what is on it after the change is named. Counted over the larger side it would be 3%, and then added texts could hide a wide name; of the two errors this one is the safe one. It is a flag, and it fails only with `--strict`. A test pins it.
+
+The share is rounded to three places, and the rounded number is compared with 0.5. Over 0.5 after rounding, the screen is flagged "too broad"; that fails only with `--strict`. A share that rounds to 0.5 is not flagged: 40 of 80 is not, and 501 of 1,001 is not either. The 0.5 is provisional. There is no other limit, because nothing else is left out.
+
+Limits:
+
+- A real change of a text or a name on a named element is not seen. A line of an expect file that asks for it is then not met, and the run fails.
+- Content that is equal in both runs of a pair and differs later (a relative time that moves on once an hour) is not found by second runs. It is suggested when only its digits changed between base and head.
+- A named text that changes its own width between two runs ("9 minutes ago", "10 minutes ago") still makes a gap by its size. The cure is to fix the data.
+- A volatile name is not covered by the lock on an expect file. It can only take a text and a name out of the comparison; but a name added after a comparison can hide such a change from the side-effect list. Every left-out element is listed in `unstable.json`.
+- A volatile name is as wide as its matcher. A pattern that matches a control's name leaves that control's name out. Under half a screen nothing flags it.
+- The tool cannot know which commit a run came from. That a second run is of the same commit is for whoever makes the runs to see to.
+- `--findings-only` compares no captures, so it refuses a second run.
+
 ## 7. Limits
 
 - Five sample points. An overlap that touches none of them is not seen as "covered". The checkers' own overlap rules still report it as a new finding.
@@ -198,3 +246,59 @@ Files in the old format `expect/0.1` no longer validate: `demo/actual-budget/exp
 - The mouse is parked at the top-left corner after the setup step. An element that only shows on hover or focus is captured in its resting state.
 - The rules were written after seeing the five Actual Budget changes they are tested on (`evidence/runs/README.md`), and the review-4 rules after seeing the reviewer's seven made-up regressions. Neither is a held-out test.
 - Rules with no test of their own, by the reviewer's reading: the right-edge and touch-target rules for box, text cut by its box, opacity under 0.4, role change, the 3:1 target for large text, `matched: group`, the `screens`, `widths` and `themes` strictness of an expectation, every matcher except `id`, `text` and `name`, `direction`, `atLeast`, and the change kinds size, place, visibility and colour.
+
+## 6c. A finding on a part of an element (rounds eleven to thirteen)
+
+Some checkers report the part of an element that is at fault (the strip of a row that lies under a fixed bar), not the element. Such a finding's box is no element's box, so it could not be placed, and it was compared by the start of the element's name. When a change renamed the element, a finding that was already there was counted as new.
+
+**What a part is.** A finding is on a whole element when its box is that element's box: the four numbers differ by less than 2 px in all. Any other finding with a box is on a part. A box that differs from the element's by exactly 2 px is a part.
+
+**Where a part is placed.** On its holder: the smallest element of its own run that carries its label and holds all of its box. The box may stick out by up to 1 px on a side. The same element of the other run is found by the captures, as for every other finding, never by its name.
+
+**When two part-findings are the same.** Only when all of this holds:
+
+- the rule and the checker are the same;
+- they are on the same element (as paired by the captures);
+- the reported part has the same size: the widths and the heights differ by at most 2 px in all;
+- the part lies at the same place in its holder: its distance from the holder's left edge and from its top edge each differ by at most 2 px (review 16, finding 3);
+- the base finding has not already explained another head finding, and is not of a lower severity.
+
+**A part-finding without such a partner is new.** It gets no excuse and no second way:
+
+- not "moved": a new part-finding on a row that only moved, and crossed the edge of the window, is new (review 16, the blocker; round eleven excused it);
+- not "changed hands in a group": it neither takes that excuse nor pays for it;
+- never "revealed";
+- never the comparison by anchor, on either side. A head part-finding is not explained by a base finding with the same label, and a base part-finding explains no head finding by its label. Round twelve had such a fallback. Review 17 showed that it passed new errors, because an anchor compares the label and nothing else. It was removed in round thirteen.
+
+Findings that cannot be placed at all, on a whole element or on a part, are compared with each other by anchor, as before.
+
+Limits. Each limit in the two lists below is pinned by a test.
+
+Old findings that are counted as new (false fails):
+
+- **A part that can be placed on one side only.** Before the change the strip sticks 4 px out of its row and no element holds it; after, the row holds it (or the other way round). The old finding is counted as new. This is review 16's finding 2; it stands.
+- **The holder's edge moved and the part did not.** The row grew 10 px to the left and the strip is at the same place on the page. Its place in the row changed, so it is new.
+- **A list moved under a fixed bar.** The covered strip stays where the bar is. It is now at another place in the same row, so it is new.
+- **Another holder.** An element inside the row carries the row's label and holds the strip in one run; in the other run the row holds it. The two holders are not the same element, so it is new.
+- **Only elements the capture names.** The holder must carry the finding's label. A clickable row with no role and no name of its own has none: its label is a text inside it. Its part-finding cannot be placed, and is compared by anchor. After a rename the old finding is counted as new.
+- **`--findings-only`** reads no captures. Every finding has only its anchor there. After a rename, an old finding is counted as new.
+- **A part that no element holds on either side** (it sticks out by more than 1 px) is compared by anchor. After a rename it is new.
+
+New findings that are not counted as new (false passes):
+
+- **A finding whose box is the box of a child element.** A checker reports the avatar inside a row, and the capture lists the avatar. The finding is then on a whole element, the avatar, not on a part of the row. Every excuse of section 5 can reach it. When the list moved and the avatar crossed the edge of the window, a new finding there is "present (matched: moved)". This is the standing design for findings on whole elements; it was not changed.
+- **Two findings that cannot be placed** are the same when label, rule and checker agree. Nothing else is compared, as before.
+
+Other:
+
+- A holder is found by its label, cut at 40 characters. Two elements with the same first 40 characters that both hold the box: the smaller one is taken.
+
+## 6d. Rules that are never an error
+
+`src/rule-policy.json`, `warningOnly`: a rule listed there is recorded as a warning everywhere, also when it is new in a comparison. The owner listed one rule on 4 December 2026, for now: the third-party rule about how a button's text wraps. Severities will be set from the new test set's scores.
+
+- An entry is one rule of one checker, written `checker/rule`. Another rule of that checker stays an error. The same rule id from another checker stays an error.
+- The cap is applied when a run records a finding, and again when two saved runs are compared, on both runs. So a run saved before the rule was listed follows the list.
+- The scoring script (not in this repository yet), run with `--write-policy`, writes the list of rules that may fail a run alone, and its `basis`. It keeps `warningOnly`, its note, `status` and `note` as they are in the file (review 16 found that it would have dropped the list). `status` and `note` are written by hand: after a rewrite from new scores, read them again.
+- A `warningOnly` that is not a list of texts is refused, and nothing is written.
+- `--policy-file <file>` writes another file than the tool's own. The tests use it.

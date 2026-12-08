@@ -1,4 +1,10 @@
-node_modules
+node_modules/
 out/
 .DS_Store
 *.env
+
+# this machine's own rules (browser queue); never committed
+.productwright-local.json
+
+# internal notes with local paths; kept on this machine only, never tracked (scripts/prepush-check.sh refuses them)
+/local/

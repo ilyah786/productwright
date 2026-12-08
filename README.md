@@ -62,7 +62,7 @@ A minimal `expect.json`:
 }
 ```
 
-Every line says which way the change goes (a `direction`, or `from` and `to`), so that the reverse of the change does not meet it. `lock` fixes an expect file before the run after the change is made, and `verify --blind` checks that. See `docs/compare-verify.md`, section 6a.
+Every line says which way the change goes (a `direction`, or `from` and `to`), so that the reverse of the change does not meet it. `lock` fixes an expect file before the run after the change is made, and `verify --blind` checks that. See `docs/compare-verify.md`, section 6a. `--base-repeat` and `--head-repeat` give a second run of a commit. A screen map can name volatile elements. See section 6b.
 
 ## What the verdicts mean
 

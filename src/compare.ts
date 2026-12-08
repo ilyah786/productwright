@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import type { Box, Conditions, Finding, FindingsFile } from './types.ts';
 import { markByElements, revealed, elementIndex } from './diff.ts';
 import type { Pairing } from './diff.ts';
+import { capSeverity } from './severity.ts';
 import { REPLACED_MATCH_RATE, REPLACED_PAIRED_RATE } from './constants.ts';
 
 export const condKey = (c: Conditions) => `${c.width}x${c.height}-${c.text}-${c.theme}`;
@@ -69,6 +70,7 @@ export const replacedReason = (p: Pairing) => `screen replaced, comparison not m
 // With `pairings` (from the two runs' captures, see diff.ts) a head finding is placed on its element and compared with the same element in the base.
 // A capture pair that is missing is compared the old way, by anchor, and that is a coverage gap: the comparison there rests on checker findings only.
 export function compareFiles(head: FindingsFile, base: FindingsFile, pairings?: Map<string, Pairing>): FindingsFile {
+  for (const f of [...head.findings, ...base.findings]) { f.checkerSeverity = capSeverity(f.rule.checker, f.rule.id, f.checkerSeverity); f.severity = capSeverity(f.rule.checker, f.rule.id, f.severity); }
   for (const reason of comparable(head, base)) head.coverage.gaps.push({ screen: '(comparison)', reason: `cannot compare: ${reason}` });
   const baseDone = new Set(base.coverage.checked);
   const missing = new Set(head.coverage.selected.filter((s) => !baseDone.has(s)));

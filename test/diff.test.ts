@@ -14,6 +14,8 @@ import { diffFile, matchElements } from '../src/diff.ts';
 import { verify } from '../src/verify.ts';
 import type { ExpectFile, Workspace } from '../src/verify.ts';
 import type { FindingsFile } from '../src/types.ts';
+import { assertBrowserAllowed } from '../src/browser-guard.ts';
+assertBrowserAllowed();   // these tests start a browser: on a machine with a browser queue they refuse to start outside it
 
 const pages = path.resolve(import.meta.dirname, 'fixtures/pages');
 const grid = { widths: [390], text: ['default' as const], themes: ['light' as const] };

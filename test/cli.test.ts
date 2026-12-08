@@ -33,3 +33,16 @@ test('map and select work from the command line; usage errors exit 2', () => {
   assert.deepEqual(JSON.parse(sel.stdout).screens.sort(), ['orders', 'orders.id']);
   assert.equal(cli('run').status, 2); assert.equal(cli('nonsense').status, 2);
 });
+
+test('a machine with a browser queue: no browser is started outside it', async () => {
+  const { browserRefusal } = await import('../src/browser-guard.ts');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-')); const f = path.join(dir, 'local.json');
+  assert.equal(browserRefusal(f, {}), null, 'no file: nothing is checked');
+  fs.writeFileSync(f, JSON.stringify({ browserGuard: { env: 'QUEUE_HELD', contains: 'browser', hint: 'Start it under the queue.' } }));
+  assert.match(browserRefusal(f, {})!, /QUEUE_HELD must contain "browser"; it is not set\)\. Start it under the queue\./);
+  assert.match(browserRefusal(f, { QUEUE_HELD: 'simulator' })!, /it is "simulator"/);
+  assert.equal(browserRefusal(f, { QUEUE_HELD: 'browser' }), null); assert.equal(browserRefusal(f, { QUEUE_HELD: 'ios-build,browser' }), null);
+  assert.match(browserRefusal(f, { QUEUE_HELD: 'browserx' })!, /no|only/);
+  fs.writeFileSync(f, '{ not json'); assert.match(browserRefusal(f, { QUEUE_HELD: 'browser' })!, /cannot be read/);
+  fs.writeFileSync(f, JSON.stringify({ browserGuard: {} })); assert.match(browserRefusal(f, {})!, /needs "env"/);
+});

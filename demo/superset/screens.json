@@ -10,5 +10,8 @@
   { "id": "savedqueries", "route": "/savedqueryview/list/", "files": ["src/pages/SavedQueryList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] },
   { "id": "databases", "route": "/databaseview/list/", "files": ["src/pages/DatabaseList/index.tsx", "src/features/home/SubMenu.tsx"], "declaredIn": ["src/views/routes.tsx"] }
  ],
+ "volatile": [
+  { "textMatches": "^(Modified )?(a|an|\\d+) (second|minute|hour|day|month|year)s? ago$", "reason": "relative time that the server writes from its own clock; it moves on between runs of one commit" }
+ ],
  "shared": ["package.json", "packages/superset-ui-core/src/components/Menu/index.tsx"]
 }

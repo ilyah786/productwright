@@ -11,6 +11,8 @@ import { validate } from '../src/validate.ts';
 import { compareFiles, muchWorse } from '../src/compare.ts';
 import { RULE_POLICY } from '../src/severity.ts';
 import type { Checker, Finding, FindingsFile } from '../src/types.ts';
+import { assertBrowserAllowed } from '../src/browser-guard.ts';
+assertBrowserAllowed();   // these tests start a browser: on a machine with a browser queue they refuse to start outside it
 
 const pages = path.resolve(import.meta.dirname, 'fixtures/pages');
 // page folder -> the rules that must fire on bug.html and not on fixed.html, as "checker/rule"
@@ -173,5 +175,18 @@ test('severity policy: a rule with errors on fixed pages never fails a plain run
     assert.equal(cmp.verdict.newErrors, fresh.length); assert.equal(cmp.verdict.pass, false, 'a new error from a listed rule fails the comparison');
     const same = compareFiles(structuredClone(bug), Object.assign(structuredClone(bug), { run: { ...bug.run, startedAt: 'earlier' } }));
     assert.equal(same.verdict.newErrors, 0); assert.equal(same.verdict.pass, true, 'the same errors already in the base: nothing new, the comparison passes');
+  } finally { await server.close(); fs.rmSync(out, { recursive: true, force: true }); }
+});
+
+test('review 17: a run records what the finding builder decided: the wrap rule is a warning, another rule of that checker and that rule id from another checker keep the checker\'s word', async () => {
+  const server = await serveDir(pages); const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sr-cap-'));
+  const P = 'playwright-layout-inspector', W = 'textFlow:broken-multiline-button';
+  // Two made-up checkers; the first carries the id of the checker whose wrap rule is capped. The real one is not loaded.
+  const say = (id: string, rules: string[]): Checker => ({ id, version: '1', licence: 'MIT', judge: () => rules.map((rule) => ({ rule, kind: 'fit' as const, severity: 'error' as const, message: rule, element: null })) });
+  try {
+    const { file } = await run([{ id: 'ok', url: `${server.origin}/wide-row/fixed.html` }], { outDir: out, grid: one, checkers: ['record-rules'], extraCheckers: [say(P, [W, 'contrast', 'textFlow:other']), say('other-checker', [W])], quiet: true });
+    const got = Object.fromEntries(file.findings.filter((f) => f.rule.checker === P || f.rule.checker === 'other-checker').map((f) => [`${f.rule.checker}/${f.rule.id}`, `${f.severity}/${f.checkerSeverity}`]));
+    assert.deepEqual(got, { [`${P}/${W}`]: 'warning/warning', [`${P}/contrast`]: 'error/error', [`${P}/textFlow:other`]: 'warning/error', [`other-checker/${W}`]: 'warning/error' });
+    assert.equal(file.verdict.errors, file.findings.filter((f) => f.severity === 'error').length); assert.equal(file.verdict.pass, false);
   } finally { await server.close(); fs.rmSync(out, { recursive: true, force: true }); }
 });

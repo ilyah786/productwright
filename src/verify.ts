@@ -85,6 +85,7 @@ export type VerifyFile = {
   newErrors: NewError[];
   acceptedErrors: (NewError & { reason: string; afterReview?: boolean; note?: string })[];   // new errors the expect file accepts: reported, and they do not fail the run
   blind?: { ok: boolean; lockedAt?: string; headStartedAt?: string; why?: string };   // set by `verify --blind` (cli.ts)
+  unstable?: { leftOut: number; volatile: number; captures: number; suggested: number };                 // set when a second run of a commit was given (unstable.ts)
   newWarnings: NewError[];               // new findings a checker calls a warning: printed in their own section; they do not fail the run
   revealedFaults: (NewError & { alsoAt: string[] })[];   // existing fault revealed: see diff.ts `revealed`. Reported apart; they do not fail the run
 };

@@ -47,7 +47,7 @@ export type DiffFile = {
   captures: CaptureDiff[];
 };
 // What compare needs besides the public result: which head element is which base element.
-export type Pairing = { at: { head: number; base: number }[]; verdictOfHead: (ElementVerdict | undefined)[]; diff: CaptureDiff; base: Capture; head: Capture; baseOf: Int32Array; headOf: Int32Array; groupOfHead: (string | undefined)[]; groupOfBase: (string | undefined)[]; worseContrast: Set<number>; crossedView: Set<number> };
+export type Pairing = { at: { head: number; base: number }[]; verdictOfHead: (ElementVerdict | undefined)[]; diff: CaptureDiff; base: Capture; head: Capture; baseOf: Int32Array; headOf: Int32Array; groupOfHead: (string | undefined)[]; groupOfBase: (string | undefined)[]; worseContrast: Set<number>; crossedView: Set<number>; textLeftOut?: Set<number> };   // textLeftOut: head elements whose text was not compared (unstable.ts)
 
 const GENERATED = /[:]|\d{3,}/;
 // The part of a selector that names the element itself and can be expected to survive a rebuild: a hand-written id or a test id.
@@ -267,6 +267,7 @@ export function diffCaptures(base: Capture, head: Capture, opts: { touchTargetPx
 // on a paired element, so "nothing else changed" is read from that list.
 export function revealed(p: Pairing, j: number): boolean {
   const i = j >= 0 ? p.baseOf[j] : -1; if (i < 0) return false;
+  if (p.textLeftOut?.has(j)) return false;   // its text was not compared, so "nothing else changed" cannot be said of it (review 13)
   const b = p.base.elements[i].seen, h = p.head.elements[j].seen;
   // "Hidden or covered before": more than half of the five sample points.
   if (!b || (b.covered || 0) + (b.cut || 0) < 3 || (h && ((h.covered || 0) > 0 || (h.cut || 0) > 0))) return false;
@@ -284,13 +285,30 @@ export const isInside = (parents: Int32Array, inner: number, outer: number) => {
 // Clients are never compared with each other: the client is part of the key.
 export const captureKey = (screen: string, state: string, c: Conditions, client: Client = 'web') => `${client}|${screen}|${state}|${condKey(c)}`;
 
-// Which element of a capture a finding is about: the element whose box is the finding's box (within 2 px in all), else none.
+// Which element of a capture a finding is about: the element whose box is the finding's box, else none. "Is": the four numbers of the two
+// boxes differ by less than 2 px in all. A box that differs by 2 px or more is no element's box; the finding is then on a part (see holderIndex).
 export function elementIndex(f: Finding, els: CaptureElement[]): number {
   const fb = f.element?.box; if (!fb) return -1; let best = 2.01, at = -1;
   // Several elements can share a box (a wrapper and the text inside it). The finding is about the one that says something; failing that, the deepest.
   for (let k = 0; k < els.length; k++) { const b = els[k].box; const d = Math.abs(b[0] - fb[0]) + Math.abs(b[1] - fb[1]) + Math.abs(b[2] - fb[2]) + Math.abs(b[3] - fb[3]); if (d < best - 0.01 || (d < 2.01 && d <= best + 0.01 && at >= 0 && (!!els[k].text || !els[at].text))) { best = Math.min(best, d); at = k; } }
   return at;
 }
+// A finding whose box is not an element's box (a checker that reports the overlapping part of an element, not the element): the smallest
+// element of the same run that has the finding's anchor and holds the finding's box. The anchor is read within one run only, never across
+// the two, so an element whose name changed between the commits is still the same element (it is paired by the captures, not by its name).
+// A finding's anchor is written in the page and an element's by the capture; they differ in whether a role is put in front (the page reads
+// the role attribute, the capture the computed role) and in spaces. What is compared is the label itself.
+const labelOf = (anchor: string) => anchor.replace(/^\[[^\]]+\] (?=")/, '').replace(/\s+/g, ' ').trim();
+export function holderIndex(f: Finding, els: CaptureElement[]): number {
+  const fb = f.element?.box; if (!fb || !f.element?.anchor) return -1; const an = labelOf(f.element.anchor); let at = -1, area = Infinity;
+  for (let k = 0; k < els.length; k++) { const b = els[k].box; if (b[0] > fb[0] + 1 || b[1] > fb[1] + 1 || b[0] + b[2] < fb[0] + fb[2] - 1 || b[1] + b[3] < fb[1] + fb[3] - 1) continue;
+    const a = b[2] * b[3]; if (a < area && labelOf(anchorOf(els[k])) === an) { area = a; at = k; } }
+  return at;
+}
+// Two findings placed that way are the same finding only when the part they report has the same size (at most 2 px in all) and lies at the same
+// place in its holder: its distance from the holder's left edge and from its top edge each differ by 2 px at most (review 16).
+const sameSize = (a: Finding, b: Finding) => { const x = a.element?.box, y = b.element?.box; return !!x && !!y && Math.abs(x[2] - y[2]) + Math.abs(x[3] - y[3]) <= 2; };
+const samePlace = (a: [number, number] | undefined, b: [number, number] | undefined) => !!a && !!b && Math.abs(a[0] - b[0]) <= 2 && Math.abs(a[1] - b[1]) <= 2;
 const RANK = { info: 0, warning: 1, error: 2 };
 const ruleKey = (f: Finding) => `${f.rule.checker}|${f.rule.id}`;
 
@@ -300,30 +318,40 @@ const ruleKey = (f: Finding) => `${f.rule.checker}|${f.rule.id}`;
 //   present (matched: moved)    the element only moved with its neighbours and no measured value of it got worse
 //   new                         everything else that could be placed on an element
 //   not-compared                every finding of a capture whose screen was replaced (see REPLACED_MATCH_RATE)
-// Returns the head and base findings it could not place on an element; the caller compares those by anchor.
+// A finding on a part of an element (placed by `holderIndex`) matches only a finding on the same part of the same element. It gets none of
+// the excuses: not "group" (it neither takes nor pays for one) and not "moved". It is never compared by anchor either, on either side
+// (review 17: that passed new errors): without a partner on its element a head part-finding is new, and a base part-finding explains nothing.
+// Returns the head and base findings that could not be placed on any element; the caller compares those by anchor.
 export function markByElements(p: Pairing, head: Finding[], base: Finding[]): { restHead: Finding[]; restBase: Finding[] } {
   const restHead: Finding[] = [], restBase: Finding[] = [];
   if (p.diff.replaced) { for (const h of head) { h.status = 'not-compared'; delete h.matched; } return { restHead, restBase }; }
   const onBase: Record<string, Finding[]> = {}; const baseEl = new Map<Finding, number>();
-  for (const b of base) { const i = elementIndex(b, p.base.elements); if (i < 0) { restBase.push(b); continue; } baseEl.set(b, i); (onBase[`${i}|${ruleKey(b)}`] ||= []).push(b); }
+  // `held`: a part-finding, with where its part starts inside its holder (from the holder's left and top edge).
+  const held = new Map<Finding, [number, number]>();
+  const place = (f: Finding, els: CaptureElement[]) => { let k = elementIndex(f, els); if (k < 0) { k = holderIndex(f, els); if (k >= 0) held.set(f, [f.element!.box![0] - els[k].box[0], f.element!.box![1] - els[k].box[1]]); } return k; };
+  for (const b of base) { const i = place(b, p.base.elements); if (i < 0) { restBase.push(b); continue; } baseEl.set(b, i); (onBase[`${i}|${ruleKey(b)}`] ||= []).push(b); }
   const used = new Set<Finding>(); const pending: { h: Finding; j: number }[] = [];
   for (const h of head) {
-    const j = elementIndex(h, p.head.elements); if (j < 0) { restHead.push(h); continue; }
+    const j = place(h, p.head.elements); if (j < 0) { restHead.push(h); continue; }
     const i = p.baseOf[j]; const cands = i >= 0 ? onBase[`${i}|${ruleKey(h)}`] || [] : [];
     // A contrast finding on an element whose measured contrast got worse is new even when the base had the same finding (some checkers give no measured value).
     const worse = h.rule.kind === 'contrast' && p.worseContrast.has(j);
-    const b = worse ? undefined : cands.find((x) => !used.has(x) && RANK[x.severity] >= RANK[h.severity] && RANK[x.checkerSeverity] >= RANK[h.checkerSeverity] && !muchWorse(h, x));
+    const b = worse ? undefined : cands.find((x) => !used.has(x) && RANK[x.severity] >= RANK[h.severity] && RANK[x.checkerSeverity] >= RANK[h.checkerSeverity] && !muchWorse(h, x) && (held.has(h) === held.has(x)) && (!held.has(h) || (sameSize(h, x) && samePlace(held.get(h), held.get(x)))));
     if (b) { used.add(b); h.status = 'present'; h.matched = 'element'; } else pending.push({ h, j });
   }
   const freed: Record<string, number> = {};
-  for (const b of base) { if (used.has(b) || !baseEl.has(b)) continue; const g = p.groupOfBase[baseEl.get(b)!]; if (g && RANK[b.checkerSeverity] >= 0) freed[`${g}|${ruleKey(b)}|${b.checkerSeverity}`] = (freed[`${g}|${ruleKey(b)}|${b.checkerSeverity}`] || 0) + 1; }
+  for (const b of base) { if (used.has(b) || !baseEl.has(b)) continue;
+    // A part-finding of the base that explained nothing on its element explains nothing else: it pays for no group excuse, and it is not handed to the anchor comparison.
+    if (held.has(b)) continue;
+    const g = p.groupOfBase[baseEl.get(b)!]; if (g && RANK[b.checkerSeverity] >= 0) freed[`${g}|${ruleKey(b)}|${b.checkerSeverity}`] = (freed[`${g}|${ruleKey(b)}|${b.checkerSeverity}`] || 0) + 1; }
   for (const { h, j } of pending) {
-    const g = p.groupOfHead[j]; const k = `${g}|${ruleKey(h)}|${h.checkerSeverity}`;
-    if (g && (freed[k] || 0) > 0 && !(h.rule.kind === 'contrast' && p.worseContrast.has(j))) { freed[k]--; h.status = 'present'; h.matched = 'group'; }
+    const g = p.groupOfHead[j]; const k = `${g}|${ruleKey(h)}|${h.checkerSeverity}`; const part = held.has(h);
+    if (g && !part && (freed[k] || 0) > 0 && !(h.rule.kind === 'contrast' && p.worseContrast.has(j))) { freed[k]--; h.status = 'present'; h.matched = 'group'; }
     // The element only moved, with its neighbours (same size, text, colours, name, no more of it cut or covered), and more or less of it is now
     // inside the window or its scrolling box. A checker that looks only at what is in view then says of it what it said of the element that was there before.
     // A moved element that stayed fully in view gets no excuse: what a checker newly says about it is new.
-    else if (p.verdictOfHead[j] === 'moved' && p.crossedView.has(j)) { h.status = 'present'; h.matched = 'moved'; }
+    // Not for a part-finding: the row only moved, but nothing says the part was there before (review 16, the blocker).
+    else if (!part && p.verdictOfHead[j] === 'moved' && p.crossedView.has(j)) { h.status = 'present'; h.matched = 'moved'; }
     else { h.status = 'new'; delete h.matched; }
   }
   return { restHead, restBase };
