@@ -20,7 +20,7 @@ export function capSeverity(checker: string, rule: string, native: Severity, pol
   return native === 'error' && (policy.warningOnly || []).includes(`${checker}/${rule}`) ? 'warning' : native;
 }
 
-// The policy file as the scoring script (not in this repository yet) writes it: "failsAlone" and "basis" come from the scores. "warningOnly" and its note are the owner's,
+// Merges a computed policy with the one on file: "failsAlone" and "basis" come from the computed one. "warningOnly" and its note are the owner's,
 // and "status" and "note" are written by hand: all four are kept as they are on file. Changes neither argument.
 // A "warningOnly" that is not a list of texts is refused: written back, it would cap other rules than the owner listed, or none.
 export function mergePolicy(computed: RulePolicy, existing: Partial<RulePolicy> | null | undefined): RulePolicy {
@@ -30,7 +30,7 @@ export function mergePolicy(computed: RulePolicy, existing: Partial<RulePolicy> 
     failsAlone: [...computed.failsAlone], basis: computed.basis,
     ...(w !== undefined ? { warningOnly: [...(w as string[])] } : {}), ...(existing?.warningOnlyNote !== undefined ? { warningOnlyNote: existing.warningOnlyNote } : {}) };
 }
-// Writes a computed policy to the policy file, merged with what is on file (see mergePolicy). What the scoring script does with --write-policy.
+// Writes a computed policy to the policy file, merged with what is on file (see mergePolicy). The list on file today was not written by it: it was computed by harness/policy-proposal.mjs and entered by hand.
 export function writePolicyFile(file: string | URL, computed: RulePolicy): RulePolicy {
   const merged = mergePolicy(computed, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
   fs.writeFileSync(file, JSON.stringify(merged, null, 1) + '\n'); return merged;

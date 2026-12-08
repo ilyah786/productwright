@@ -295,10 +295,10 @@ Other:
 
 ## 6d. Rules that are never an error
 
-`src/rule-policy.json`, `warningOnly`: a rule listed there is recorded as a warning everywhere, also when it is new in a comparison. The owner listed one rule on 4 December 2026, for now: the third-party rule about how a button's text wraps. Severities will be set from the new test set's scores.
+`src/rule-policy.json`, `warningOnly`: a rule listed there is recorded as a warning everywhere, also when it is new in a comparison. The owner listed one rule on 4 December 2026, for now: the third-party rule about how a button's text wraps.
 
 - An entry is one rule of one checker, written `checker/rule`. Another rule of that checker stays an error. The same rule id from another checker stays an error.
 - The cap is applied when a run records a finding, and again when two saved runs are compared, on both runs. So a run saved before the rule was listed follows the list.
-- The scoring script (not in this repository yet), run with `--write-policy`, writes the list of rules that may fail a run alone, and its `basis`. It keeps `warningOnly`, its note, `status` and `note` as they are in the file (review 16 found that it would have dropped the list). `status` and `note` are written by hand: after a rewrite from new scores, read them again.
+- The list of rules that may fail a run alone, and its `basis`, were computed by `harness/policy-proposal.mjs` on 8 December 2026 and entered in the file by hand. That script writes a proposal and does not write the file.
+- `mergePolicy` in `src/severity.ts` merges a computed list into the one on file. It keeps `warningOnly`, its note, `status` and `note` as they are in the file (review 16 found that an earlier writer would have dropped `warningOnly`). `status` and `note` are written by hand: after a new list, read them again.
 - A `warningOnly` that is not a list of texts is refused, and nothing is written.
-- `--policy-file <file>` writes another file than the tool's own. The tests use it.
