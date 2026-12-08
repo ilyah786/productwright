@@ -85,7 +85,7 @@ With a base, `verdict.newErrors` counts the new findings a checker calls an erro
 
 The rule (3 December, round three): a rule may fail a run on its own only when it is clean on the fixed pages of the test set and has at least one catch there. Every other rule fails a run only in compare mode, when the finding is new. A plain run is not a product mode; compare is.
 
-- The policy file lists the rules that have earned it (`failsAlone`, 6 rules today). A scoring script computes the list from runs on a test set of bug and fixed page pairs; nobody types it. The script and the test set are not in this repository yet.
+- The policy file lists the rules that have earned it (`failsAlone`, 18 rules today). `harness/policy-proposal.mjs` computes the list from the case run and the grid run on the test set and the reviewers' verdicts; nobody picks a rule by hand.
 - In a plain run, an error from any other rule has `severity: warning` and `checkerSeverity: error`. It does not fail the run.
 - In compare mode, `verdict.newErrors` counts the new findings whose `checkerSeverity` is `error`, from any rule. Any of them fails the run.
 - A rule the test set never triggers is not on the list, so it cannot fail a run alone.

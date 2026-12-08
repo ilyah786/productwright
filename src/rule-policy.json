@@ -1,15 +1,27 @@
 {
  "status": "provisional",
- "note": "Provisional. This list was computed from scored runs on a test set that has been withdrawn. It will be recomputed from the new test set before the repository is made public. Until then treat which rules fail a plain run alone as unproven.",
+ "note": "Provisional. This list was computed on 8 December 2026 from the published test set (54 cases, test set commit 2e95142). The tool, at commit b1c9a8a of its published repository, was run on the pairs of pages by case and by grid (19 cases at that test set commit; the other 35, whose pages did not change, at the commit before it), and reviewers judged each finding that was on a faulty page and not on its fixed page. The list is computed from the same pages the tool is scored on, and from one test set only, so treat which rules fail a plain run alone as unproven on other pages.",
  "failsAlone": [
   "axe-core/aria-prohibited-attr",
   "axe-core/color-contrast",
+  "axe-core/link-name",
   "playwright-layout-inspector/contrast",
+  "playwright-layout-inspector/occlusion",
+  "playwright-layout-inspector/touchTarget",
+  "playwright-layout-inspector/viewportFit",
+  "record-rules/clipped-line",
   "record-rules/layout-shift",
+  "record-rules/not-settled",
+  "renderlint/content-overflow",
   "renderlint/contrast",
-  "renderlint/invisible-content"
+  "renderlint/invisible-content",
+  "renderlint/text-clipped",
+  "renderlint/text-overflow",
+  "renderlint/text-overlap",
+  "renderlint/unreachable-content",
+  "renderlint/viewport-overflow"
  ],
- "basis": "Rules with no error on any fixed page of the test set and at least one failure caught by an error, runs: case, grid. Written by a scoring script that is not in this repository yet.",
+ "basis": "Rules with no native error on any fixed page of the test set and at least one case caught for the right reason by a native error, runs: case, grid. Computed by harness/policy-proposal.mjs.",
  "warningOnly": [
   "playwright-layout-inspector/textFlow:broken-multiline-button"
  ],

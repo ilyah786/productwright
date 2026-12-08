@@ -2,11 +2,11 @@
 // The rule: a rule may fail a run alone only when it is clean on the fixed pages of the test set
 // and has caught at least one failure there by an error. Those rules are listed under "failsAlone". Every other rule's errors are warnings
 // in a plain run, and fail a run only in compare mode, when the finding is new and the rule is not listed as warning-only (src/compare.ts counts those by `checkerSeverity`).
-// A plain run is not a product mode; compare is. A scoring script (not in this repository yet) writes the list from the scored runs; nobody types it.
+// A plain run is not a product mode; compare is. The list is computed from scored runs on the test set (the file's `basis` says how); nobody picks a rule by hand.
 import fs from 'node:fs';
 import type { Severity } from './types.ts';
 
-// The list in rule-policy.json is provisional (see its `status` and `note`): it came from a test set that has been withdrawn.
+// The list in rule-policy.json is provisional (see its `status` and `note`): it is computed from one test set, the same one it is scored on.
 export type RulePolicy = { failsAlone: string[]; basis: string; status?: string; note?: string; warningOnly?: string[]; warningOnlyNote?: string };
 export const RULE_POLICY: RulePolicy = JSON.parse(fs.readFileSync(new URL('./rule-policy.json', import.meta.url), 'utf8'));
 

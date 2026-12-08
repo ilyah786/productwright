@@ -133,7 +133,7 @@ The tool's own rules, plus three wrapped checkers. Licences of every dependency:
 | @spelech/playwright-layout-inspector | 1.0.0 | MIT |
 | @yitec/renderlint | 0.2.0 | MIT |
 
-In a plain run only a rule that is clean on the fixed pages of the test set and has a catch there raises an error (`src/rule-policy.json`; the test set and the script that writes the list are not in this repository yet). Every other rule counts only in a comparison, when its finding is new. **The list is provisional**: it was computed on a test set that has been withdrawn and will be recomputed on the new one.
+In a plain run only a rule that is clean on the fixed pages of the test set and has a catch there raises an error (`src/rule-policy.json`, computed by `harness/policy-proposal.mjs`). Every other rule counts only in a comparison, when its finding is new. **The list is provisional**: it was computed on 8 December 2026 from one test set of 54 cases, the same one the tool is scored on.
 
 ## Layout
 
