@@ -28,7 +28,7 @@ measured.
 | File | What it does |
 |---|---|
 | `checkers/package.json`, `checkers/package-lock.json` | The npm checkers, pinned. |
-| `checkers/python-sources.json`, `checkers/python-requirements.txt` | The two Python checkers (repository and commit) and the packages they import. |
+| `checkers/python-sources.json`, `checkers/python-requirements.txt`, `checkers/python-licences.md` | The two Python checkers (repository and commit), the packages they import, and the licence of every package those bring in. |
 | `checkers/install.sh <tools folder>` | Installs all of the above into a folder outside the repository: `npm ci --ignore-scripts`, a clone of each Python checker at its commit, and a virtual environment with prebuilt wheels. Needs the network. |
 | `checkers.mjs` | The list of configurations that are run, and for each the severity words counted as error-level. |
 | `run-checkers.mjs` | Serves the test set on 127.0.0.1, runs each checker on both pages of each case, writes one normalised file per checker and page. |
@@ -116,7 +116,7 @@ Playwright 1.62.1 (Apache-2.0) is in the checker install as well, because three 
 
 The two Python checkers import Playwright for Python 1.62.0 (Apache-2.0) and fastmcp 3.4.7 (Apache-2.0), pinned in
 `checkers/python-requirements.txt`. Packages that the npm checkers bring in themselves are listed, with
-the licence each states, in `checkers/package-lock.json`. Packages that the Python ones bring in are not listed here.
+the licence each states, in `checkers/package-lock.json`. Packages that the Python ones bring in are listed, with the licence each states, in `checkers/python-licences.md`.
 
 ## Running everything from nothing
 
