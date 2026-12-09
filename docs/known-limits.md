@@ -28,7 +28,7 @@ Limits of single rules and their reasons are in `docs/compare-verify.md` (sectio
 | 13 | Compared by anchor with only the label: a new error reads "present", exit 0 | Review 17 | Corrected in this version: a finding on part of an element is never compared by anchor. | Yes |
 | 14 | An overlap that touches none of five sample points is not "covered" | Stated since it was built | This repository | Not known |
 | 15 | Side effects that made nothing worse pass without `--strict` | The owner's ruling | This repository | Not known |
-| 16 | A replaced screen is not compared; limits 0.5, 0.7, 10 | Stated since it was built | This repository | No |
+| 16 | A replaced screen is not compared; limits 0.5, 0.7, 10, all provisional | Stated since it was built | This repository | No |
 | 17 | `accept` has no upper limit on count; nothing checks the reason | Stated since it was built | This repository | Not known |
 | 18 | An element line on a container makes everything inside "meant" | Review 8 | This repository | Not known |
 | 19 | A pattern with values only reaches every element with those values | Stated since it was built | This repository | Not known |
@@ -41,8 +41,8 @@ Limits of single rules and their reasons are in `docs/compare-verify.md` (sectio
 | 26 | A volatile name is not covered by the lock | Stated since it was built | This repository | Not known |
 | 27 | A volatile name as wide as its matcher; under half a screen nothing flags it | Stated since it was built | This repository | Not known |
 | 28 | Share: texts added to the smaller side take a screen from flagged to not flagged | Review 18 | This repository | Not known |
-| 29 | Share: plain text on the larger side takes named elements' pairs; `--strict` dodged | Review 23 | This repository | No |
-| 30 | Share rounded before the 0.5 test: 501 of 1,001 not flagged | Review 23 | This repository | No |
+| 29 | Share: plain text on the larger side takes named elements' pairs; `--strict` dodged (open item 1; `--strict` is provisional) | Review 23 | This repository | No |
+| 30 | Share rounded before the 0.5 test: 501 of 1,001 not flagged (the 0.5 is provisional) | Review 23 | This repository | No |
 | 31 | Differences between two runs of one commit that make no gap (selector, clip, window size, others) | Review 15 | This repository | Not known |
 | 32 | A second run of the wrong commit is accepted | Reviews 11, 13 | This repository | Not known |
 | 33 | The wrap rule only warns, so a real wrap fault does not fail | The owner's ruling of 4 December 2026 | This repository | Yes |

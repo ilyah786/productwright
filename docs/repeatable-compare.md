@@ -46,7 +46,7 @@ What the 15 false ones say about the finding id: it survives a wrapper and a mov
 ## 3. First tries that failed, and what they showed
 
 - The first base run for 9511 failed: the app's welcome screen did not appear within two minutes on a cold server. The tool reported a gap, marked every head finding new and failed the run. It did not pass quietly. The rerun worked.
-- Plain runs of every commit exit 1, because Actual Budget has accessibility errors from rules that may fail a run alone (missing button names, contrast). On a real app a plain run is therefore always red, and compare is the only usable mode.
+- Plain runs of every commit exit 1, because Actual Budget has accessibility errors from rules that may fail a run alone (missing button names, contrast), under the list of such rules in use at the time; the list is provisional. On a real app a plain run is therefore always red, and compare is the only usable mode.
 
 ## 4. What not to trust
 

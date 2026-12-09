@@ -37,6 +37,7 @@ export const INLINE_SENTENCE_MIN_WORDS = 3;
 // Text alone would call a reloaded list, a re-sorted list or a dashboard with new amounts "replaced"; structure alone would miss nothing
 // but has the thinner margin. The saved runs do not fix either number: every pair of a change that kept its page scores 0.99 or more
 // on both, and the one replaced page scores 0.21 and 0.46. One half, and the midpoint between 0.46 and 0.99, were taken.
+// Provisional: the three limits rest on one replaced page (docs/compare-verify.md, "Screen replaced").
 export const REPLACED_MATCH_RATE = 0.5;
 export const REPLACED_PAIRED_RATE = 0.7;
 export const REPLACED_MIN_ELEMENTS = 10;   // smaller captures are always compared: a rate over a handful of elements means little

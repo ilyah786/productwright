@@ -109,7 +109,7 @@ All three fail, and on the regression itself.
 
 The limits (text under 0.5 and paired under 0.7, 10 texts or more) are provisional: they rest on this one page, and the output says so.
 
-Errors from the rules that may fail a run alone are still reported for the new page: **36**, all contrast (axe-core 15, renderlint 16, Playwright Layout Inspector 5). 15 of them were already errors on the same element of the old page. 10 named controls of the old page have nothing like them on the new one, and the gap does not list them.
+Errors from the rules that may fail a run alone (under the list in use at the time; the list is provisional) are still reported for the new page: **36**, all contrast (axe-core 15, renderlint 16, Playwright Layout Inspector 5). 15 of them were already errors on the same element of the old page. 10 named controls of the old page have nothing like them on the new one, and the gap does not list them.
 
 ## 6. Agent judge
 
