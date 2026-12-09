@@ -45,8 +45,8 @@ Only an error fails a run alone; the other 27 (by case) are caught by a warning 
 
 - Candidates: by case 220 (188 right); by grid 2,984 (2,584 right).
 - Not caught, by either run: ADM-089, COM-050, COM-051, COM-124, COM-125, COM-200, COM-217, RUN-067. COM-019 is not measured.
-- COM-019: the bug page never stops loading. The tool reports that as a gap, which fails a run, and gives no finding. A gap is not counted as a catch here.
-- No fixed page has an error in either run. The two of the first run are gone: ADM-038's fixed page no longer gives `renderlint/contrast` at 320 and 390 px, and COM-141's no longer gives `record-rules/layout-shift` at 320 px.
+- COM-019: the bug page never stops loading. The tool reports that as a gap at every condition the page was opened under (1 by case, 16 by grid), which fails a run, and gives no finding. A gap is not counted as a catch here. The tool reported no gap on the fixed page. The harness takes a condition with a gap out of both pages of a case, so the fixed page is not scored either: that is why the fixed pages number 53. In `candidates.json` both pages of the case are listed under `errored` for the tool, each with the gap of the bug page.
+- None of the 53 fixed pages that were scored has an error in either run. The two of the first run are gone: ADM-038's fixed page no longer gives `renderlint/contrast` at 320 and 390 px, and COM-141's no longer gives `record-rules/layout-shift` at 320 px.
 - ADM-038, first run, fixed page at 320 and 390 px: the tool flagged the right element for the wrong reason. Its error was low contrast on a button that was in fact fully covered by a panel (the capture counted 5 of 5 sample points covered). A wrapped checker's occlusion rule did report the cover, as a warning under the six-rule list. No rule of the tool's own turns the cover counts into a finding in a plain run (`docs/known-limits.md`, row 72).
 - Caught by an error in the grid and not by case: COM-114 (the shift passes the limit only at 320 and 390 px).
 

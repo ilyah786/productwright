@@ -19,7 +19,7 @@ Tool commit `b1c9a8a`, test set commit `c8e7df1`, 54 cases. Both figures are alw
 | By case: 45 of 54 caught, 18 of 54 by an error | `testset-results/tables.json`, checker `tool` |
 | By grid: 45 of 54 caught, 19 of 54 by an error | `testset-results/tables.json`, checker `tool+grid` |
 | By group, both runs: width 19 of 22, moves on load 9 of 9, contrast, target or name 14 of 17, blank 3 of 6 | `testset-results/tables.json` |
-| Fixed pages with an error: 0 of 53, both runs. 1 case not measured (COM-019) | `testset-results/tables.json`; `testset-results/testset-results-2026-12-08.md`, section C |
+| Fixed pages with an error: 0 of 53, both runs. 1 case not measured (COM-019): its faulty page never stops loading, the tool reports a gap, and the harness then scores neither page of the case | `testset-results/tables.json`; `testset-results/testset-results-2026-12-08.md`, section C |
 | Not caught in either run: 8 cases, named | `testset-results/testset-results-2026-12-08.md`, section C |
 | Candidates judged: 4,411, of which 3,709 right. Tool by case 220 (188 right), by grid 2,984 (2,584 right) | `testset-results/candidates.json`, `testset-results/judgement.json` |
 | Rules that may fail a run alone: 6 at the scored commit; 18 recomputed, provisional | `src/rule-policy.json` at each commit, `testset-results/policy-proposal.json` |
@@ -60,7 +60,7 @@ Eight merged changes in two open-source apps, Actual Budget and Apache Superset.
 
 ## Notes
 
-- The test set's `README.md` names a file `handoff/axe-measured.json`. That folder is not published. The measurement made by the harness is `testset-results/axe-measured.json`.
+- The test set's `README.md` names a file `handoff/axe-measured.json`. That folder is not published. The measured rules are in `evidence/testset-results/`, in the file `axe-measured.json`, written by the harness.
 - The case ids (ADM, COM, RUN with a number) are the ids the failures have in the failure log.
 
 ## Limits
