@@ -176,7 +176,7 @@ The result is recorded as "passed with an accepted error", never as a clean pass
 
 ## 8. Limits
 
-- "Review 4" to "review 8" in the tool's documents and tests are independent reviews of the rules made while it was built. Their texts are not in this repository; a summary of their findings is to follow.
+- "Review 4" to "review 8" in the tool's documents and tests are independent reviews of the rules made while it was built. Their texts are not in this repository.
 - `docs/demo-actual-budget.md` and `docs/repeatable-compare.md` report earlier runs (among them 9541 and 9648) whose outputs are not kept here.
 - One app, six changes, one machine. The rules for "moved", "consequence" and "replaced" were written after seeing these same changes; this is not a held-out test.
 - The three faulty changes are small colour and layout fixes. Nothing here measures logic, state or data faults.

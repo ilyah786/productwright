@@ -1,6 +1,6 @@
 # What a first-run command must do
 
-4 December 2026. Not built. This is the list of steps that had to be taken by hand to get two apps running and captured (Actual Budget, then Apache Superset: `docs/second-app-superset.md`), turned into what one command would have to do, ask or refuse. Each item says where it came from.
+Written on 4 December 2026, before the command was built. The command was built later and is not included in this repository; its known limits are in `docs/known-limits.md`. This is the list of steps that had to be taken by hand to get two apps running and captured (Actual Budget, then Apache Superset: `docs/second-app-superset.md`), turned into what one command would have to do, ask or refuse. Each item says where it came from.
 
 A first run has two halves with different rules. **Set-up** may use the network (clone, install, build, load data). **Capture** may not: the app's server and the browser both start with the network closed. The command must keep the two apart and say which half it is in.
 

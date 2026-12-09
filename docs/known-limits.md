@@ -5,7 +5,7 @@ Every way known today that this tool can let a real fault pass, or fail a good c
 - "Found by" names the review or the run that found it. Reviews are numbered in the order they were made.
 - "Does a test pin it?" says whether a test in `test/` holds the behaviour described. "Not known" means nobody has checked.
 - A row is a limit, not a plan. Nothing here is promised to be corrected.
-- Some rows are about the `first-run` command and the read-only page. Both are parked, and a published copy of this repository may not hold them. They are listed so that the list is whole.
+- Some rows are about the `first-run` command and the read-only page. Both were written while the tool was built and are not included in this repository. Their rows are kept so that the list is whole.
 
 Limits of single rules and their reasons are in `docs/compare-verify.md` (sections 6a to 6d and 7). Open faults that have a number are in `docs/open-items.md`.
 
@@ -100,4 +100,4 @@ These are not about verdicts. They are ways the `first-run` command can run or t
 
 ## The read-only page
 
-A command that builds a read-only page from saved runs exists and is not in this repository yet. Its last review (review 22) found eight statements on the built page or in its docs that are untrue for inputs the reviewer made: a replaced screen's "none of them fails the run"; a line that was not applied pointing at two different elements; an accepted error shown with the accept line of another width; "the expect file was not given" when another change's file was given; two error messages that show more than the docs say; four answers without the content-policy header; "nothing was written" with a folder left behind; one test title. No test pins any of them.
+A command that builds a read-only page from saved runs was written and is not included in this repository. The last independent review of it found eight statements on the built page or in its docs that are untrue for inputs the reviewer made: a replaced screen's "none of them fails the run"; a line that was not applied pointing at two different elements; an accepted error shown with the accept line of another width; "the expect file was not given" when another change's file was given; two error messages that show more than the docs say; four answers without the content-policy header; "nothing was written" with a folder left behind; one test title. No test pins any of them.
