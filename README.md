@@ -128,7 +128,7 @@ The tool's own rules, plus three wrapped checkers. Licences of every dependency:
 
 | Checker | Version | Licence |
 |---|---|---|
-| record-rules (this tool) | 0.0.1 | MIT |
+| record-rules (this tool) | 0.1.0 | MIT |
 | axe-core | 4.13.0 | MPL-2.0 |
 | @spelech/playwright-layout-inspector | 1.0.0 | MIT |
 | @yitec/renderlint | 0.2.0 | MIT |

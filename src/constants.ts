@@ -1,6 +1,6 @@
 // The one place the tool's name lives: change it here (and "name"/"bin" in package.json) and nowhere else.
 export const TOOL_NAME = 'productwright';
-export const TOOL_VERSION = '0.0.1';
+export const TOOL_VERSION = '0.1.0';
 export const CAPTURE_SCHEMA = 'capture/0.2';
 export const FINDINGS_SCHEMA = 'findings/0.3';
 export const DIFF_SCHEMA = 'diff/0.1';
