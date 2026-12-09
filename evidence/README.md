@@ -12,7 +12,7 @@ The numbers of the results on the test set and of the comparison on real changes
 
 ## The tool on the test set
 
-Tool commit `b1c9a8a`, test set commit `c8e7df1`, 54 cases. Both figures are always given together.
+Tool commit `b1c9a8a` of this repository, test set commit `c8e7df1` (of the test set's own repository, which is not published; `testset/` holds its files at that commit), 54 cases. Both figures are always given together.
 
 | Number | File |
 |---|---|

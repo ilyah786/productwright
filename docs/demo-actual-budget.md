@@ -4,7 +4,7 @@
 
 Everything is observed from saved run outputs unless marked (inferred). Grid: default text, light theme.
 
-## A. Noise floor of compare (same commit 796e0bc run twice, budget+accounts, 390+1440)
+## A. Noise floor of compare (same commit 796e0bce run twice, budget+accounts, 390+1440)
 
 | | |
 |---|---|
