@@ -8,6 +8,8 @@ set -e
 here=$(cd "$(dirname "$0")/../.." && pwd)
 W=${1:?work folder}; SHA=${2:?commit}; PORT=${3:?port}; OUT=${4:?out folder}; shift 4
 WT="$W/wt/$SHA"
+[ -d "$W/repo/.git" ] || { echo "no clone of Actual Budget at $W/repo: clone it there first"; exit 2; }
+git -C "$W/repo" cat-file -e "$SHA^{commit}" 2>/dev/null || { echo "commit $SHA is not in $W/repo"; exit 2; }
 mkdir -p "$W/logs" "$OUT"
 [ -d "$WT" ] || git -C "$W/repo" worktree add --detach "$WT" "$SHA" >/dev/null 2>&1
 if [ ! -d "$WT/node_modules" ]; then (cd "$WT" && env YARN_ENABLE_SCRIPTS=0 YARN_ENABLE_TELEMETRY=0 HUSKY=0 YARN_GLOBAL_FOLDER="$W/yarn-global" yarn install --immutable > "$W/logs/install-$SHA.log" 2>&1); fi
