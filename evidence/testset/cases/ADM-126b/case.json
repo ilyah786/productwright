@@ -1,0 +1,23 @@
+{
+  "id": "ADM-126b",
+  "group": "a11y",
+  "measure": "aria",
+  "title": "The volunteer-rota view renders its own <main> inside the app shell's <main>, so the page has two main landmarks, one inside the other",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "dark",
+  "state": "A museum volunteer admin page with the rota view open inside the shell.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const mains = [...document.querySelectorAll('main, [role=main]')];\n    const nested = mains.filter((m) => m.parentElement && m.parentElement.closest('main, [role=main]')).length;\n    return { present: mains.length > 1, value: { mainLandmarks: mains.length, nested } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-main"
+    ],
+    "axeRulesOnFixed": []
+  }
+}

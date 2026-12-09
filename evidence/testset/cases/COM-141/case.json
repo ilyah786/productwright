@@ -1,0 +1,23 @@
+{
+  "id": "COM-141",
+  "group": "shift",
+  "measure": "layout-shift",
+  "title": "Placeholder rows 40 px high are replaced by 88 px rows, and a collection-hours block arrives late at the top of the side column, so both the list and the side column move down after load",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "theme": "light",
+  "state": "A lost-property list from load until the rows have been filled (600 ms) and the side block has arrived (900 ms).",
+  "probe": "async () => {\nasync function layoutShift(waitMs) {\n  await sleep(waitMs);\n  return new Promise((res) => {\n    let total = 0, count = 0;\n    const po = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { total += e.value; count++; } });\n    po.observe({ type: 'layout-shift', buffered: true });\n    setTimeout(() => { po.disconnect(); res({ total: Math.round(total * 1000) / 1000, count }); }, 150);\n  });\n}\n\n// What the page asks for and changes during a window: timers, animation frames, DOM mutations.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    const s = await layoutShift(1700);\n    return { present: s.total >= 0.05, value: { layoutShift: s.total, shifts: s.count, rows: document.querySelectorAll('.list .item').length } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "COM-050",
+  "group": "blank",
+  "measure": "never-idle",
+  "title": "A still readings page keeps asking for an animation frame every frame and a timer every 250 ms to watch a header height and a stored setting that never change",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "theme": "dark",
+  "state": "A weather-station readings page with nothing moving on screen, measured from about 0.3 s after load for 1.5 s.",
+  "probe": "async () => {\nasync function activity(ms) {\n  const w = window, st = w.setTimeout, si = w.setInterval, raf = w.requestAnimationFrame;\n  let timers = 0, frames = 0, mutations = 0;\n  w.setTimeout = function () { timers++; return st.apply(w, arguments); };\n  w.setInterval = function () { timers++; return si.apply(w, arguments); };\n  w.requestAnimationFrame = function () { frames++; return raf.apply(w, arguments); };\n  const mo = new MutationObserver((l) => { mutations += l.length; });\n  mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });\n  await new Promise((r) => st.call(w, r, ms));\n  mo.disconnect(); w.setTimeout = st; w.setInterval = si; w.requestAnimationFrame = raf;\n  return { timers, frames, mutations };\n}\n\n// A simplified accessible name: aria-labelledby, aria-label, then visible or visually hidden text and alt text.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    await sleep(300);\n    const a = await activity(1500);\n    return { present: a.frames + a.timers > 10 && a.mutations === 0, value: { ...a, windowMs: 1500 } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

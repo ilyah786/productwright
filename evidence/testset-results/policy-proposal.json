@@ -1,0 +1,591 @@
+{
+ "axe-core/aria-allowed-role": {
+  "fixedFindings": 17,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "axe-core/aria-prohibited-attr": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-144"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-144"
+  ],
+  "proposedFailsAlone": true
+ },
+ "axe-core/color-contrast": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-026",
+   "ADM-038",
+   "ADM-126",
+   "COM-121",
+   "COM-127",
+   "COM-164",
+   "COM-204",
+   "COM-207"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-026",
+   "ADM-038",
+   "ADM-126",
+   "COM-121",
+   "COM-127",
+   "COM-164",
+   "COM-204",
+   "COM-207"
+  ],
+  "proposedFailsAlone": true
+ },
+ "axe-core/landmark-main-is-top-level": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-126b"
+  ],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "axe-core/landmark-no-duplicate-main": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-126b"
+  ],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "axe-core/landmark-one-main": {
+  "fixedFindings": 680,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "axe-core/link-name": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-126b"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-126b"
+  ],
+  "proposedFailsAlone": true
+ },
+ "axe-core/region": {
+  "fixedFindings": 2805,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/accessibleName": {
+  "fixedFindings": 51,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/collision": {
+  "fixedFindings": 2309,
+  "fixedNativeErrors": 31,
+  "fixedPagesWithNativeError": [
+   "ADM-046b",
+   "COM-164"
+  ],
+  "casesCaught": [
+   "ADM-031",
+   "COM-038",
+   "COM-181"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-031"
+  ],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/containerOverflow": {
+  "fixedFindings": 50,
+  "fixedNativeErrors": 29,
+  "fixedPagesWithNativeError": [
+   "COM-051",
+   "COM-181"
+  ],
+  "casesCaught": [
+   "ADM-020",
+   "ADM-031",
+   "ADM-079",
+   "ADM-144",
+   "COM-042",
+   "COM-172",
+   "COM-175",
+   "COM-181"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-020",
+   "ADM-031",
+   "ADM-079",
+   "ADM-144",
+   "COM-042",
+   "COM-172",
+   "COM-175",
+   "COM-181"
+  ],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/contrast": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-026",
+   "ADM-038",
+   "ADM-126",
+   "COM-121",
+   "COM-164",
+   "COM-204",
+   "COM-204b",
+   "COM-207"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-026",
+   "ADM-038",
+   "COM-121",
+   "COM-164",
+   "COM-207"
+  ],
+  "proposedFailsAlone": true
+ },
+ "playwright-layout-inspector/flexBlowout": {
+  "fixedFindings": 17,
+  "fixedNativeErrors": 17,
+  "fixedPagesWithNativeError": [
+   "COM-126b"
+  ],
+  "casesCaught": [
+   "ADM-020",
+   "ADM-079",
+   "ADM-144",
+   "ADM-146",
+   "COM-042"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-020",
+   "ADM-079",
+   "ADM-144",
+   "ADM-146",
+   "COM-042"
+  ],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/occlusion": {
+  "fixedFindings": 4,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-020",
+   "COM-004",
+   "COM-038"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-020",
+   "COM-004",
+   "COM-038"
+  ],
+  "proposedFailsAlone": true
+ },
+ "playwright-layout-inspector/overflow": {
+  "fixedFindings": 286,
+  "fixedNativeErrors": 266,
+  "fixedPagesWithNativeError": [
+   "ADM-046",
+   "ADM-084"
+  ],
+  "casesCaught": [
+   "ADM-020",
+   "ADM-079",
+   "ADM-084",
+   "ADM-144",
+   "ADM-146",
+   "COM-042",
+   "COM-179"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-020",
+   "ADM-079",
+   "ADM-084",
+   "ADM-144",
+   "COM-042",
+   "COM-179"
+  ],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/readability": {
+  "fixedFindings": 89,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-020",
+   "ADM-079"
+  ],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/scrollTrap": {
+  "fixedFindings": 9,
+  "fixedNativeErrors": 9,
+  "fixedPagesWithNativeError": [
+   "ADM-046b"
+  ],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/stickyOcclusion": {
+  "fixedFindings": 77,
+  "fixedNativeErrors": 77,
+  "fixedPagesWithNativeError": [
+   "ADM-046b"
+  ],
+  "casesCaught": [
+   "COM-038"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-038"
+  ],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/textFlow:crushed-flex-column": {
+  "fixedFindings": 17,
+  "fixedNativeErrors": 17,
+  "fixedPagesWithNativeError": [
+   "COM-126b"
+  ],
+  "casesCaught": [
+   "ADM-016"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-016"
+  ],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/textFlow:mid-word-break": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-029",
+   "COM-109"
+  ],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/textFlow:orphan-wrap": {
+  "fixedFindings": 104,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "playwright-layout-inspector/touchTarget": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-144",
+   "COM-111",
+   "COM-126"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-111",
+   "COM-126"
+  ],
+  "proposedFailsAlone": true
+ },
+ "playwright-layout-inspector/viewportFit": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-046",
+   "ADM-084",
+   "ADM-144",
+   "ADM-146",
+   "COM-179"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-046",
+   "ADM-084",
+   "ADM-144",
+   "ADM-146",
+   "COM-179"
+  ],
+  "proposedFailsAlone": true
+ },
+ "record-rules/clipped-line": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-056",
+   "COM-181"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-056",
+   "COM-181"
+  ],
+  "proposedFailsAlone": true
+ },
+ "record-rules/layout-shift": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-029",
+   "COM-035",
+   "COM-091",
+   "COM-114",
+   "COM-115",
+   "COM-129",
+   "COM-139",
+   "COM-141",
+   "COM-206"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-029",
+   "COM-091",
+   "COM-114",
+   "COM-115",
+   "COM-129",
+   "COM-139",
+   "COM-141",
+   "COM-206"
+  ],
+  "proposedFailsAlone": true
+ },
+ "record-rules/not-settled": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-036"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-036"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/content-overflow": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-020",
+   "ADM-079",
+   "COM-042"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-020",
+   "ADM-079",
+   "COM-042"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/contrast": {
+  "fixedFindings": 34,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-026",
+   "ADM-038",
+   "ADM-126",
+   "COM-121",
+   "COM-127",
+   "COM-164",
+   "COM-204",
+   "COM-204b",
+   "COM-207"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-026",
+   "ADM-038",
+   "ADM-126",
+   "COM-121",
+   "COM-127",
+   "COM-164",
+   "COM-204",
+   "COM-204b",
+   "COM-207"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/dropdown-arrow": {
+  "fixedFindings": 17,
+  "fixedNativeErrors": 17,
+  "fixedPagesWithNativeError": [
+   "COM-125"
+  ],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "renderlint/element-overlap": {
+  "fixedFindings": 4,
+  "fixedNativeErrors": 4,
+  "fixedPagesWithNativeError": [
+   "COM-164"
+  ],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "renderlint/font-size-min": {
+  "fixedFindings": 72,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "renderlint/invisible-content": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-032"
+  ],
+  "casesCaughtByNativeError": [
+   "COM-032"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/obscured-content": {
+  "fixedFindings": 24,
+  "fixedNativeErrors": 24,
+  "fixedPagesWithNativeError": [
+   "COM-164"
+  ],
+  "casesCaught": [
+   "ADM-031",
+   "COM-181"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-031",
+   "COM-181"
+  ],
+  "proposedFailsAlone": false
+ },
+ "renderlint/placeholder-text": {
+  "fixedFindings": 17,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "renderlint/tap-target": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "COM-126"
+  ],
+  "casesCaughtByNativeError": [],
+  "proposedFailsAlone": false
+ },
+ "renderlint/text-clipped": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-020",
+   "ADM-079",
+   "COM-172",
+   "COM-181"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-020",
+   "ADM-079",
+   "COM-172",
+   "COM-181"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/text-overflow": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-016"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-016"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/text-overlap": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-016",
+   "COM-056b"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-016",
+   "COM-056b"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/unreachable-content": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-046b",
+   "COM-172",
+   "COM-181"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-046b",
+   "COM-172",
+   "COM-181"
+  ],
+  "proposedFailsAlone": true
+ },
+ "renderlint/viewport-overflow": {
+  "fixedFindings": 0,
+  "fixedNativeErrors": 0,
+  "fixedPagesWithNativeError": [],
+  "casesCaught": [
+   "ADM-046",
+   "ADM-084",
+   "ADM-144",
+   "ADM-146",
+   "COM-179"
+  ],
+  "casesCaughtByNativeError": [
+   "ADM-046",
+   "ADM-084",
+   "ADM-144",
+   "ADM-146",
+   "COM-179"
+  ],
+  "proposedFailsAlone": true
+ }
+}

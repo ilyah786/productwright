@@ -1,0 +1,24 @@
+{
+  "id": "COM-126",
+  "group": "a11y",
+  "measure": "target-size",
+  "title": "A stacked list of six text links, each one 18 px line with no padding, gives touch targets 18 px high, well under 44 px",
+  "viewport": {
+    "width": 412,
+    "height": 915
+  },
+  "theme": "light",
+  "state": "A community-orchestra page scrolled to nothing in particular; the \"For players\" link list is on screen.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const anchors = [...document.querySelectorAll('[data-fault] a')].map((a) => ({ text: a.textContent.trim(), h: Math.round(a.getBoundingClientRect().height) }));\n    const short = anchors.filter((l) => l.h < 44);\n    return { present: short.length > 0, value: { anchors: anchors.length, under44: short.length, heights: [...new Set(anchors.map((l) => l.h))] } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] a"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

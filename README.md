@@ -6,7 +6,7 @@ It opens each screen the change touches at several widths, text sizes and themes
 
 No model is needed for a verdict. A screen that could not be checked is a failure, not a pass.
 
-Version 0. Web only. Not on npm. Runs on a real open-source app are in [`evidence/runs/`](evidence/runs/README.md), with their limits. The failure study, the test set and the scores are not in this repository yet.
+Version 0. Web only. Not on npm. The failure study, the test set, the results on it and runs on a real open-source app are in [`evidence/`](evidence/README.md), with their limits.
 
 ## Install
 
@@ -148,7 +148,7 @@ In a plain run only a rule that is clean on the fixed pages of the test set and 
 | `schemas/`, `samples/` | The formats |
 | `test/` | Tests, with their fixture pages |
 | `demo/actual-budget/` | Setup step and driver for the runs on Actual Budget |
-| `evidence/runs/` | The runs on Actual Budget |
+| `evidence/` | The failure study, totals of the failure log, the test set, the results on it, and the runs on Actual Budget |
 
 ## Tests
 
@@ -158,4 +158,4 @@ scripts/sandboxed.sh npm test
 
 ## Licence
 
-Code: MIT, see [`LICENSE`](LICENSE). Evidence (`evidence/`): CC BY 4.0, see [`evidence/LICENSE`](evidence/LICENSE). Copyright (c) 2026 Haider ilyas.
+Code: MIT, see [`LICENSE`](LICENSE). Evidence (`evidence/`): CC BY 4.0, except the programs of the test set, which are MIT; see [`evidence/LICENSE`](evidence/LICENSE). Copyright (c) 2026 Haider ilyas.

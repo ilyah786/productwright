@@ -1,0 +1,24 @@
+{
+  "id": "ADM-079",
+  "group": "width",
+  "measure": "offscreen-control",
+  "title": "Eight section tabs in one clipped row on a 412 px phone: the last four tabs are past the right edge and nothing scrolls to them",
+  "viewport": {
+    "width": 412,
+    "height": 915
+  },
+  "theme": "dark",
+  "state": "A choir organiser's page with the first tab, \"Overview\", selected.",
+  "probe": "async () => {\nfunction contentBox(el) {\n  // The box inside padding and border, where text and children go.\n  const r = el.getBoundingClientRect(), cs = getComputedStyle(el), n = (p) => parseFloat(cs[p]) || 0;\n  const left = r.left + n('borderLeftWidth') + n('paddingLeft'), right = r.right - n('borderRightWidth') - n('paddingRight');\n  const top = r.top + n('borderTopWidth') + n('paddingTop'), bottom = r.bottom - n('borderBottomWidth') - n('paddingBottom');\n  return { left, right, top, bottom, width: right - left, height: bottom - top };\n}\nfunction isFixed(el) {\n  for (let n = el; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return n;\n  return null;\n}\n\n// Whether some scrolling box (or the page itself) can bring an element into view along an axis.\nfunction offscreen(el) {\n  const r = el.getBoundingClientRect(); const out = [];\n  if (r.right > innerWidth + 1) out.push('right'); if (r.left < -1) out.push('left');\n  if (r.bottom > innerHeight + 1) out.push('bottom'); if (r.top < -1) out.push('top');\n  return out;\n}\n\n// An off-screen side that no scrolling can bring into view.\nfunction scroller(el, axis) {\n  const fixedRoot = isFixed(el);\n  for (let n = el.parentElement; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {\n    const cs = getComputedStyle(n); const o = axis === 'x' ? cs.overflowX : cs.overflowY;\n    const can = axis === 'x' ? n.scrollWidth > n.clientWidth + 1 : n.scrollHeight > n.clientHeight + 1;\n    if (can && (o === 'auto' || o === 'scroll')) return n;\n    if (n === fixedRoot) return null;\n  }\n  if (fixedRoot) return null;\n  const se = document.scrollingElement; const blocked = (s) => s === 'hidden' || s === 'clip';\n  const h = getComputedStyle(document.documentElement), b = getComputedStyle(document.body);\n  const o = axis === 'x' ? [h.overflowX, b.overflowX] : [h.overflowY, b.overflowY];\n  const can = axis === 'x' ? se.scrollWidth > innerWidth + 1 : se.scrollHeight > innerHeight + 1;\n  return can && !blocked(o[0]) && !blocked(o[1]) ? se : null;\n}\nfunction unreachable(el) {\n  return offscreen(el).filter((side) => !scroller(el, side === 'left' || side === 'right' ? 'x' : 'y'));\n}\n\n// What is on top at the centre of an element, when it is not the element itself or inside it.\nreturn await (async () => {\n    const tabs = [...document.querySelectorAll('[data-fault] [role=tab]')];\n    const lost = tabs.filter((t) => unreachable(t).length).map((t) => t.textContent.trim());\n    const list = document.querySelector('[data-fault]');\n    const beyond = Math.round(getComputedStyle(list).flexWrap === 'wrap' ? Math.max(...tabs.map((t) => t.getBoundingClientRect().width)) - contentBox(list).width : Math.max(...tabs.map((t) => t.getBoundingClientRect().right)) - list.getBoundingClientRect().right);\n    return { present: lost.length > 0, value: { beyondLimitPx: beyond, tabs: tabs.length, unreachableTabs: lost } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] [role=tab]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

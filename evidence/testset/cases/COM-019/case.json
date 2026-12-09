@@ -1,0 +1,20 @@
+{
+  "id": "COM-019",
+  "group": "blank",
+  "measure": "never-idle",
+  "title": "A catalogue page for book number 48213, which does not exist, unmounts and remounts itself every 250 ms behind a loading spinner and never settles",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "theme": "light",
+  "state": "A library catalogue record page opened for a record number that is not in the catalogue, measured from about one second after load.",
+  "probe": "async () => {\nasync function activity(ms) {\n  const w = window, st = w.setTimeout, si = w.setInterval, raf = w.requestAnimationFrame;\n  let timers = 0, frames = 0, mutations = 0;\n  w.setTimeout = function () { timers++; return st.apply(w, arguments); };\n  w.setInterval = function () { timers++; return si.apply(w, arguments); };\n  w.requestAnimationFrame = function () { frames++; return raf.apply(w, arguments); };\n  const mo = new MutationObserver((l) => { mutations += l.length; });\n  mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });\n  await new Promise((r) => st.call(w, r, ms));\n  mo.disconnect(); w.setTimeout = st; w.setInterval = si; w.requestAnimationFrame = raf;\n  return { timers, frames, mutations };\n}\n\n// A simplified accessible name: aria-labelledby, aria-label, then visible or visually hidden text and alt text.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    await sleep(900);\n    const a = await activity(1500);\n    const spinner = document.querySelector('[data-fault] [role=status]');\n    return { present: a.mutations > 2 && a.timers > 2, value: { ...a, windowMs: 1500, spinnerShown: !!spinner } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

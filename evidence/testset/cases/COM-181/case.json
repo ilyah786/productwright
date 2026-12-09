@@ -1,0 +1,21 @@
+{
+  "id": "COM-181",
+  "group": "width",
+  "measure": "text-clipped",
+  "title": "A questions card fixed at 300 px clips its answers: the last two answers sit behind its own absolutely placed footer and the long kiln answer is cut off mid-sentence",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "theme": "light",
+  "state": "A pottery-studio page, fully drawn, with the questions card in the right column.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const card = document.querySelector('[data-fault]');\n    const foot = card.querySelector('.card-foot').getBoundingClientRect(), c = card.getBoundingClientRect();\n    const hidden = [...card.querySelectorAll('dt, dd')].filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > Math.min(foot.top, c.bottom) + 1; }).map((el) => el.textContent.trim().slice(0, 30));\n    const beyond = Math.round(Math.max(...[...card.querySelectorAll('dt, dd')].map((el) => el.getBoundingClientRect().bottom - Math.min(foot.top, c.bottom))));\n    return { present: hidden.length > 0, value: { beyondLimitPx: beyond, cardHeight: Math.round(c.height), footerTop: Math.round(foot.top - c.top), hiddenOrCut: hidden } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] dd"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

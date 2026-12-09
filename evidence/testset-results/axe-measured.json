@@ -1,0 +1,1094 @@
+{
+ "checker": "axe-core",
+ "version": "4.13.0",
+ "cases": {
+  "ADM-016": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-020": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-026": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "ADM-029": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-031": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-038": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "aria-allowed-role",
+     "color-contrast",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "aria-allowed-role",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "ADM-046": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "predictedOnBug": []
+  },
+  "ADM-046b": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "predictedOnBug": []
+  },
+  "ADM-079": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-084": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "predictedOnBug": []
+  },
+  "ADM-089": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-126": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "ADM-126b": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-main-is-top-level",
+     "landmark-no-duplicate-main"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "landmark-main-is-top-level",
+    "landmark-no-duplicate-main"
+   ]
+  },
+  "ADM-144": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "ADM-146": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-004": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-019": {
+   "group": "blank",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-029": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-032": {
+   "group": "blank",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-035": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-036": {
+   "group": "blank",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "heading-order"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-038": {
+   "group": "blank",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-042": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-050": {
+   "group": "blank",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-051": {
+   "group": "blank",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "page-has-heading-one"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "page-has-heading-one"
+   ]
+  },
+  "COM-056": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-056b": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-091": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-109": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-111": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-114": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-115": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-121": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "COM-124": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-125": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-126": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-126b": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "link-name",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "link-name"
+   ]
+  },
+  "COM-127": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "COM-129": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-139": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-141": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-144": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "aria-prohibited-attr",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "aria-prohibited-attr"
+   ]
+  },
+  "COM-164": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "aria-valid-attr-value"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "aria-valid-attr-value"
+    ]
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "COM-172": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-175": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-179": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-181": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-200": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "aria-prohibited-attr"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-204": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "COM-204b": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": [
+     "color-contrast"
+    ]
+   },
+   "predictedOnBug": []
+  },
+  "COM-206": {
+   "group": "shift",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "COM-207": {
+   "group": "a11y",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": [
+    "color-contrast"
+   ]
+  },
+  "COM-217": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  },
+  "RUN-067": {
+   "group": "width",
+   "bug": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "fixed": {
+    "measured": true,
+    "violations": [
+     "landmark-one-main",
+     "region"
+    ],
+    "incomplete": []
+   },
+   "predictedOnBug": []
+  }
+ },
+ "summary": {
+  "cases": 54,
+  "withPrediction": 54,
+  "compared": 54,
+  "agree": 10,
+  "differ": 44,
+  "differOnlyByRulesAlsoOnFixed": 44,
+  "notMeasured": 0
+ }
+}

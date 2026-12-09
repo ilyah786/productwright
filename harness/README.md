@@ -15,7 +15,7 @@ A checker catches a case when it reports a finding on `bug.html` that it does no
 fault in the case's fault line. A finding on the right page for the wrong reason is not a catch.
 
 The scripts do the first half only. `candidates.mjs` lists the candidates: findings on `bug.html` with
-no finding of the same rule and the same target on `fixed.html`. The second half is a person's
+no finding of the same rule and the same target on `fixed.html`. The second half is a reviewer's
 judgement, written into a judgement file. `tables.mjs` counts catches from that file and refuses to
 run while any candidate is unjudged.
 

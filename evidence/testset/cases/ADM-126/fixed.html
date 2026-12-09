@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts · Ironbridge Tool Hire</title>
+<style>
+  :root { color-scheme: dark; --danger: #ff9a9a; }
+  html { background: #121418; color: #e3e6ec; font: 15px/1.5 system-ui, sans-serif; }
+  body { margin: 0; padding: 24px 40px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  .overdue { color: var(--danger); font-weight: 600; }
+  .panel { background: #2b2f36; border-radius: 10px; padding: 16px 20px; max-width: 560px; margin-top: 20px; }
+  .panel h2 { font-size: 17px; margin: 0 0 8px; }
+  .panel dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0; }
+  .panel dd { margin: 0; text-align: right; }
+</style>
+</head>
+<body>
+<h1>Accounts</h1>
+<p>Riverside Builders have <span class="overdue" data-fault>£412.50 overdue</span> since 2 March.</p>
+<section class="panel" aria-labelledby="sum">
+  <h2 id="sum">This month</h2>
+  <dl>
+    <dt>Invoiced</dt><dd>£6,180.00</dd>
+    <dt>Paid</dt><dd>£5,045.00</dd>
+    <dt>Overdue, under 30 days</dt><dd class="overdue" data-fault>£722.50</dd>
+    <dt>Overdue, over 30 days</dt><dd class="overdue" data-fault>£412.50</dd>
+  </dl>
+</section>
+</body>
+</html>

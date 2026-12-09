@@ -1,0 +1,21 @@
+{
+  "id": "COM-129",
+  "group": "shift",
+  "measure": "layout-shift",
+  "title": "A 260 px sidebar is drawn open, then 500 ms after load the saved \"collapsed\" setting is applied and it slides to 64 px, moving the whole calendar 196 px to the left",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "light",
+  "state": "A hall-bookings calendar from load until the sidebar has finished collapsing; the saved setting is \"collapsed\".",
+  "probe": "async () => {\nasync function layoutShift(waitMs) {\n  await sleep(waitMs);\n  return new Promise((res) => {\n    let total = 0, count = 0;\n    const po = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { total += e.value; count++; } });\n    po.observe({ type: 'layout-shift', buffered: true });\n    setTimeout(() => { po.disconnect(); res({ total: Math.round(total * 1000) / 1000, count }); }, 150);\n  });\n}\n\n// What the page asks for and changes during a window: timers, animation frames, DOM mutations.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    const s = await layoutShift(1500);\n    return { present: s.total >= 0.05, value: { layoutShift: s.total, shifts: s.count, sidebarWidth: Math.round(document.querySelector('[data-fault]').getBoundingClientRect().width) } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "main"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

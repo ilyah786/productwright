@@ -1,0 +1,25 @@
+{
+  "id": "COM-126b",
+  "group": "a11y",
+  "measure": "aria",
+  "title": "While the route file is loading, the download link hides its only text with the hidden attribute and shows an aria-hidden spinner, so the link has no accessible name",
+  "viewport": {
+    "width": 360,
+    "height": 740
+  },
+  "theme": "light",
+  "state": "A trail page while the route file is still being prepared: the download link is in its loading state for the whole measurement.",
+  "probe": "async () => {\nfunction accName(el) {\n  const ids = el.getAttribute('aria-labelledby');\n  if (ids) { const s = ids.split(/\\s+/).map((id) => { const n = document.getElementById(id); return n ? n.textContent : ''; }).join(' ').trim(); if (s) return s; }\n  const al = el.getAttribute('aria-label'); if (al && al.trim()) return al.trim();\n  const walk = (n) => {\n    let s = '';\n    for (const c of n.childNodes) {\n      if (c.nodeType === 3) { s += c.data; continue; }\n      if (c.nodeType !== 1 || c.hidden || c.getAttribute('aria-hidden') === 'true') continue;\n      const cs = getComputedStyle(c); if (cs.display === 'none' || cs.visibility === 'hidden') continue;\n      if (c.tagName === 'IMG') s += c.getAttribute('alt') || '';\n      else if (c.getAttribute('aria-label')) s += ' ' + c.getAttribute('aria-label') + ' ';\n      else s += ' ' + walk(c) + ' ';\n    }\n    return s;\n  };\n  if (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA') {\n    const l = el.labels && el.labels[0]; if (l) return walk(l).replace(/\\s+/g, ' ').trim();\n    return (el.getAttribute('placeholder') || el.getAttribute('title') || '').trim();\n  }\n  return walk(el).replace(/\\s+/g, ' ').trim() || (el.getAttribute('title') || '').trim();\n}\nreturn await (async () => {\n    const anchor = document.querySelector('[data-fault]');\n    const name = accName(anchor);\n    return { present: name === '', value: { accessibleName: name, busy: anchor.getAttribute('aria-busy') } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [
+      "link-name"
+    ],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ADM-144",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "title": "Four filter buttons keep their width on a 390 px phone and the search form beside them shrinks to a sliver; its Search button runs past the right edge and is cut off",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "dark",
+  "state": "A record-shop stock page at the top, with no filter chosen.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const form = document.querySelector('[data-fault]');\n    const btn = form.querySelector('button');\n    const f = form.getBoundingClientRect(), b = btn.getBoundingClientRect();\n    return { present: b.right > innerWidth + 1, value: { beyondLimitPx: Math.round(b.right - innerWidth), formWidth: Math.round(f.width), searchButtonRight: Math.round(b.right), viewportWidth: innerWidth } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] button"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

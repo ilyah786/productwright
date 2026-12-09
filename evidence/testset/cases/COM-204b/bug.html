@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your meter · Coldwater Community Energy</title>
+<style>
+  :root { color-scheme: light; --alert: #e5534b; }
+  html { background: #ffffff; color: #22252a; font: 16px/1.5 system-ui, sans-serif; }
+  body { margin: 0; padding: 24px 56px; max-width: 820px; }
+  h1 { font-size: 27px; margin: 0 0 16px; }
+  .alert { position: relative; isolation: isolate; padding: 16px 20px; margin-bottom: 20px; border-radius: 10px; }
+  .alert::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #fdecea; border: 1px solid #f3c1bb; }
+  .alert h2 { font-size: 17px; margin: 0 0 4px; color: var(--alert); }
+  .alert p { margin: 0 0 12px; }
+  .alert button { min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; color: var(--alert); background: transparent; border: 2px solid currentColor; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Your meter</h1>
+<section class="alert" aria-labelledby="missed">
+  <h2 id="missed" data-fault>We did not get your April reading</h2>
+  <p>Without it, your next bill will be estimated from last year's use.</p>
+  <button type="button" data-fault>Send a reading</button>
+</section>
+<p>Last reading: 14 832 kWh on 2 March.</p>
+</body>
+</html>

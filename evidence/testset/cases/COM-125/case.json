@@ -1,0 +1,23 @@
+{
+  "id": "COM-125",
+  "group": "a11y",
+  "measure": "target-size",
+  "title": "Five kinds of control on one booking form (link, text field, select, button, icon button) are 30 to 40 px high: over the 24 px minimum, under the 44 px house target",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "light",
+  "state": "A library events booking form at the top, with nothing filled in.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const all = [...document.querySelectorAll('[data-fault]')].map((el) => { const r = el.getBoundingClientRect(); return { el: el.tagName.toLowerCase() + (el.type ? ':' + el.type : ''), w: Math.round(r.width), h: Math.round(r.height) }; });\n    const between = all.filter((c) => Math.min(c.w, c.h) < 44 && Math.min(c.w, c.h) >= 24);\n    const kinds = new Set(between.map((c) => c.el)).size;\n    return { present: kinds >= 2, value: { kindsUnder44: kinds, controls: all } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

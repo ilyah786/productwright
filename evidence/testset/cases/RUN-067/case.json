@@ -1,0 +1,23 @@
+{
+  "id": "RUN-067",
+  "group": "width",
+  "measure": "none-generic",
+  "title": "A centred finishing time sits about 16 px right of the screen's centre on a 390 px phone, because its column has a 40 px margin on the left and only 8 px on the right",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "dark",
+  "state": "A running-group results page at the top, fully drawn.",
+  "probe": "async () => {\nfunction textRects(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) { if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const x of r.getClientRects()) if (x.width > 0 && x.height > 0) out.push(x); }\n  return out;\n}\nreturn await (async () => {\n    const out = [...document.querySelectorAll('[data-fault]')].map((el) => {\n      const rs = textRects(el); const left = Math.min(...rs.map((r) => r.left)), right = Math.max(...rs.map((r) => r.right));\n      return { text: el.textContent.trim().slice(0, 24), offsetFromScreenCentre: Math.round(((left + right) / 2 - innerWidth / 2) * 10) / 10 };\n    });\n    return { present: out.some((o) => Math.abs(o.offsetFromScreenCentre) > 4), value: { items: out } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

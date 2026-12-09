@@ -1,0 +1,24 @@
+{
+  "id": "COM-042",
+  "group": "width",
+  "measure": "offscreen-control",
+  "title": "A sixth 64 px button in a fixed bottom toolbar makes the row 440 px wide on a 360 px phone, so \"Save\" sits past the right edge where nothing can scroll to it",
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "theme": "dark",
+  "state": "A field-notes editor with one note open and the toolbar fixed to the bottom of the screen.",
+  "probe": "async () => {\nfunction box(el) {\n  const r = el.getBoundingClientRect();\n  return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) };\n}\n\n// Any CSS colour to [r, g, b, a] (0-255, alpha 0-1), through a 1x1 canvas.\nfunction contentBox(el) {\n  // The box inside padding and border, where text and children go.\n  const r = el.getBoundingClientRect(), cs = getComputedStyle(el), n = (p) => parseFloat(cs[p]) || 0;\n  const left = r.left + n('borderLeftWidth') + n('paddingLeft'), right = r.right - n('borderRightWidth') - n('paddingRight');\n  const top = r.top + n('borderTopWidth') + n('paddingTop'), bottom = r.bottom - n('borderBottomWidth') - n('paddingBottom');\n  return { left, right, top, bottom, width: right - left, height: bottom - top };\n}\nfunction isFixed(el) {\n  for (let n = el; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return n;\n  return null;\n}\n\n// Whether some scrolling box (or the page itself) can bring an element into view along an axis.\nfunction offscreen(el) {\n  const r = el.getBoundingClientRect(); const out = [];\n  if (r.right > innerWidth + 1) out.push('right'); if (r.left < -1) out.push('left');\n  if (r.bottom > innerHeight + 1) out.push('bottom'); if (r.top < -1) out.push('top');\n  return out;\n}\n\n// An off-screen side that no scrolling can bring into view.\nfunction scroller(el, axis) {\n  const fixedRoot = isFixed(el);\n  for (let n = el.parentElement; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {\n    const cs = getComputedStyle(n); const o = axis === 'x' ? cs.overflowX : cs.overflowY;\n    const can = axis === 'x' ? n.scrollWidth > n.clientWidth + 1 : n.scrollHeight > n.clientHeight + 1;\n    if (can && (o === 'auto' || o === 'scroll')) return n;\n    if (n === fixedRoot) return null;\n  }\n  if (fixedRoot) return null;\n  const se = document.scrollingElement; const blocked = (s) => s === 'hidden' || s === 'clip';\n  const h = getComputedStyle(document.documentElement), b = getComputedStyle(document.body);\n  const o = axis === 'x' ? [h.overflowX, b.overflowX] : [h.overflowY, b.overflowY];\n  const can = axis === 'x' ? se.scrollWidth > innerWidth + 1 : se.scrollHeight > innerHeight + 1;\n  return can && !blocked(o[0]) && !blocked(o[1]) ? se : null;\n}\nfunction textWidth(el, s) {\n  // Width of the string s in el's font, as the browser would draw it on one line.\n  const cs = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');\n  ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;\n  return ctx.measureText(s).width + (parseFloat(cs.letterSpacing) || 0) * s.length;\n}\nfunction unreachable(el) {\n  return offscreen(el).filter((side) => !scroller(el, side === 'left' || side === 'right' ? 'x' : 'y'));\n}\n\n// What is on top at the centre of an element, when it is not the element itself or inside it.\nfunction widestWord(el) {\n  return Math.max(0, ...el.textContent.trim().split(/\\s+/).map((w) => textWidth(el, w)));\n}\nreturn await (async () => {\n    const bar = document.querySelector('[data-fault]');\n    const last = bar.querySelector('button:last-child');\n    const u = unreachable(last);\n    // Buttons of a set width push the row past the edge; buttons that share the row cannot, and then the limit is\n    // the widest label against the inside of its button.\n    const buttons = [...bar.querySelectorAll('button')];\n    const beyond = Math.round(getComputedStyle(last).flexShrink === '0' ? last.getBoundingClientRect().right - innerWidth : Math.max(...buttons.map((b) => widestWord(b) - contentBox(b).width)));\n    return { present: u.length > 0, value: { beyondLimitPx: beyond, lastButton: last.textContent.trim(), box: box(last), viewportWidth: innerWidth, unreachableSides: u } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] button:last-child"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

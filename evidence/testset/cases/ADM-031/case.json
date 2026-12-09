@@ -1,0 +1,25 @@
+{
+  "id": "ADM-031",
+  "group": "width",
+  "measure": "overlap",
+  "title": "Plot tiles are placed absolutely on a plan fixed at 220 px high; the third row of tiles hangs below it and covers the heading and text of the next section",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "theme": "dark",
+  "state": "A community-garden admin page showing the plot plan and, under it, the waiting-list section.",
+  "probe": "async () => {\nfunction textRects(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) { if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const x of r.getClientRects()) if (x.width > 0 && x.height > 0) out.push(x); }\n  return out;\n}\nreturn await (async () => {\n    const plan = document.querySelector('[data-fault]');\n    const tiles = [...plan.querySelectorAll('.tile')];\n    const covered = [];\n    for (const el of document.querySelectorAll('.waiting h2, .waiting p')) {\n      for (const r of textRects(el)) {\n        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);\n        if (hit && tiles.some((t) => t === hit || t.contains(hit))) { covered.push(el.tagName.toLowerCase() + ': ' + el.textContent.trim().slice(0, 30)); break; }\n      }\n    }\n    const pb = plan.getBoundingClientRect();\n    const below = tiles.filter((t) => t.getBoundingClientRect().bottom > pb.bottom + 1).length;\n    const textTop = Math.min(...[...document.querySelectorAll('.waiting h2, .waiting p')].flatMap((el) => textRects(el).map((r) => r.top)));\n    const beyond = Math.round(Math.max(...tiles.map((t) => t.getBoundingClientRect().bottom)) - textTop);\n    return { present: covered.length > 0, value: { beyondLimitPx: beyond, planHeight: Math.round(pb.height), tilesBelowPlan: below, coveredText: covered } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      ".waiting h2",
+      ".waiting p"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

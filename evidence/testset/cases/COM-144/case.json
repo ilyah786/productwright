@@ -1,0 +1,25 @@
+{
+  "id": "COM-144",
+  "group": "a11y",
+  "measure": "aria",
+  "title": "The small paw and campfire marks on campsite pitch cards are spans with aria-label and no role, so the label is not allowed and is not reliably announced",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "theme": "light",
+  "state": "A campsite pitch list, fully drawn; three cards carry marks.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const marks = [...document.querySelectorAll('[data-fault]')].map((el) => ({ tag: el.tagName.toLowerCase(), role: el.getAttribute('role'), label: el.getAttribute('aria-label') }));\n    const bad = marks.filter((m) => m.label && !m.role && ['span', 'div', 'i', 'b'].includes(m.tag));\n    return { present: bad.length > 0, value: { marks: marks.length, labelledWithoutRole: bad.length, example: marks[0] } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [
+      "aria-prohibited-attr"
+    ],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

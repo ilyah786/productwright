@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop K, Mill Road · Valley Buses</title>
+<style>
+  :root { color-scheme: dark; }
+  html { background: #111316; color: #e8eaee; font: 16px/1.5 system-ui, sans-serif; }
+  body { margin: 0; padding: 16px; }
+  .panel { height: 232px; overflow: hidden; display: flex; flex-direction: column; background: #1b1e23; border: 1px solid #353a43; border-radius: 12px; }
+  .stop { flex: none; padding: 14px 16px; border-bottom: 1px solid #353a43; }
+  .stop h1 { font-size: 22px; margin: 0 0 4px; }
+  .stop p { margin: 0 0 6px; }
+  .band { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .band ul { list-style: none; margin: 0; padding: 8px 16px; }
+  .band li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2a2e35; }
+  .after { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="stop">
+    <h1>Stop K, Mill Road</h1>
+    <p>Towards the town centre and the station.</p>
+    <p>Diversion until Friday: buses leave from the temporary stop outside the library, about 100 metres north, while the road is resurfaced.</p>
+    <p>Route 4 does not stop here after 19:00.</p>
+  </div>
+  <div class="band" data-fault>
+    <ul>
+      <li><span>4 · Station</span><span>3 min</span></li>
+      <li><span>12 · Hospital</span><span>9 min</span></li>
+      <li><span>4 · Station</span><span>18 min</span></li>
+    </ul>
+  </div>
+</div>
+<p class="after">Times are live from the bus trackers and may change.</p>
+</body>
+</html>

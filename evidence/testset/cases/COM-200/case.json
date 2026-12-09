@@ -1,0 +1,23 @@
+{
+  "id": "COM-200",
+  "group": "a11y",
+  "measure": "aria",
+  "title": "A month grid of day cells is marked role=\"presentation\" and also given aria-label=\"May\": the role removes the element's meaning, so the label has nothing to name",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "light",
+  "state": "A swimming-lessons calendar showing May, fully drawn.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const el = document.querySelector('[data-fault]');\n    const role = (el.getAttribute('role') || '').trim();\n    const label = el.getAttribute('aria-label');\n    return { present: (role === 'presentation' || role === 'none') && !!label, value: { role, ariaLabel: label, cells: el.children.length } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

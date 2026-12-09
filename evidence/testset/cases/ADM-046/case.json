@@ -1,0 +1,23 @@
+{
+  "id": "ADM-046",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "title": "A six-column tide table about 600 px wide sits in no scrolling box, so the whole 390 px page scrolls sideways",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "dark",
+  "state": "A sailing-club tide page at the top, fully drawn.",
+  "probe": "async () => {\nfunction pageRight() {\n  // Rightmost edge of the page's content (text, and elements with no element inside them) that is not inside a box\n  // that clips or scrolls it. Containers are left out: a bar or block that spans the width only follows the screen.\n  let right = 0;\n  const clipped = (el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true; return false; };\n  for (const el of document.body.querySelectorAll('*')) {\n    if (['SCRIPT', 'STYLE'].includes(el.tagName) || el.closest('svg') && el.tagName !== 'svg' || !el.checkVisibility() || clipped(el)) continue;\n    if (!el.children.length || el.tagName === 'svg') right = Math.max(right, el.getBoundingClientRect().right);\n    for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); for (const x of r.getClientRects()) right = Math.max(right, x.right); }\n  }\n  return right;\n}\nreturn await (async () => {\n    const se = document.scrollingElement;\n    const t = document.querySelector('[data-fault]').getBoundingClientRect();\n    return { present: se.scrollWidth > innerWidth + 1, value: { beyondLimitPx: Math.round(pageRight() - innerWidth), pageScrollWidth: se.scrollWidth, viewportWidth: innerWidth, tableRight: Math.round(t.right) } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

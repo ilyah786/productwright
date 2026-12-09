@@ -1,0 +1,22 @@
+{
+  "id": "COM-111",
+  "group": "a11y",
+  "measure": "target-size",
+  "title": "The \"Sign in\" text link in a phone top bar is only 16 px tall (14 px text on a 16 px line, no padding), far under a 44 px touch target",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "light",
+  "state": "A repair-café page at the top, signed out.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const r = document.querySelector('[data-fault]').getBoundingClientRect();\n    return { present: r.height < 44 || r.width < 44, value: { width: Math.round(r.width), height: Math.round(r.height) } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "region"
+    ]
+  }
+}

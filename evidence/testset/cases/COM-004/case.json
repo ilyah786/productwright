@@ -1,0 +1,24 @@
+{
+  "id": "COM-004",
+  "group": "width",
+  "measure": "overlap",
+  "title": "A \"tap to see more\" hint fades to opacity 0 after load but keeps taking pointer events, so it still sits over the \"Change order\" and \"Delivery times\" anchors",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "theme": "dark",
+  "state": "A bakery order page about one second after load, when the hint has finished fading out.",
+  "probe": "async () => {\nfunction coveredBy(el) {\n  const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);\n  return t && t !== el && !el.contains(t) ? t : null;\n}\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    await sleep(900);\n    const layer = document.querySelector('[data-fault]');\n    const anchors = [...document.querySelectorAll('.foot-go')];\n    const covered = anchors.filter((a) => { const t = coveredBy(a); return t && (t === layer || layer.contains(t)); }).map((a) => a.textContent.trim());\n    const cs = getComputedStyle(layer);\n    return { present: covered.length > 0, value: { layerOpacity: cs.opacity, pointerEvents: cs.pointerEvents, layerVisibility: cs.visibility, coveredAnchors: covered } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      ".foot-go"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

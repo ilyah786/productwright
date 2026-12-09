@@ -30,4 +30,6 @@ ViewLint (AGPL-3.0-only) has a rule that uses the same browser call, and the two
 
 ## Not installed by this tool
 
+The test set under `evidence/testset/` installs nothing. Its check script loads Playwright (Apache-2.0) from the folder given in `PLAYWRIGHT_FROM`, or else from the test set's own folder.
+
 The checkers that were only test subjects are not installed by this tool, and none of their code is copied here. The scripts under `harness/` install them into a folder named when they are run, and call them; `harness/README.md` lists the version and licence of each. Their licences: ViewLint (AGPL-3.0-only), rlint (MIT), renderlint (MIT), HTML_CodeSniffer (BSD-3-Clause), IBM Equal Access (Apache-2.0), Siteimprove Alfa (MIT), QualWeb (ISC), Viewport Sentinel (Apache-2.0), Playwright Layout Inspector (MIT), layout-inspector-mcp (MIT), ViewProbe (MIT), responsive-audit (MIT); and Lighthouse (Apache-2.0). No code of ViewLint or of any other GPL or AGPL project is in this repository.

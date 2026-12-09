@@ -1,0 +1,24 @@
+{
+  "id": "COM-056b",
+  "group": "width",
+  "measure": "overlap",
+  "title": "Reply and view counts at the foot of a thread card sit in a 160 px box that does not wrap; long counts run on over the \"Read thread\" target beside them",
+  "viewport": {
+    "width": 412,
+    "height": 900
+  },
+  "theme": "light",
+  "state": "A local-history forum list at the top, fully drawn; the second thread has six- and seven-figure counts.",
+  "probe": "async () => {\nfunction overlapArea(a, b) {\n  const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);\n  return w > 0 && h > 0 ? Math.round(w * h) : 0;\n}\nfunction textRects(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) { if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const x of r.getClientRects()) if (x.width > 0 && x.height > 0) out.push(x); }\n  return out;\n}\nreturn await (async () => {\n    const out = [];\n    for (const counts of document.querySelectorAll('[data-fault]')) {\n      const target = counts.nextElementSibling.getBoundingClientRect();\n      const over = textRects(counts).reduce((s, r) => s + overlapArea(r, target), 0);\n      const rs = textRects(counts), right = Math.max(...rs.map((r) => r.right)), top = Math.min(...rs.map((r) => r.top)), bottom = Math.max(...rs.map((r) => r.bottom));\n      out.push({ counts: counts.textContent.trim(), overlapPx2: over, beyond: Math.round(Math.min(right - target.left, Math.min(bottom, target.bottom) - Math.max(top, target.top))) });\n    }\n    return { present: out.some((o) => o.overlapPx2 > 0), value: { beyondLimitPx: Math.max(...out.map((o) => o.beyond)), feet: out } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] + a"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

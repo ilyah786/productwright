@@ -1,0 +1,21 @@
+{
+  "id": "ADM-016",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "title": "A 32 px round badge prints the word \"Unconfirmed\" instead of initials; the word runs out of the circle and over the reader's name beside it",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "theme": "dark",
+  "state": "A library desk-booking list, fully drawn; the third row is a reader whose card is not yet checked.",
+  "probe": "async () => {\nfunction overlapArea(a, b) {\n  const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);\n  return w > 0 && h > 0 ? Math.round(w * h) : 0;\n}\nfunction textRects(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) { if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const x of r.getClientRects()) if (x.width > 0 && x.height > 0) out.push(x); }\n  return out;\n}\nreturn await (async () => {\n    const holder = document.querySelector('[data-fault]');\n    const name = holder.nextElementSibling;\n    const hb = holder.getBoundingClientRect();\n    const rs = textRects(holder);\n    const left = Math.min(...rs.map((r) => r.left)), right = Math.max(...rs.map((r) => r.right));\n    const spill = Math.round(Math.max(right - hb.right, hb.left - left, 0));\n    const onName = rs.reduce((s, r) => s + overlapArea(r, name.getBoundingClientRect()), 0);\n    const beyond = Math.round(Math.min(Math.max(right - hb.right, hb.left - left), right - name.getBoundingClientRect().left));\n    return { present: spill > 1 && onName > 0, value: { beyondLimitPx: beyond, holderWidth: Math.round(hb.width), textWidth: Math.round(right - left), spillPx: spill, overlapOnNamePx2: onName } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] + .who"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

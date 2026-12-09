@@ -1,0 +1,21 @@
+{
+  "id": "ADM-020",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "title": "A job preview in a 340 px grid column holds a 480 px card centred in it: the card's left edge is cut off and its fourth button sits past the column's right edge",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "dark",
+  "state": "A bike-workshop job board with the first job selected, so the preview column on the right is filled.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const pane = document.querySelector('[data-fault]');\n    const card = pane.querySelector('.card');\n    const last = card.querySelector('.actions button:last-child');\n    const p = pane.getBoundingClientRect(), c = card.getBoundingClientRect(), b = last.getBoundingClientRect();\n    const cutLeft = Math.round(p.left - c.left), pastRight = Math.round(b.right - p.right);\n    const beyond = Math.min(Math.round(p.left - card.querySelector('h2').getBoundingClientRect().left), pastRight);\n    return { present: cutLeft > 1 && pastRight > 1, value: { beyondLimitPx: beyond, paneWidth: Math.round(p.width), contentWidth: Math.round(c.width), cutLeftPx: cutLeft, lastButtonPastRightPx: pastRight } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] .actions button:last-child"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

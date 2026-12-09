@@ -1,0 +1,24 @@
+{
+  "id": "COM-206",
+  "group": "shift",
+  "measure": "layout-shift",
+  "title": "A concert page's top block, drawn as a narrow centred box, widens, re-centres and gains a four-line blurb when the event details arrive 600 ms after load, pushing the \"Book seats\" button and everything below it down",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "light",
+  "state": "A brass-band concert listing from load until the event details have arrived.",
+  "probe": "async () => {\nfunction contentBox(el) {\n  // The box inside padding and border, where text and children go.\n  const r = el.getBoundingClientRect(), cs = getComputedStyle(el), n = (p) => parseFloat(cs[p]) || 0;\n  const left = r.left + n('borderLeftWidth') + n('paddingLeft'), right = r.right - n('borderRightWidth') - n('paddingRight');\n  const top = r.top + n('borderTopWidth') + n('paddingTop'), bottom = r.bottom - n('borderBottomWidth') - n('paddingBottom');\n  return { left, right, top, bottom, width: right - left, height: bottom - top };\n}\nasync function layoutShift(waitMs) {\n  await sleep(waitMs);\n  return new Promise((res) => {\n    let total = 0, count = 0;\n    const po = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { total += e.value; count++; } });\n    po.observe({ type: 'layout-shift', buffered: true });\n    setTimeout(() => { po.disconnect(); res({ total: Math.round(total * 1000) / 1000, count }); }, 150);\n  });\n}\n\n// What the page asks for and changes during a window: timers, animation frames, DOM mutations.\nfunction lineCount(el) {\n  return new Set(textRects(el).map((r) => Math.round(r.top))).size;\n}\n\n// Words of an element's text whose letters sit on more than one line.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nfunction textRects(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) { if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const x of r.getClientRects()) if (x.width > 0 && x.height > 0) out.push(x); }\n  return out;\n}\nfunction textWidth(el, s) {\n  // Width of the string s in el's font, as the browser would draw it on one line.\n  const cs = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');\n  ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;\n  return ctx.measureText(s).width + (parseFloat(cs.letterSpacing) || 0) * s.length;\n}\nreturn await (async () => {\n    const s = await layoutShift(1500);\n    const hero = document.querySelector('[data-fault]');\n    const headline = hero.querySelector('h1'), blurb = hero.querySelector('.blurb');\n    // Room left in the fixed page's reserved space (a shift case, so this matters on fixed.html only): blurb lines\n    // against the reserved height, and the headline against the width of its line.\n    const used = lineCount(blurb) * parseFloat(getComputedStyle(blurb).lineHeight);\n    const room = Math.round(Math.min(blurb.clientHeight - used, contentBox(headline).width - textWidth(headline, headline.textContent.trim())));\n    return { present: s.total >= 0.05, value: { reservedRoomPx: room, layoutShift: s.total, shifts: s.count, heroWidth: Math.round(hero.getBoundingClientRect().width), blurbOverflowPx: blurb.scrollHeight - blurb.clientHeight } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] button"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

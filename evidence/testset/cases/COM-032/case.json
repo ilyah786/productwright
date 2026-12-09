@@ -1,0 +1,24 @@
+{
+  "id": "COM-032",
+  "group": "blank",
+  "measure": "blank-page",
+  "title": "Eight tool cards in the two rows below the fold are in the page but stay at opacity 0: the reveal script only fades in cards that were on screen at load, even after scrolling",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "theme": "light",
+  "state": "A tool-library catalogue after load; the probe scrolls to the foot of the page, waits, and reads the cards below the fold.",
+  "probe": "async () => {\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    scrollTo(0, document.scrollingElement.scrollHeight); await sleep(700);\n    const cards = [...document.querySelectorAll('[data-fault] .card')];\n    const invisible = cards.filter((c) => Number(getComputedStyle(c).opacity) === 0).length;\n    scrollTo(0, 0);\n    return { present: cards.length > 0 && invisible === cards.length, value: { cardsBelowFold: cards.length, atOpacityZero: invisible } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] .card"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

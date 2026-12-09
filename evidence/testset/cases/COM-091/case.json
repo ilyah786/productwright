@@ -1,0 +1,23 @@
+{
+  "id": "COM-091",
+  "group": "shift",
+  "measure": "layout-shift",
+  "title": "A floor-plan banner arrives above the first paragraph and a ticket offer between the second and third, about 700 ms after load, and push the gallery guide text down",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "light",
+  "state": "A small museum's gallery guide from load until both late blocks have arrived.",
+  "probe": "async () => {\nasync function layoutShift(waitMs) {\n  await sleep(waitMs);\n  return new Promise((res) => {\n    let total = 0, count = 0;\n    const po = new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { total += e.value; count++; } });\n    po.observe({ type: 'layout-shift', buffered: true });\n    setTimeout(() => { po.disconnect(); res({ total: Math.round(total * 1000) / 1000, count }); }, 150);\n  });\n}\n\n// What the page asks for and changes during a window: timers, animation frames, DOM mutations.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    const s = await layoutShift(1600);\n    const arrived = [...document.querySelectorAll('[data-fault]')].filter((el) => el.children.length).length;\n    return { present: s.total >= 0.05, value: { layoutShift: s.total, shifts: s.count, blocksArrived: arrived } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ADM-029",
+  "group": "width",
+  "measure": "mid-word-break",
+  "title": "Three header buttons on a 360 px phone are allowed to shrink below their text, so all three labels break onto two lines in the middle of a word",
+  "viewport": {
+    "width": 360,
+    "height": 780
+  },
+  "theme": "dark",
+  "state": "A seed-shop page at the top, with the header drawn once and nothing open.",
+  "probe": "async () => {\nfunction contentBox(el) {\n  // The box inside padding and border, where text and children go.\n  const r = el.getBoundingClientRect(), cs = getComputedStyle(el), n = (p) => parseFloat(cs[p]) || 0;\n  const left = r.left + n('borderLeftWidth') + n('paddingLeft'), right = r.right - n('borderRightWidth') - n('paddingRight');\n  const top = r.top + n('borderTopWidth') + n('paddingTop'), bottom = r.bottom - n('borderBottomWidth') - n('paddingBottom');\n  return { left, right, top, bottom, width: right - left, height: bottom - top };\n}\nfunction lineCount(el) {\n  return new Set(textRects(el).map((r) => Math.round(r.top))).size;\n}\n\n// Words of an element's text whose letters sit on more than one line.\nfunction midWordBreaks(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) {\n    const re = /\\S+/g; let m;\n    while ((m = re.exec(t.data))) {\n      const tops = new Set();\n      for (let i = m.index; i < m.index + m[0].length; i++) { const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1); const x = r.getClientRects()[0]; if (x && x.width > 0) tops.add(Math.round(x.top)); }\n      if (tops.size > 1) out.push(m[0]);\n    }\n  }\n  return out;\n}\n\n// Sum of the layout-shift entries the page has recorded, after waiting.\nfunction textRects(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) { if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); for (const x of r.getClientRects()) if (x.width > 0 && x.height > 0) out.push(x); }\n  return out;\n}\nfunction textWidth(el, s) {\n  // Width of the string s in el's font, as the browser would draw it on one line.\n  const cs = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');\n  ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;\n  return ctx.measureText(s).width + (parseFloat(cs.letterSpacing) || 0) * s.length;\n}\nfunction widestWord(el) {\n  return Math.max(0, ...el.textContent.trim().split(/\\s+/).map((w) => textWidth(el, w)));\n}\nreturn await (async () => {\n    const nav = document.querySelector('[data-fault]');\n    const broken = [...nav.querySelectorAll('button')].map((b) => ({ label: b.textContent.trim(), lines: lineCount(b), split: midWordBreaks(b) })).filter((x) => x.split.length);\n    // A label that may wrap breaks when its longest word is wider than the button's inside; a label that may not\n    // wrap is safe until the whole row of buttons is wider than the header.\n    const buttons = [...nav.querySelectorAll('button')];\n    const beyond = Math.round(getComputedStyle(buttons[0]).whiteSpace === 'nowrap' ? nav.getBoundingClientRect().width - contentBox(nav.parentElement).width : Math.max(...buttons.map((b) => widestWord(b) - contentBox(b).width)));\n    return { present: broken.length > 0, value: { beyondLimitPx: beyond, brokenLabels: broken } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] button"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": []
+  }
+}

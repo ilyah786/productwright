@@ -1,0 +1,23 @@
+{
+  "id": "ADM-146",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "title": "A search field sized to calc(100vw - 24px) with content-box sizing adds its padding and border, so it ends about 10 px past the right edge of a 360 px screen",
+  "viewport": {
+    "width": 360,
+    "height": 760
+  },
+  "theme": "dark",
+  "state": "A bird-sightings log at the top, with the filter row wrapped onto two lines.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const f = document.querySelector('[data-fault]').getBoundingClientRect();\n    const past = Math.round(f.right - innerWidth);\n    return { present: past > 0, value: { fieldRight: Math.round(f.right), viewportWidth: innerWidth, pastEdgePx: past, pageScrollWidth: document.scrollingElement.scrollWidth } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "COM-172",
+  "group": "width",
+  "measure": "text-clipped",
+  "title": "A route card is fitted to its content height by script at load; the setter's notes inside it grow 500 ms later and their last lines are cut off by the card's fixed height",
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "theme": "dark",
+  "state": "A climbing-wall route page about one second after load, after the setter's notes have arrived.",
+  "probe": "async () => {\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    await sleep(1000);\n    const card = document.querySelector('[data-fault]');\n    const cut = card.scrollHeight - card.clientHeight;\n    const notes = card.querySelector('.notes').getBoundingClientRect(), c = card.getBoundingClientRect();\n    return { present: getComputedStyle(card).overflowY !== 'visible' && cut > 1, value: { beyondLimitPx: cut, cardHeight: Math.round(c.height), contentHeight: card.scrollHeight, cutPx: cut, notesBottomPastCard: Math.round(notes.bottom - c.bottom) } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] .notes"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

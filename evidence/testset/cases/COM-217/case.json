@@ -1,0 +1,24 @@
+{
+  "id": "COM-217",
+  "group": "width",
+  "measure": "none-generic",
+  "title": "Previous and Next buttons sit above a mural picture that, on a 360 px phone, starts below the bottom of the screen, so pressing Next changes a picture the visitor cannot see",
+  "viewport": {
+    "width": 360,
+    "height": 640
+  },
+  "theme": "light",
+  "state": "A mural-project gallery at the top; the probe presses Next once and looks at the picture.",
+  "probe": "async () => {\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    const pic = document.querySelector('[data-fault]');\n    const next = [...document.querySelectorAll('.controls button')].find((b) => /next/i.test(b.textContent));\n    const before = pic.getAttribute('aria-label');\n    const nb = next.getBoundingClientRect();\n    next.click(); await sleep(100);\n    const changed = pic.getAttribute('aria-label') !== before;\n    const r = pic.getBoundingClientRect();\n    const seen = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height;\n    return { present: changed && nb.bottom <= innerHeight && seen < 0.25, value: { beyondLimitPx: Math.round(Math.min(r.top - (innerHeight - 0.25 * r.height), innerHeight - nb.bottom)), pictureChanged: changed, pictureTop: Math.round(r.top), viewportHeight: innerHeight, shareOfPictureOnScreen: Math.round(seen * 100) / 100 } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      ".controls button"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

@@ -1,6 +1,8 @@
-The run results in this folder are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+Everything in this folder except testset/ is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 Copyright (c) 2026 Haider ilyas
 
-You may share and adapt them for any purpose, provided you give credit, link to the licence and say what you changed.
+You may share and adapt it for any purpose, provided you give credit, link to the licence and say what you changed.
+
+The test set in testset/ states its own licences in testset/README.md: CC BY 4.0 for the pages and case data, MIT for the programs.

@@ -1,0 +1,434 @@
+[
+ {
+  "id": "ADM-016",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "A word printed as text inside a small round icon holder spills over the name beside it"
+ },
+ {
+  "id": "ADM-020",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "A preview pane in a fixed-width grid track holds content wider than the pane: the left edge is cut and the last action button is past the right edge"
+ },
+ {
+  "id": "ADM-026",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A dialog on a light area keeps the white text it inherits from a dark page, so its text is almost invisible"
+ },
+ {
+  "id": "ADM-029",
+  "group": "width",
+  "measure": "mid-word-break",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "Buttons in a phone header squeeze until a label breaks onto two lines"
+ },
+ {
+  "id": "ADM-031",
+  "group": "width",
+  "measure": "overlap",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "Opaque tiles drawn on a fixed canvas cover the section text beneath it"
+ },
+ {
+  "id": "ADM-038",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "A button in a sheet that sits outside the scope where the colour variables are defined: its fill variable is undefined, so a dark label sits on the dark sheet"
+ },
+ {
+  "id": "ADM-046",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A wide table with no scrolling ancestor makes the whole page scroll sideways on a phone"
+ },
+ {
+  "id": "ADM-046b",
+  "group": "width",
+  "measure": "offscreen-control",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A centred fixed dialog is taller than the phone screen: its title and primary button are off-screen and nothing scrolls"
+ },
+ {
+  "id": "ADM-079",
+  "group": "width",
+  "measure": "offscreen-control",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "Many section tabs in one row on a phone: the later tabs are off-screen and cannot be reached"
+ },
+ {
+  "id": "ADM-084",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "Phone layout: a table and summary figures run off the right edge, and the off-canvas navigation has no button to open it"
+ },
+ {
+  "id": "ADM-089",
+  "group": "width",
+  "measure": "none-generic",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "Text squeezed into a min-content grid column: one word per line beside free width"
+ },
+ {
+  "id": "ADM-126",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "A red text colour is just under the contrast limit on the page ground and further under it on a raised grey surface"
+ },
+ {
+  "id": "ADM-126b",
+  "group": "a11y",
+  "measure": "aria",
+  "device": "desktop",
+  "theme": "dark",
+  "fault": "Two main landmarks: a page renders its own main inside the shell's main"
+ },
+ {
+  "id": "ADM-144",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A search form shrinks to a sliver beside the filter buttons on a phone and its button is cut at the screen edge"
+ },
+ {
+  "id": "ADM-146",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A search field in a wrapping filter row ends a few pixels past the right edge of a phone screen"
+ },
+ {
+  "id": "COM-004",
+  "group": "width",
+  "measure": "overlap",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A faded-out layer that still takes pointer events covers two links on a phone"
+ },
+ {
+  "id": "COM-019",
+  "group": "blank",
+  "measure": "never-idle",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A page for a record that does not exist remounts for ever behind a spinner"
+ },
+ {
+  "id": "COM-029",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "phone",
+  "theme": "light",
+  "fault": "A card fetched in the browser is put above a list that was in the first markup and pushes the whole list down"
+ },
+ {
+  "id": "COM-032",
+  "group": "blank",
+  "measure": "blank-page",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "Rows below the fold are in the page but every card in them stays at opacity 0"
+ },
+ {
+  "id": "COM-035",
+  "group": "shift",
+  "measure": "hydration-mismatch",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "The first render in the browser does not match the markup the server sent, so the server's page is thrown away and drawn again"
+ },
+ {
+  "id": "COM-036",
+  "group": "blank",
+  "measure": "never-idle",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "An effect keyed on a function that is new on every render sets state each time, and the page never goes idle"
+ },
+ {
+  "id": "COM-038",
+  "group": "blank",
+  "measure": "blank-page",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A leftover view value in the address makes the layout put a full-screen backdrop over the page"
+ },
+ {
+  "id": "COM-042",
+  "group": "width",
+  "measure": "offscreen-control",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "One control too many pushes a fixed toolbar's last button off a phone screen"
+ },
+ {
+  "id": "COM-050",
+  "group": "blank",
+  "measure": "never-idle",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "An effect on a still page runs for ever: frames and timers keep being requested while nothing on screen changes"
+ },
+ {
+  "id": "COM-051",
+  "group": "blank",
+  "measure": "blank-page",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A detail page has the right title in the browser tab and an empty content area in the page"
+ },
+ {
+  "id": "COM-056",
+  "group": "width",
+  "measure": "text-clipped",
+  "device": "phone",
+  "theme": "light",
+  "fault": "Two-line card titles in a fixed-height clamped box have their descenders cut off"
+ },
+ {
+  "id": "COM-056b",
+  "group": "width",
+  "measure": "overlap",
+  "device": "phone",
+  "theme": "light",
+  "fault": "Counts at the foot of a card run over the link next to them when the numbers are long"
+ },
+ {
+  "id": "COM-091",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "phone",
+  "theme": "light",
+  "fault": "Blocks that arrive late above and between the paragraphs of a text page push the text down"
+ },
+ {
+  "id": "COM-109",
+  "group": "width",
+  "measure": "mid-word-break",
+  "device": "small phone",
+  "theme": "light",
+  "fault": "Tab labels break in the middle of a word on a small phone screen"
+ },
+ {
+  "id": "COM-111",
+  "group": "a11y",
+  "measure": "target-size",
+  "device": "phone",
+  "theme": "light",
+  "fault": "A text link in a phone top bar is too short to tap reliably"
+ },
+ {
+  "id": "COM-114",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A row drawn as placeholders shrinks to an empty message, then grows back when its cards arrive"
+ },
+ {
+  "id": "COM-115",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A block of extra entries appears above a list after the page has been drawn and pushes the list down"
+ },
+ {
+  "id": "COM-121",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "phone",
+  "theme": "light",
+  "fault": "A primary button's label has far too little contrast on its fill in the light theme"
+ },
+ {
+  "id": "COM-124",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "phone",
+  "theme": "light",
+  "fault": "An icon on a filled round button has too little contrast against the fill (non-text contrast)"
+ },
+ {
+  "id": "COM-125",
+  "group": "a11y",
+  "measure": "target-size",
+  "device": "phone",
+  "theme": "light",
+  "fault": "Several kinds of control on one page are under a 44 px touch target, while over the 24 px minimum"
+ },
+ {
+  "id": "COM-126",
+  "group": "a11y",
+  "measure": "target-size",
+  "device": "phone",
+  "theme": "light",
+  "fault": "Text links on a page are well under a 44 px touch target in height"
+ },
+ {
+  "id": "COM-126b",
+  "group": "a11y",
+  "measure": "aria",
+  "device": "phone",
+  "theme": "light",
+  "fault": "A link has no accessible name while its label is hidden during loading"
+ },
+ {
+  "id": "COM-127",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "Secondary and tertiary text made by mixing the text colour with transparency falls under the contrast limit"
+ },
+ {
+  "id": "COM-129",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A sidebar is drawn open and slides shut after load, moving the whole page sideways"
+ },
+ {
+  "id": "COM-139",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A box between two rows is put in place after the rows are drawn and pushes the lower rows down"
+ },
+ {
+  "id": "COM-141",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "Placeholder rows are filled at another height and a side block arrives late, moving the list and the side column"
+ },
+ {
+  "id": "COM-144",
+  "group": "a11y",
+  "measure": "aria",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "aria-label on a span with no role (an icon mark on cards)"
+ },
+ {
+  "id": "COM-164",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A red label in a menu is close to unreadable on the light surface"
+ },
+ {
+  "id": "COM-172",
+  "group": "width",
+  "measure": "text-clipped",
+  "device": "tablet",
+  "theme": "dark",
+  "fault": "A card fitted to its content by script cuts off a block that grows after it was fitted"
+ },
+ {
+  "id": "COM-175",
+  "group": "width",
+  "measure": "none-generic",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "A band that hides its lines by its own height ends up empty when the card above it grows"
+ },
+ {
+  "id": "COM-179",
+  "group": "width",
+  "measure": "offscreen-control",
+  "device": "small phone",
+  "theme": "dark",
+  "fault": "The last button in a one-row header sits past the right edge of a small phone screen"
+ },
+ {
+  "id": "COM-181",
+  "group": "width",
+  "measure": "text-clipped",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "A fixed-height card hides its lower answers behind its own footer and cuts long answers short"
+ },
+ {
+  "id": "COM-200",
+  "group": "a11y",
+  "measure": "aria",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "aria-label on a grid marked role=presentation (a grid of day cells)"
+ },
+ {
+  "id": "COM-204",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "Red heading and button text in a tinted warning section fall under the contrast limit"
+ },
+ {
+  "id": "COM-204b",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "The same low-contrast red text, with a decorative pseudo-element layer between the page ground and the content"
+ },
+ {
+  "id": "COM-206",
+  "group": "shift",
+  "measure": "layout-shift",
+  "device": "phone",
+  "theme": "light",
+  "fault": "A page's top block re-centres, widens and pushes its button down when its data arrives"
+ },
+ {
+  "id": "COM-207",
+  "group": "a11y",
+  "measure": "contrast",
+  "device": "desktop",
+  "theme": "light",
+  "fault": "Links take the page's global link colour, under the contrast limit on white, because a utility class inside a cascade layer loses to a rule outside any layer"
+ },
+ {
+  "id": "COM-217",
+  "group": "width",
+  "measure": "none-generic",
+  "device": "phone",
+  "theme": "light",
+  "fault": "A Next button changes a picture that sits below the buttons, out of sight on a phone"
+ },
+ {
+  "id": "RUN-067",
+  "group": "width",
+  "measure": "none-generic",
+  "device": "phone",
+  "theme": "dark",
+  "fault": "Centred text sits visibly off-centre on a phone because its column is shorter on one side"
+ }
+]

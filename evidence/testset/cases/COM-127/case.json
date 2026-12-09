@@ -1,0 +1,25 @@
+{
+  "id": "COM-127",
+  "group": "a11y",
+  "measure": "contrast",
+  "title": "Gauge-reading notes and reader names are mixed from a dark wine colour with color-mix() at 52% and 41% against transparent, giving about 3.2:1 and 2.4:1 on white",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "light",
+  "state": "A volunteer river-gauge readings page, fully drawn.",
+  "probe": "async () => {\nfunction backdrop(el) {\n  const layers = [];\n  for (let n = el; n && n.nodeType === 1; n = n.parentElement) {\n    if (n !== el) for (const p of ['::after', '::before']) { const ps = getComputedStyle(n, p); if (ps.content !== 'none' && ps.content !== 'normal') layers.push(rgba(ps.backgroundColor)); }\n    layers.push(rgba(getComputedStyle(n).backgroundColor));\n  }\n  let c = [255, 255, 255, 1];\n  for (let i = layers.length - 1; i >= 0; i--) c = over(layers[i], c);\n  return c;\n}\nfunction contrastOf(el, colour) {\n  const bg = backdrop(el); const fg = over(rgba(colour || getComputedStyle(el).color), bg);\n  const hex = (c) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');\n  return { ratio: ratio(fg, bg), fg: hex(fg), bg: hex(bg) };\n}\nfunction lum(c) {\n  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };\n  return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);\n}\nfunction over(top, bot) {\n  const a = top[3] + bot[3] * (1 - top[3]); if (!a) return [0, 0, 0, 0];\n  return [0, 1, 2].map((i) => (top[i] * top[3] + bot[i] * bot[3] * (1 - top[3])) / a).concat(a);\n}\nfunction ratio(a, b) {\n  const x = lum(a), y = lum(b); return Math.round(((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)) * 100) / 100;\n}\n\n// The colour behind an element: its own background and its ancestors' backgrounds, including the\n// ::before / ::after layers of its ancestors, composited over white.\nfunction rgba(s) {\n  if (!rgba.ctx) { const c = document.createElement('canvas'); c.width = 1; c.height = 1; rgba.ctx = c.getContext('2d', { willReadFrequently: true }); }\n  const c = rgba.ctx; c.clearRect(0, 0, 1, 1); c.fillStyle = '#000'; c.fillStyle = s; c.fillRect(0, 0, 1, 1);\n  const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255];\n}\nreturn await (async () => {\n    const measured = [...document.querySelectorAll('[data-fault]')].map((el) => ({ text: el.textContent.trim().slice(0, 30), ...contrastOf(el) }));\n    return { present: measured.some((m) => m.ratio < 4.5), value: { lowest: Math.min(...measured.map((m) => m.ratio)), items: measured.slice(0, 4) } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [
+      "color-contrast"
+    ],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ADM-084",
+  "group": "width",
+  "measure": "horizontal-overflow",
+  "title": "On a 390 px phone four 104 px totals and a wide bookings table run off the right edge, and the only button that opens the slide-in drawer sits in a toolbar that is shown on wide screens alone",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "dark",
+  "state": "A canal-boat hire office's bookings page at the top, with the drawer closed.",
+  "probe": "async () => {\nfunction pageRight() {\n  // Rightmost edge of the page's content (text, and elements with no element inside them) that is not inside a box\n  // that clips or scrolls it. Containers are left out: a bar or block that spans the width only follows the screen.\n  let right = 0;\n  const clipped = (el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true; return false; };\n  for (const el of document.body.querySelectorAll('*')) {\n    if (['SCRIPT', 'STYLE'].includes(el.tagName) || el.closest('svg') && el.tagName !== 'svg' || !el.checkVisibility() || clipped(el)) continue;\n    if (!el.children.length || el.tagName === 'svg') right = Math.max(right, el.getBoundingClientRect().right);\n    for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); for (const x of r.getClientRects()) right = Math.max(right, x.right); }\n  }\n  return right;\n}\nreturn await (async () => {\n    const se = document.scrollingElement;\n    const lastTotal = document.querySelector('.totals > div:last-child').getBoundingClientRect();\n    const table = document.querySelector('table').getBoundingClientRect();\n    const drawer = document.querySelector('[data-fault][id]');\n    const toggle = [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-controls') === drawer.id && b.checkVisibility() && b.getBoundingClientRect().width > 0);\n    const overflow = se.scrollWidth > innerWidth + 1;\n    return { present: overflow || !toggle, value: { beyondLimitPx: Math.round(pageRight() - innerWidth), pageScrollWidth: se.scrollWidth, viewportWidth: innerWidth, lastTotalRight: Math.round(lastTotal.right), tableRight: Math.round(table.right), drawerToggle: !!toggle } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

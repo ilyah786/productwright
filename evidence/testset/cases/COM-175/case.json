@@ -1,0 +1,23 @@
+{
+  "id": "COM-175",
+  "group": "width",
+  "measure": "none-generic",
+  "title": "A departures band shows its lines only in whatever height is left in a 232 px panel; the stop card above it wraps tall on a 390 px phone, the band shrinks to nothing and its departures vanish",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "dark",
+  "state": "A bus-stop page at the top; the stop card carries a long diversion notice, so at this width it is taller than the panel allows for.",
+  "probe": "async () => {\n\nreturn await (async () => {\n    const band = document.querySelector('[data-fault]');\n    const lines = [...band.querySelectorAll('li')];\n    const r = band.getBoundingClientRect();\n    const visible = lines.filter((li) => { const b = li.getBoundingClientRect(); return b.bottom <= r.bottom + 0.5 && b.top >= r.top - 0.5 && b.height > 0; }).length;\n    return { present: lines.length > 0 && visible === 0, value: { beyondLimitPx: lines.length ? Math.round(lines[0].getBoundingClientRect().bottom - r.bottom) : null, bandHeight: Math.round(r.height), departures: lines.length, visibleDepartures: visible } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

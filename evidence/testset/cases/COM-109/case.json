@@ -1,0 +1,24 @@
+{
+  "id": "COM-109",
+  "group": "width",
+  "measure": "mid-word-break",
+  "title": "Four equal tabs on a 320 px screen are 80 px wide and allowed to break anywhere, so the longest label, \"Standings\", wraps in the middle of the word",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "theme": "light",
+  "state": "A youth football club page with the \"Games\" tab selected.",
+  "probe": "async () => {\nfunction contentBox(el) {\n  // The box inside padding and border, where text and children go.\n  const r = el.getBoundingClientRect(), cs = getComputedStyle(el), n = (p) => parseFloat(cs[p]) || 0;\n  const left = r.left + n('borderLeftWidth') + n('paddingLeft'), right = r.right - n('borderRightWidth') - n('paddingRight');\n  const top = r.top + n('borderTopWidth') + n('paddingTop'), bottom = r.bottom - n('borderBottomWidth') - n('paddingBottom');\n  return { left, right, top, bottom, width: right - left, height: bottom - top };\n}\nfunction midWordBreaks(el) {\n  const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;\n  while ((t = w.nextNode())) {\n    const re = /\\S+/g; let m;\n    while ((m = re.exec(t.data))) {\n      const tops = new Set();\n      for (let i = m.index; i < m.index + m[0].length; i++) { const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1); const x = r.getClientRects()[0]; if (x && x.width > 0) tops.add(Math.round(x.top)); }\n      if (tops.size > 1) out.push(m[0]);\n    }\n  }\n  return out;\n}\n\n// Sum of the layout-shift entries the page has recorded, after waiting.\nfunction textWidth(el, s) {\n  // Width of the string s in el's font, as the browser would draw it on one line.\n  const cs = getComputedStyle(el), ctx = document.createElement('canvas').getContext('2d');\n  ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;\n  return ctx.measureText(s).width + (parseFloat(cs.letterSpacing) || 0) * s.length;\n}\nfunction widestWord(el) {\n  return Math.max(0, ...el.textContent.trim().split(/\\s+/).map((w) => textWidth(el, w)));\n}\nreturn await (async () => {\n    const tabs = [...document.querySelectorAll('[data-fault] [role=tab]')];\n    const broken = tabs.map((t) => ({ label: t.textContent.trim(), split: midWordBreaks(t), width: Math.round(t.getBoundingClientRect().width) })).filter((t) => t.split.length);\n    const list = document.querySelector('[data-fault]');\n    const beyond = Math.round(Math.max(...tabs.map((t) => getComputedStyle(t).whiteSpace === 'nowrap' ? t.getBoundingClientRect().width - contentBox(list).width : widestWord(t) - contentBox(t).width)));\n    return { present: broken.length > 0, value: { beyondLimitPx: beyond, brokenTabs: broken } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]",
+      "[data-fault] [role=tab]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

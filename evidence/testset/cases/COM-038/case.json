@@ -1,0 +1,23 @@
+{
+  "id": "COM-038",
+  "group": "blank",
+  "measure": "blank-page",
+  "title": "A leftover ?view=share in the address makes the layout open its panel backdrop although there is no \"share\" panel, so a near-black full-screen backdrop covers the whole page",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "theme": "dark",
+  "state": "A neighbourhood events page opened at an address that still carries ?view=share from an earlier visit (the page puts it there on load to stand for that leftover).",
+  "probe": "async () => {\nfunction describe(el) {\n  return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].join('.') : '');\n}\nreturn await (async () => {\n    const pts = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]].map(([x, y]) => document.elementFromPoint(innerWidth * x, innerHeight * y));\n    const top = pts[0];\n    const r = top.getBoundingClientRect();\n    const covers = pts.every((p) => p === top) && r.width >= innerWidth * 0.95 && r.height >= innerHeight * 0.95;\n    const empty = !top.innerText.trim();\n    return { present: covers && empty, value: { topElement: describe(top), coversViewport: covers, hasText: !empty, address: location.search } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [],
+    "axeRulesOnFixed": [
+      "landmark-one-main",
+      "region"
+    ]
+  }
+}

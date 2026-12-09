@@ -1,0 +1,22 @@
+{
+  "id": "COM-051",
+  "group": "blank",
+  "measure": "blank-page",
+  "title": "A plant-record page has the right title in the browser tab, \"Ginkgo biloba\", but its content area stays empty because the script looks the record up by a number while the records are keyed by text",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "theme": "light",
+  "state": "A botanic-garden plant record page after load.",
+  "probe": "async () => {\nfunction box(el) {\n  const r = el.getBoundingClientRect();\n  return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom) };\n}\n\n// Any CSS colour to [r, g, b, a] (0-255, alpha 0-1), through a 1x1 canvas.\nfunction sleep(ms) {\n  return new Promise((r) => setTimeout(r, ms));\n}\nreturn await (async () => {\n    await sleep(300);\n    const area = document.querySelector('[data-fault]');\n    const text = area.innerText.trim();\n    const r = area.getBoundingClientRect();\n    return { present: !!document.title.trim() && text.length < 10 && r.height > 100, value: { documentTitle: document.title, contentTextLength: text.length, contentArea: box(area) } };\n  })();\n}",
+  "expect": {
+    "selectors": [
+      "[data-fault]"
+    ],
+    "axeRules": [
+      "page-has-heading-one"
+    ],
+    "axeRulesOnFixed": []
+  }
+}
