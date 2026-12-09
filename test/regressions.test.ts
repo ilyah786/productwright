@@ -242,7 +242,7 @@ test('a replaced screen still reports the errors of rules that may fail a run al
   assert.equal(kept.out.verdict.replacedErrors ?? 0, 0); assert.equal(kept.v.replacedErrors.length, 0);
 });
 
-test('verify: an expectation that does not say "worse" never makes a worsened element or a removed control as asked (review 6)', () => {
+test('verify: an expectation that does not say "worse" never makes a worsened element or a removed control as asked (found by a review of side-effect grouping and pattern expectations)', () => {
   const pale = { color: 'rgb(230, 230, 230)', fontSize: '14px' };
   const base = [...top, btn('Pay', [0, 100, 200, 40], { contrast: 7 }), btn('Help', [0, 160, 200, 40]), el('span', [0, 220, 200, 20], { text: 'Total' }), el('svg', [0, 260, 16, 16])];
   const head = [...top, notice, btn('Pay', [0, 100, 200, 40], { contrast: 1.2, style: pale }), el('span', [0, 220, 200, 20], { text: 'Total' }), el('svg', [0, 260, 16, 16], { style: pale })];
@@ -334,7 +334,7 @@ test('an expectation that names nothing before the change is an expectation erro
   assert.equal(there.lines[0].status, 'already-there'); assert.equal(there.pass, true);
 });
 
-test('check and verify agree on what a line names (review 7)', async () => {
+test('check and verify agree on what a line names (found by a review of the corrections to pattern expectations and the check command)', async () => {
   const { check } = await import('../src/check.ts');
   const rows = (n: number, s: unknown) => Array.from({ length: n }, (_, k) => el('span', [0, 300 + 30 * k, 200, 20], { text: `Row ${k}`, style: s, sel: `main > span:nth-of-type(${k + 1})` }));
   const grey = { color: 'rgb(200, 200, 200)', fontSize: '14px' }, dark = { color: 'rgb(90, 90, 90)', fontSize: '14px' };
@@ -466,7 +466,8 @@ test('what a line names: a region asked to go is one element; a contrast value i
   assert.equal(v.sideEffectGroups.find((g) => g.what.includes('rgba(0, 0, 0, 0.2)'))!.size, 204);
 });
 
-test('review 8: lines are told apart by position, named by what is there before the change, and summed against both captures', async () => {
+// Found by a review of the combined share and the simplified "worse" rule.
+test('lines are told apart by position, named by what is there before the change, and summed against both captures', async () => {
   const { check } = await import('../src/check.ts'); const { tooBroad } = await import('../src/verify.ts');
   // The limits themselves.
   assert.deepEqual([tooBroad(30, 100), tooBroad(31, 100), tooBroad(19, 19), tooBroad(20, 20), tooBroad(6, 20), tooBroad(7, 20)], [false, true, false, true, false, true]);
@@ -521,7 +522,7 @@ test('review 8: lines are told apart by position, named by what is there before 
   assert.equal(check(f([{ id: 't', element: { text: 'Total' }, change: 'text', from: 'Total', text: 'Totals', screens: ['pay'] }]), [cap(base2), home] as never, null).lines[0].status, 'ok');
 });
 
-// ---- review 9: direction, page order, accept after review, existing fault revealed, new warnings ----
+// ---- Direction, page order, accept after review, existing fault revealed, new warnings (after an independent review of the second-app write-up and the line fixes) ----
 const KEY = captureKey('pay', 'default', cond as never, 'web');
 const pairOf = (base: unknown[], head: unknown[]) => new Map([[KEY, diffCaptures(cap(base) as never, cap(head) as never)]]);
 
@@ -721,13 +722,13 @@ test('new warnings: a new finding the checker calls a warning is listed apart, c
   assert.deepEqual([err.v.newWarnings.length, err.web.newWarnings, err.web.newErrors], [0, 0, 1]); assert.equal(err.v.pass, false);
 });
 
-// ---- Review 10 ----
+// ---- Found by a review of page order, direction, unstable content and the lock ----
 const faintStyle = { color: 'rgb(0, 0, 0)', fontSize: '14px', opacity: '0.05' };
 const allFive = { cut: 0, out: 0, covered: 5, by: 'body > div.sheet' };
 const runWith = (base: unknown[], head: unknown[], x: ExpectFile, opts: { strict?: boolean } = {}) => { const pairings = pairOf(base, head); const out = compareFiles(file([], 'h') as never, file([], 'b') as never, pairings as never);
   const v = verify(x, out, pairings as never, null, opts); return { p: pairings.get(KEY)!, out, v, web: v.byClient.web }; };
 
-// Review 11 took the "appeared broken" rule out: it failed healthy additions. What is left is a stated limit (docs/compare-verify.md, 6a).
+// A review of the first corrections took the "appeared broken" rule out: it failed healthy additions. What is left is a stated limit (docs/compare-verify.md, 6a).
 test('limit, pinned: an element that appeared is "appeared" whatever its state; only a checker finding on it fails the run', () => {
   const appear = (e: unknown, findings: unknown[] = []) => { const pairings = pairOf([...top], [...top, e]); const out = compareFiles(file(findings as never, 'h') as never, file([], 'b') as never, pairings as never); return { d: pairings.get(KEY)!.diff, out }; };
   const brokenPay = btn('Pay', [0, 160, 4, 4], { contrast: 1.1, style: faintStyle, seen: allFive });
@@ -757,7 +758,7 @@ test('limit, pinned: a text or control that moved in the page order and broke, w
   assert.equal(r.p.diff.elements.find((e) => e.anchor === '[button] "Pay"')!.verdict, 'appeared'); assert.equal(r.out.verdict.worsened, 0);
 });
 
-test('review 10: a control that shrinks under the touch target and stops being a control at the same time got worse', () => {
+test('a control that shrinks under the touch target and stops being a control at the same time got worse', () => {
   const was = btn('Save', [0, 130, 200, 40]); const now = (box: number[], o: Record<string, unknown> = {}) => el('button', box, { text: 'Save', role: 'button', ...o });
   for (const [name, box] of [['in place', [0, 130, 4, 4]], ['and moved', [0, 150, 4, 4]]] as const) {
     const r = both([...top, was], [...top, notice, now([...box])]);
@@ -772,7 +773,7 @@ test('review 10: a control that shrinks under the touch target and stops being a
   assert.equal(both([...top, was], [...top, notice, now([0, 130, 100, 30])]).out.verdict.worsened, 0, 'no longer a control, and still over the target size');
 });
 
-test('review 10: "revealed" needs three of the five sample points covered or cut before; and it is said of new findings only', () => {
+test('"revealed" needs three of the five sample points covered or cut before; and it is said of new findings only', () => {
   const pay = (seen?: unknown) => btn('Pay now', [0, 130, 200, 40], { contrast: 12, ...(seen ? { seen } : {}) });
   const run = (seen: unknown, baseFindings: unknown[] = []) => both([...top, pay(seen)], [...top, notice, pay()], baseFindings, [finding('small-target', 'layout', [0, 130, 200, 40])]);
   const hid = (covered: number, cut = 0) => ({ cut, out: 0, covered, by: 'body > div.sheet' });
@@ -788,7 +789,7 @@ test('review 10: "revealed" needs three of the five sample points covered or cut
   assert.equal(known.out.findings[0].status, 'present'); assert.equal(known.out.verdict.revealedFaults, 0); assert.equal(known.v.revealedFaults.length, 0);
 });
 
-test('review 10: lighter and darker are not met when either colour is partly see-through; "added" needs nothing before', () => {
+test('lighter and darker are not met when either colour is partly see-through; "added" needs nothing before', () => {
   const c = (base: string | null, head: string | null, measure: 'colour' | 'text' = 'colour') => ({ measure, what: 'background', base, head, direction: 'neutral' as const });
   assert.equal(goesTheWay('lighter', c('rgba(0, 0, 0, 0)', 'rgb(10, 10, 10)')), false, 'from transparent');
   assert.equal(goesTheWay('darker', c('rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)')), false, 'to transparent');
@@ -808,7 +809,7 @@ test('review 10: lighter and darker are not met when either colour is partly see
   assert.equal(goesTheWay('added', c('Total', 'Totals', 'text')), false); assert.equal(goesTheWay('added', c(null, 'Totals', 'text')), true); assert.equal(goesTheWay('removed', c('Total', 'Totals', 'text')), false);
 });
 
-test('review 10: a place line does not excuse a change of size on the same element; a size or box line that goes the right way does', () => {
+test('a place line does not excuse a change of size on the same element; a size or box line that goes the right way does', () => {
   const base = [...top, btn('Save', [0, 130, 200, 40])]; const head = [...top, btn('Save', [0, 100, 30, 30])];   // moved up and shrank, still over the target size
   const up = { id: 'up', element: { name: 'Save' }, change: 'place' as const, direction: 'up' as const };
   const run = (changes: ExpectFile['changes'], h = head, strict = false) => runWith(base, h, { schema: 'expect/0.2', summary: 'Save moves up.', changes }, { strict });
@@ -832,7 +833,7 @@ test('review 10: a place line does not excuse a change of size on the same eleme
   const moved = run([up], [...top, btn('Save', [0, 100, 200, 40])]); assert.equal(save(moved).sort, 'as-asked'); assert.deepEqual([moved.web.asAsked, moved.web.sideEffects], [1, 0]);
 });
 
-test('review 10: a line added after review takes one error on a capture whatever its count, and a second such line is a gap', () => {
+test('a line added after review takes one error on a capture whatever its count, and a second such line is a gap', () => {
   const spans = [0, 1, 2].map((k) => el('span', [0, 200 + 30 * k, 200, 20], { text: `Row ${k}` }));
   const base = [...top, btn('Save', [0, 130, 200, 40]), ...spans], head = [...top, notice, btn('Save', [0, 130, 200, 40]), ...spans];
   const errs = [0, 1, 2].map((k) => finding('thing', 'layout', [0, 200 + 30 * k, 200, 20]));
@@ -851,7 +852,7 @@ test('review 10: a line added after review takes one error on a capture whatever
   const mixed = run([line, { ...second, afterReview: false }], [errs[0]]); assert.ok(!mixed.gaps.some((g) => /more than one accept line/.test(g.reason)));
 });
 
-test('review 10: the side-effect group of a change of page order says "place in the page order", with no NaN', () => {
+test('the side-effect group of a change of page order says "place in the page order", with no NaN', () => {
   const ok = (text: string, y: number) => btn(text, [0, y, 200, 40], { contrast: 12 });
   // Only the order differs: each button keeps the place on the page the other had, so the order is the one change that the group names.
   const r = both([...top, ok('Pay now', 130), ok('Cancel', 180)], [...top, notice, ok('Cancel', 130), ok('Pay now', 180)]);
@@ -861,7 +862,7 @@ test('review 10: the side-effect group of a change of page order says "place in 
   for (const d of r.v.differences) for (const c of d.changes) assert.ok(!/NaN/.test(c), c);
 });
 
-test('review 10, pairing order: a control is paired by its key before the leftovers between neighbours; plain text after them', () => {
+test('pairing order: a control is paired by its key before the leftovers between neighbours; plain text after them', () => {
   const mid = [el('span', [0, 180, 200, 20], { text: 'Subtotal' }), el('span', [0, 210, 200, 20], { text: 'Delivery' })];
   const A = (box: number[], o: Record<string, unknown> = {}) => btn('Pay now', box, { contrast: 12, ...o }), B = (box: number[]) => btn('Cancel', box, { contrast: 12 });
   // Two buttons change places around two lines that stay. Between the same neighbours each would be read as the other with a new label.

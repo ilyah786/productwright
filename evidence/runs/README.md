@@ -2,12 +2,12 @@
 
 Every run here is on [Actual Budget](https://github.com/actualbudget/actual) (MIT), an open-source budgeting app, with its demo budget. Each commit was built locally and opened in Chromium with outbound network closed before the first page load, the clock fixed and randomness seeded. Changes are named by their pull-request number in that project.
 
-This file was written fresh on 3 December 2026 from the totals in the JSON files beside it. The numbers in sections 3 to 5 are from the rules as they stand now; the captures are the ones saved in round three and no browser was opened to recompute them.
+This file was written fresh on 3 December 2026 from the totals in the JSON files beside it. The numbers in sections 3 to 5 are from the rules as they stand now; the captures are the ones saved for the first compare and verify results (`round-three.json`) and no browser was opened to recompute them.
 
 | File | Holds |
 |---|---|
 | `round-three.json` | The six changes: commits, screens, widths, and the first compare and verify results |
-| `round-four.json` | The same captures under the round-four rules, with the match rates of every capture pair |
+| `round-four.json` | The same captures under the three rule changes of 3 December 2026 (consequences, replaced screens, accept lines), with the match rates of every capture pair |
 | `round-five.json` | The same captures under the present rules, with the first two sets of expect files |
 | `verify/<number>.json` | Full verify output, expect files corrected after runs (`demo/actual-budget/expect/`) |
 | `verify-blind/<number>.json` | Full verify output, expect files written blind (`demo/actual-budget/expect-blind/`) |
@@ -164,9 +164,9 @@ node src/cli.ts verify --expect demo/actual-budget/expect/9497.json --base out/9
 
 Counts can differ by a few findings on another machine: fonts and the Chromium build change sub-pixel sizes.
 
-## 7a. Round eight: a real side effect in a merged change (9497)
+## 7a. 4 December 2026: a real side effect in a merged change (9497)
 
-On 4 December 2026 all five changes were captured again, with fresh blind expect files that were locked before the run after each change started (`demo/actual-budget/expect-blind-3/`, results in `docs/round-eight.md`). Four pass outright. 9497 fails on one new error, as it did in every earlier round, and this round the error was read against the captures.
+On 4 December 2026 all five changes were captured again, with fresh blind expect files that were locked before the run after each change started (`demo/actual-budget/expect-blind-3/`, results in `docs/round-eight.md`). Four pass outright. 9497 fails on one new error, as it did in every earlier run, and this time the error was read against the captures.
 
 **The tool found a real side effect in a merged change.** The fix for the covered add button lets the filter box wrap onto a second row. At 700 px wide on the rules page the list below it becomes 18 px shorter (437 px to 419 px) and then scrolls inside the page. The change's description does not mention it. Nothing is broken by it; whether it is acceptable is for the app's maintainers to say.
 
@@ -176,10 +176,10 @@ The result is recorded as "passed with an accepted error", never as a clean pass
 
 ## 8. Limits
 
-- "Review 4" to "review 8" in the tool's documents and tests are independent reviews of the rules made while it was built. Their texts are not in this repository.
+- The independent reviews named in the tool's documents and tests were made while it was built. Their full texts are not in this repository.
 - `docs/demo-actual-budget.md` and `docs/repeatable-compare.md` report earlier runs (among them 9541 and 9648) whose outputs are not kept here.
 - One app, six changes, one machine. The rules for "moved", "consequence" and "replaced" were written after seeing these same changes; this is not a held-out test.
 - The three faulty changes are small colour and layout fixes. Nothing here measures logic, state or data faults.
 - The corrected expect files were written by the author of the tool. Each blind set was written once, by one model session.
-- Three independent reviews of the rules followed the first runs ("review 6" to "review 8"). Each found faults that were then corrected with tests; the corrections made after the last one have not been reviewed. The limits they left open are listed at the end of `docs/compare-verify.md`.
+- Three independent reviews of the rules followed the first runs (of side-effect grouping and pattern expectations; of the corrections to them and the `check` command; of the combined share and the simplified "worse" rule). Each found faults that were then corrected with tests; the corrections made after the last one have not been reviewed. The limits they left open are listed at the end of `docs/compare-verify.md`.
 - The second blind session could resolve its lines against the capture before the change, and did so many times. Its files show what a careful author with `check` writes, not a first guess.

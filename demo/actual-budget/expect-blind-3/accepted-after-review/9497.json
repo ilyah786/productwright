@@ -39,7 +39,7 @@
    "widths": [
     700
    ],
-   "reason": "Added after the first comparison by the session that ran it, under the owner's round-eight decision 1. A real layout change, not a miscount: at 700 px on the rules page the filter box wraps to a second row and the list gets 18 px shorter (437 to 419), so it scrolls inside the page. Accepted as a small cost of the fix; the owner has not confirmed that. Not named in the blind file.",
+   "reason": "Added after the first comparison by the session that ran it, under the author's first decision for the runs of 4 December 2026. A real layout change, not a miscount: at 700 px on the rules page the filter box wraps to a second row and the list gets 18 px shorter (437 to 419), so it scrolls inside the page. Accepted as a small cost of the fix; the author has not confirmed that. Not named in the blind file.",
    "afterReview": true
   }
  ]

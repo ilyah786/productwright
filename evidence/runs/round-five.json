@@ -1,5 +1,5 @@
 {
- "note": "Round five, 3 December 2026. The saved runs of round three (no new browser run) verified again with the round-five rules as corrected after review 6: side effects grouped, pattern expectations, errors of fail-alone rules reported on a replaced screen. correctedAfterRuns: the expect files in demo/actual-budget/expect/, which their author corrected after reading run output. blind: the files in demo/actual-budget/expect-blind/, written from each change description and source diff by a session that saw no run output, and not edited.",
+ "note": "3 December 2026, the third set of rules. The saved runs of round-three.json (no new browser run) verified again with the third set of rules as corrected after an independent review of them: side effects grouped, pattern expectations, errors of fail-alone rules reported on a replaced screen. correctedAfterRuns: the expect files in demo/actual-budget/expect/, which their author corrected after reading run output. blind: the files in demo/actual-budget/expect-blind/, written from each change description and source diff by a session that saw no run output, and not edited.",
  "correctedAfterRuns": {
   "8802": {
    "pass": true,

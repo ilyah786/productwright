@@ -1,6 +1,6 @@
 # The method repeated on a second app: Apache Superset
 
-4 December 2026, round seven. App: Apache Superset (github.com/apache/superset, Apache-2.0). Every browser run was made with the network closed for both the app's server and the browser, and with `--repeatable`. Set-up (clone, install, build, example data, pull-request texts) used the network. Raw outputs are in a scratch folder and are not in this repository.
+4 December 2026. App: Apache Superset (github.com/apache/superset, Apache-2.0). Every browser run was made with the network closed for both the app's server and the browser, and with `--repeatable`. Set-up (clone, install, build, example data, pull-request texts) used the network. Raw outputs are in a scratch folder and are not in this repository.
 
 ## 1. Why Superset and not Cal.diy
 

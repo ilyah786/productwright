@@ -25,5 +25,5 @@
  "warningOnly": [
   "playwright-layout-inspector/textFlow:broken-multiline-button"
  ],
- "warningOnlyNote": "Rules whose errors are recorded as warnings everywhere, also in a comparison. Set by the owner on 4 December 2026, for now."
+ "warningOnlyNote": "Rules whose errors are recorded as warnings everywhere, also in a comparison. Set by the author on 4 December 2026, for now."
 }

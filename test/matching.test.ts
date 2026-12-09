@@ -76,7 +76,7 @@ test('a finding that cannot be placed at all is still compared by its anchor, as
   assert.deepEqual(cmp(root, writeRun(root, 'b', page(before), f()), writeRun(root, 'h', page(after), f())).status, ['present/anchor']);
 });
 
-test('the wrap rule is a warning everywhere (the owner, 4 December): a new one does not fail a comparison, and it is counted as a new warning', () => {
+test('the wrap rule is a warning everywhere (the author, 4 December): a new one does not fail a comparison, and it is counted as a new warning', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const wrap = (k: number) => { const s = strip('textFlow:broken-multiline-button', anchor(after(k), k), [16, 60 + k * 60, 358, 56]); (s.rule as { checker: string }).checker = 'playwright-layout-inspector'; return s; };
   const run2 = (name: string, els: unknown[], findings: unknown[]) => { const p = writeRun(root, name, els, findings); const j = JSON.parse(fs.readFileSync(p, 'utf8')); j.run.checkers = [{ id: 'playwright-layout-inspector', version: '1', licence: 'MIT' }]; fs.writeFileSync(p, JSON.stringify(j)); return p; };
@@ -84,10 +84,11 @@ test('the wrap rule is a warning everywhere (the owner, 4 December): a new one d
   assert.equal(r.code, 0, r.out); assert.equal(r.f.verdict.newErrors, 0); assert.equal(r.f.verdict.newWarnings, 2); assert.deepEqual(r.f.findings.map((x: { checkerSeverity: string }) => x.checkerSeverity), ['warning', 'warning']);
 });
 
-// Review 16. A list of 14 rows, `dy` px lower. Each row carries its sample points; none is cut or covered.
+// From a review of the share count and finding matching. A list of 14 rows, `dy` px lower. Each row carries its sample points; none is cut or covered.
 const list = (avatar: (k: number) => string, dy = 0) => page(avatar, 14).map((e, k) => (k < 2 ? e : { ...e, box: [16, e.box[1] + dy, 358, 56], seen: { cut: 0, out: 0, covered: 0 } }));
 
-test('review 16, blocker: a new finding on a part of a row that only moved is new; only a finding on the whole row has the "moved" excuse', () => {
+// The blocker of that review.
+test('a new finding on a part of a row that only moved is new; only a finding on the whole row has the "moved" excuse', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const base = writeRun(root, 'b', list(before), []);
   // The list is 30 px higher. The last row was 4 px inside the window and is now 34 px inside: it moved and crossed the edge.
@@ -105,7 +106,8 @@ test('review 16, blocker: a new finding on a part of a row that only moved is ne
   assert.equal(r.status, 1, r.stdout + r.stderr); assert.equal(v.newErrors.length, 1); assert.equal(v.pass, false);
 });
 
-test('review 16, finding 2, a limit that stands (review 17): an old part-finding that can be placed on one side only is new; a part-finding is never compared by anchor', () => {
+// Finding 2 of the review of the share count and finding matching; it stands after a review of part-finding matching.
+test('a limit that stands: an old part-finding that can be placed on one side only is new; a part-finding is never compared by anchor', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const inRow = [16, 572, 44, 24], sticksOut = [12, 572, 44, 24];   // 4 px out of its row: no element holds it
   // Before the change the strip sticks out of the row; after, it does not. The same finding, the same name: counted as new (a false fail).
@@ -141,7 +143,7 @@ test('review 16, finding 2, a limit that stands (review 17): an old part-finding
   const lowOut = () => { const f = low(); (f.element as { box: number[] }).box = [...sticksOut]; return f; };
   assert.deepEqual(cmp(root, writeRun(root, 'b11', tinted(4), [lowOut()]), writeRun(root, 'h11', tinted(2), [low()])).status, ['new']);
   assert.deepEqual(cmp(root, writeRun(root, 'b12', tinted(4), [lowOut()]), writeRun(root, 'h12', tinted(4), [low()])).status, ['new']);
-  // Review 17, item 4: an old contrast part-finding does not explain a contrast finding that cannot be placed, whether the contrast got worse or not.
+  // From a review of part-finding matching, item 4: an old contrast part-finding does not explain a contrast finding that cannot be placed, whether the contrast got worse or not.
   const lowNoBox = () => { const f = low() as { element: { box?: number[] } }; delete f.element.box; return f; };
   assert.deepEqual(cmp(root, writeRun(root, 'b13', tinted(4), [low()]), writeRun(root, 'h13', tinted(2), [lowNoBox()])).status, ['new']);
   assert.deepEqual(cmp(root, writeRun(root, 'b14', tinted(4), [low()]), writeRun(root, 'h14', tinted(4), [lowNoBox()])).status, ['new']);
@@ -168,7 +170,8 @@ test('which element holds a part-finding: one that carries its label and holds a
   assert.deepEqual(cmp(root, writeRun(root, 'bs', spaced(before), [strip('covered', clean(before(8)), [16, 572, 44, 24])]), writeRun(root, 'hs', spaced(after), [strip('covered', clean(after(8)), [16, 572, 44, 24])])).status, ['present/element']);
 });
 
-test('review 16, finding 3: the same part at another place in its row is another finding', () => {
+// Finding 3 of the review of the share count and finding matching.
+test('the same part at another place in its row is another finding', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const base = writeRun(root, 'b', page(before), [strip('covered', anchor(before(8), 8), [16, 572, 44, 24])]);
   const one = (name: string, box: number[]) => cmp(root, base, writeRun(root, name, page(after), [strip('covered', anchor(after(8), 8), box)]));
@@ -187,7 +190,7 @@ test('review 16, finding 3: the same part at another place in its row is another
   assert.deepEqual(one('h7b', [16, 572, 44, 22]).status, ['present/element']);
   assert.deepEqual(one('h8', [16, 572, 47, 24]).status, ['new']);
   // On a row that was not renamed it is the same: the old finding was placed on the row, so the anchor does not bring it back for a part
-  // of another size or at another place. A part-finding is never compared by anchor (review 17).
+  // of another size or at another place. A part-finding is never compared by anchor (found by a review of part-finding matching).
   const kept = (name: string, box: number[]) => cmp(root, base, writeRun(root, name, page(before), [strip('covered', anchor(before(8), 8), box)]));
   const other = kept('k1', [300, 544, 44, 24]); assert.deepEqual(other.status, ['new'], other.out); assert.equal(other.code, 1);
   assert.deepEqual(kept('k2', [16, 560, 44, 36]).status, ['new']); assert.deepEqual(kept('k4', [16, 572, 44, 20]).status, ['new']);
@@ -197,7 +200,8 @@ test('review 16, finding 3: the same part at another place in its row is another
   assert.deepEqual(kept('k3', [16, 572, 44, 24]).status, ['present/element']);
 });
 
-test('review 16, findings 1 and 8, limits that stand: a renamed row the capture does not name, and --findings-only, count the old finding as new', () => {
+// Findings 1 and 8 of the review of the share count and finding matching.
+test('limits that stand: a renamed row the capture does not name, and --findings-only, count the old finding as new', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   // A clickable row with no role and no name of its own; its label is a text inside it. The page labels the finding by the row's text.
   const rows = (avatar: (k: number) => string) => [el('div', [0, 0, 390, 900], { sel: 'main', depth: 0 }), ...Array.from({ length: 10 }, (_, k) => [el('li', [16, 60 + k * 60, 358, 56], { interactive: true, sel: `main > li:nth-of-type(${k + 1})` }),
@@ -213,7 +217,8 @@ test('review 16, findings 1 and 8, limits that stand: a renamed row the capture 
   assert.deepEqual(cmp(root, base, head).status, ['present/element']);
 });
 
-test('review 16: the cap is for one rule of one checker; any other rule of that checker and that rule id from another checker stay errors', () => {
+// From the review of the share count and finding matching.
+test('the cap is for one rule of one checker; any other rule of that checker and that rule id from another checker stay errors', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const P = 'playwright-layout-inspector', W = 'textFlow:broken-multiline-button';
   const f = (id: string, checker: string, k: number) => { const s = strip(id, anchor(after(k), k), [16, 60 + k * 60, 358, 56]); (s.rule as { checker: string }).checker = checker; return s; };
@@ -228,13 +233,14 @@ test('review 16: the cap is for one rule of one checker; any other rule of that 
   assert.equal(cmp(root, base, run2('h7', [f(W, P, 1)]), ['--findings-only']).f.verdict.newErrors, 0);
 });
 
-// Review 17. A page whose rows are named as given; a finding with no box (it cannot be placed on any element).
+// From a review of part-finding matching. A page whose rows are named as given; a finding with no box (it cannot be placed on any element).
 const named = (name: (k: number) => string, n = 10) => [el('div', [0, 0, 390, 900], { sel: 'main', depth: 0 }), el('h1', [0, 0, 390, 40], { text: 'Chats' }),
   ...Array.from({ length: n }, (_, k) => el('button', [16, 60 + k * 60, 358, 56], { role: 'button', interactive: true, name: name(k), sel: `main > button:nth-of-type(${k + 1})` }))];
 const q = (s: string) => `"${s.slice(0, 40)}"`;
 const noBox = (rule: string, anchorText: string) => { const f = strip(rule, anchorText, []) as { element: { box?: number[] } }; delete f.element.box; return f; };
 
-test('review 17, blocker: a part-finding is never explained by its anchor, and explains nothing by its anchor; four new errors that passed', () => {
+// The blocker of that review.
+test('a part-finding is never explained by its anchor, and explains nothing by its anchor; four new errors that passed', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const row = (k: number) => `Person ${k} said something`;
   const cases: [string, unknown[], unknown[], unknown[], unknown[]][] = [
@@ -256,7 +262,8 @@ test('review 17, blocker: a part-finding is never explained by its anchor, and e
   assert.deepEqual(cmp(root, writeRun(root, 'bG', named(row), [noBox('covered', q(row(8)))]), writeRun(root, 'hG', named(row), [noBox('covered', q(row(8)))])).status, ['present/anchor']);
 });
 
-test('review 17, limits that stand: what is a part, and three old findings that are counted as new', () => {
+// From the same review.
+test('part-findings, limits that stand: what is a part, and three old findings that are counted as new', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'match-'));
   const clean = writeRun(root, 'b', list(before), []);
   const onMoved = (name: string, els: unknown[], box: number[]) => cmp(root, clean, writeRun(root, name, els, [strip('covered', anchor(before(13), 13), box)])).status;

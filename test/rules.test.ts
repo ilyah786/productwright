@@ -178,7 +178,8 @@ test('severity policy: a rule with errors on fixed pages never fails a plain run
   } finally { await server.close(); fs.rmSync(out, { recursive: true, force: true }); }
 });
 
-test('review 17: a run records what the finding builder decided: the wrap rule is a warning, another rule of that checker and that rule id from another checker keep the checker\'s word', async () => {
+// From a review of part-finding matching and the share.
+test('a run records what the finding builder decided: the wrap rule is a warning, another rule of that checker and that rule id from another checker keep the checker\'s word', async () => {
   const server = await serveDir(pages); const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sr-cap-'));
   const P = 'playwright-layout-inspector', W = 'textFlow:broken-multiline-button';
   // Two made-up checkers; the first carries the id of the checker whose wrap rule is capped. The real one is not loaded.

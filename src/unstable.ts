@@ -1,4 +1,4 @@
-// Content that differs with no change at all (round ten; the owner's design after reviews 10 to 14).
+// Content that differs with no change at all (the author's second design, 4 December 2026, after five independent reviews of the first one).
 //   1. The tool leaves nothing out by itself. Whatever differs between two runs of the same commit is a gap, and a gap fails the run:
 //      a text, a name, an element in one run only, a place, a size, a colour, a style, a role, the page's own sizes, a finding that
 //      only one of the two runs reports. For a text that differs, the output suggests a volatile name.
@@ -138,8 +138,8 @@ export function stability(pairings: Map<string, Pairing>, o: { baseRepeat: strin
     if (!left.size) continue;
     // 4. The share of the screen's elements with a text or a volatile name that is named volatile.
     // Counted over elements, not over the texts that are left: every named element counts, whether it has a text before, after, or neither
-    // (review 15: a name that covers elements whose text went was not counted). "Of": the elements that say something (a text), and the named ones,
-    // on the side that has fewer of them (review 16: over the larger side, 60 plain texts added by a change hid a name that covered the rest).
+    // (a review of the volatile-name design: a name that covers elements whose text went was not counted). "Of": the elements that say something (a text), and the named ones,
+    // on the side that has fewer of them (a review of the share count and finding matching: over the larger side, 60 plain texts added by a change hid a name that covered the rest).
     const said = (c: Capture, named: Set<number>) => c.elements.filter((e, k) => (e.text || '').trim() || named.has(k)).length;
     const of = Math.max(left.size, Math.min(said(p.head, left), said(p.base, leftBase))), share = of ? Math.round((left.size / of) * 1000) / 1000 : 0, tooBroad = share > VOLATILE_SHARE;
     file.byCapture.push({ client: p.diff.client, screen, at, volatile: left.size, of, share, tooBroad });

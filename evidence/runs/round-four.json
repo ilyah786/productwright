@@ -1,5 +1,5 @@
 {
- "note": "Round four, 3 December 2026. The saved runs of round three (no new browser run) were compared and verified again with the three rule changes, as corrected after review 5. verify: forwards, with the expect file named. compare: forwards (fwd) and with base and head swapped (rev).",
+ "note": "3 December 2026, the second set of rules. The saved runs of round-three.json (no new browser run) were compared and verified again with the three rule changes, as corrected after an independent review of those changes. verify: forwards, with the expect file named. compare: forwards (fwd) and with base and head swapped (rev).",
  "verify": {
   "9497": {
    "expectFile": "demo/actual-budget/expect/9497.json",

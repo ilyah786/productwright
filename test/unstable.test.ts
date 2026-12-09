@@ -1,4 +1,4 @@
-// Content that differs with no change (round ten): the tool leaves nothing out by itself. Whatever differs between two runs of one commit
+// Content that differs with no change (the second design, 4 December 2026): the tool leaves nothing out by itself. Whatever differs between two runs of one commit
 // is a gap that fails. Only the own text and accessible name of an element named volatile in the screen map are left out.
 // Made-up runs written to a temporary folder. No browser.
 import test from 'node:test';
@@ -56,7 +56,8 @@ test('a text that differs between two runs of one commit is a gap that fails, on
   const same = cmp(root, b1, h1, writeRun(root, 'b3', [...top(), ...rows(ago(5))]), h2); assert.deepEqual(gaps(same), []); assert.match(same.out, /unstable: nothing differs between the two runs/);
 });
 
-test('review 14: texts that share no words, a head run that shows an error text, a new row: none is excused', () => {
+// Found by a review of the unstable-content write-up and its corrections.
+test('texts that share no words, a head run that shows an error text, a new row: none is excused', () => {
   const root = tmp(); const cell = (t: string) => [...top(), el('span', [220, 60, 150, 20], { text: t, sel: 'main > span.state' })];
   const paid = cmp(root, writeRun(root, 'b1', cell('Paid')), writeRun(root, 'h1', cell('Payment failed')), writeRun(root, 'b2', cell('Payment failed')), writeRun(root, 'h2', cell('Payment failed')));
   assert.equal(paid.code, 1, paid.out); assert.equal(paid.totals.changed, 1);
@@ -100,7 +101,7 @@ test('a named element: its own text and its own accessible name are left out, in
   const jit = cmp(root, p1, writeRun(root, 'p4', payEls(button())), writeRun(root, 'p5', payEls(button([0, 1000, 90, 40]))), null, ['--screens', pay]); assert.equal(jit.code, 1, jit.out);
 });
 
-test('nothing is left out on an element nobody named (review 14): a name that repeats a volatile text elsewhere, a container named only by selector', () => {
+test('nothing is left out on an element nobody named (found by a review of the unstable-content write-up and its corrections): a name that repeats a volatile text elsewhere, a container named only by selector', () => {
   const root = tmp();
   // An unrelated icon button renamed with the same two values as a volatile text.
   const page = (t: string, icon: string) => [...top(), el('span', [220, 60, 150, 20], { text: t, sel: 'main > span.when' }), el('button', [0, 1000, 44, 44], { name: icon, role: 'button', interactive: true, sel: 'main > button.icon' })];
@@ -180,8 +181,8 @@ test('a second run that is the other side of the comparison, the same run, made 
   const bad = run(['compare', '--base', b1, '--head', h1, '--base-repeat', '--out', path.join(root, 'bad')]); assert.equal(bad.code, 2, bad.out);
 });
 
-// ---- Review 13 ----
-test('review 13, test holes: a capture missing in a second run, a second run with no captures or other clock settings, and volatile elements that went', () => {
+// ---- Found by a review of the cut-back unstable-content rule ----
+test('test holes: a capture missing in a second run, a second run with no captures or other clock settings, and volatile elements that went', () => {
   const root = tmp(); const els = [...top(), ...rows(() => '2 March'), button()];
   const b1 = writeRun(root, 'b1', els), h1 = writeRun(root, 'h1', els);
   const b2 = writeRun(root, 'b2', els); fs.rmSync(path.join(root, 'b2', 'captures', 'orders', 'c.json')); fs.mkdirSync(path.join(root, 'b2', 'captures', 'other'), { recursive: true });
@@ -194,8 +195,8 @@ test('review 13, test holes: a capture missing in a second run, a second run wit
 });
 
 
-// ---- Round eleven: review 15's blocker and its test hole ----
-test('the share counts every named element, whether it has a text before, after or neither (review 15)', () => {
+// ---- The blocker of a review of the volatile-name design, and its test hole ----
+test('the share counts every named element, whether it has a text before, after or neither (found by a review of the volatile-name design)', () => {
   const root = tmp(); const wide = mapOf(root, [{ role: 'button', reason: 'too wide' }]);
   const btns = (text: (k: number) => string | undefined, name?: (k: number) => string) => [...top(), ...Array.from({ length: 40 }, (_, k) => el('button', [0, 60 + k * 30, 100, 24], { role: 'button', interactive: true, sel: `main > button:nth-of-type(${k})`, ...(text(k) === undefined ? {} : { text: text(k) }), ...(name ? { name: name(k) } : {}) }))];
   const full = writeRun(root, 'full', btns((k) => `Go ${k}`));
@@ -208,7 +209,7 @@ test('the share counts every named element, whether it has a text before, after 
   }
 });
 
-test('verify with a screen map, a second run and --strict (review 15: no test ran verify with the rule)', () => {
+test('verify with a screen map, a second run and --strict (a review of the volatile-name design: no test ran verify with the rule)', () => {
   const root = tmp(); const map = mapOf(root, AGO), wide = mapOf(root, [{ tag: 'span', reason: 'too wide' }]);
   const page = (when: (k: number) => string, b: El = button()) => [...top(), ...rows(when), b];
   const b1 = writeRun(root, 'b1', page(ago(5))), b2 = writeRun(root, 'b2', page(ago(6)));
@@ -234,7 +235,8 @@ test('verify with a screen map, a second run and --strict (review 15: no test ra
   const err = v(b1, bad, ['--screens', map]); assert.equal(err.code, 1, err.out); assert.equal(err.f.pass, false);
 });
 
-test('review 16, finding 4: the share is counted over the smaller side, and in these cases plain texts that make one side the larger do not lower it', () => {
+// Finding 4 of the review of the share count and finding matching.
+test('the share is counted over the smaller side, and in these cases plain texts that make one side the larger do not lower it', () => {
   const root = tmp(); const wide = mapOf(root, [{ role: 'button', reason: 'too wide' }]);
   const notes = (m: number) => Array.from({ length: m }, (_, k) => el('p', [120, 60 + k * 30, 200, 24], { text: `Note ${k}`, sel: `main > p:nth-of-type(${k})` }));
   const btns = (text: (k: number) => string) => Array.from({ length: 40 }, (_, k) => el('button', [0, 60 + k * 30, 100, 24], { role: 'button', interactive: true, sel: `main > button:nth-of-type(${k})`, ...(text(k) ? { text: text(k) } : {}) }));
@@ -259,7 +261,8 @@ test('review 16, finding 4: the share is counted over the smaller side, and in t
   assert.equal(lop.code, 1, lop.out); assert.deepEqual([lop.u.byCapture[0].of, lop.u.byCapture[0].tooBroad], [79, true]);
 });
 
-test('review 16, finding 7: every line says what the share is counted over: elements with a text or a volatile name', () => {
+// Finding 7 of the review of the share count and finding matching.
+test('every line says what the share is counted over: elements with a text or a volatile name', () => {
   const root = tmp(); const b = writeRun(root, 'b1', [...top(), ...rows(ago(5))]), h = writeRun(root, 'h1', [...top(), ...rows(ago(9))]);
   const r = cmp(root, b, h, null, null, ['--screens', mapOf(root, [{ tag: 'span', reason: 'too wide' }])]);
   const lines = r.out.split('\n').filter((l) => /share|too broad/.test(l)); assert.equal(lines.length, 2, r.out);
@@ -274,7 +277,8 @@ test('review 16, finding 7: every line says what the share is counted over: elem
   const help = run(['help']).out.replace(/\s+/g, ' '); assert.match(help, /elements with a text or a volatile name/); assert.doesNotMatch(help, /Named text over half/);
 });
 
-test('review 17, a limit that stands: counted over the smaller side, a screen with few texts on one side is flagged though little of the other side is named', () => {
+// From a review of part-finding matching and the share.
+test('a limit that stands: counted over the smaller side, a screen with few texts on one side is flagged though little of the other side is named', () => {
   const root = tmp(); const wide = mapOf(root, [{ role: 'button', reason: 'too wide' }]);
   const btns = (word: string) => Array.from({ length: 3 }, (_, k) => el('button', [0, 60 + k * 30, 100, 24], { role: 'button', interactive: true, sel: `main > button:nth-of-type(${k})`, text: `${word} ${k}` }));
   const notes = Array.from({ length: 97 }, (_, k) => el('p', [120, 60 + k * 30, 200, 24], { text: `Note ${k}`, sel: `main > p:nth-of-type(${k})` }));

@@ -26,7 +26,8 @@ test('the cap: the wrap rule of its checker is a warning; nothing else is touche
   assert.deepEqual(RULE_POLICY.warningOnly, [`${P}/${W}`]);
 });
 
-test('review 16, finding 6: what a run records for a finding: the wrap rule is a warning, another rule of that checker and that rule id from another checker stay errors', async () => {
+// Finding 6 of the review of the share count and finding matching.
+test('what a run records for a finding: the wrap rule is a warning, another rule of that checker and that rule id from another checker stay errors', async () => {
   const runner = await import('../src/runner.ts') as unknown as { toFinding?: (...a: unknown[]) => Finding };
   assert.equal(typeof runner.toFinding, 'function', 'src/runner.ts exports no function that builds a finding without a browser');
   const raw = (rule: string, severity: string) => ({ rule, kind: 'fit', severity, message: 'm', element: { selector: 'main > button.pay', box: [16, 60, 358, 56] } });
@@ -56,13 +57,14 @@ test('a comparison caps both saved runs, the base too, and both severities', () 
   assert.deepEqual(out.findings.map((x) => x.status), ['present', 'present', 'new']); assert.equal(out.verdict.newErrors, 1); assert.equal(out.verdict.errors, 2); assert.equal(out.verdict.warnings, 1);
 });
 
-test('review 16, finding 5: rewriting the policy from scores keeps the owner\'s list of rules that are never an error, and its note', async () => {
+// Finding 5 of the review of the share count and finding matching.
+test('rewriting the policy from scores keeps the author\'s list of rules that are never an error, and its note', async () => {
   const sev = await import('../src/severity.ts') as unknown as { mergePolicy?: (computed: unknown, existing: unknown) => Record<string, unknown> };
   assert.equal(typeof sev.mergePolicy, 'function', 'src/severity.ts exports no function that merges a computed policy with the one on file');
   const computed = { failsAlone: ['a/x', 'b/y'], basis: 'from the new scores' };
-  const existing = { status: 'provisional', note: 'old note', failsAlone: ['old/z'], basis: 'old basis', warningOnly: ['c/r'], warningOnlyNote: 'set by the owner' };
+  const existing = { status: 'provisional', note: 'old note', failsAlone: ['old/z'], basis: 'old basis', warningOnly: ['c/r'], warningOnlyNote: 'set by the author' };
   const merged = sev.mergePolicy!(computed, existing);
-  assert.deepEqual(merged, { status: 'provisional', note: 'old note', failsAlone: ['a/x', 'b/y'], basis: 'from the new scores', warningOnly: ['c/r'], warningOnlyNote: 'set by the owner' });
+  assert.deepEqual(merged, { status: 'provisional', note: 'old note', failsAlone: ['a/x', 'b/y'], basis: 'from the new scores', warningOnly: ['c/r'], warningOnlyNote: 'set by the author' });
   assert.equal(capSeverity('c', 'r', 'error', merged as never), 'warning'); assert.equal(effectiveSeverity('a', 'x', 'error', merged as never), 'error'); assert.equal(effectiveSeverity('old', 'z', 'error', merged as never), 'warning');
   // Nothing is invented when the file has no such list, or is not there; and the two arguments are not changed.
   assert.deepEqual(sev.mergePolicy!(computed, { failsAlone: [], basis: '' }), computed); assert.deepEqual(sev.mergePolicy!(computed, null), computed);
@@ -72,7 +74,7 @@ test('review 16, finding 5: rewriting the policy from scores keeps the owner\'s 
   const onFile = JSON.parse(fs.readFileSync(new URL('../src/rule-policy.json', import.meta.url), 'utf8'));
   const again = sev.mergePolicy!({ failsAlone: [], basis: 'b' }, onFile);
   assert.equal(again.status, onFile.status); assert.equal(again.note, onFile.note);
-  // Review 17: a list that is not a list of texts is refused, not written back as something else.
+  // From a review of part-finding matching and the share: a list that is not a list of texts is refused, not written back as something else.
   for (const bad of ['c/r', { 'c/r': true }, [1], ['c/r', null], 7]) assert.throws(() => sev.mergePolicy!(computed, { failsAlone: [], basis: '', warningOnly: bad }), /warningOnly.*list of texts/, JSON.stringify(bad));
   assert.deepEqual(sev.mergePolicy!(computed, { failsAlone: [], basis: '', warningOnly: [] }), { ...computed, warningOnly: [] });
   assert.deepEqual(again.warningOnly, [`${P}/${W}`]); assert.equal(again.warningOnlyNote, onFile.warningOnlyNote); assert.equal(capSeverity(P, W, 'error', again as never), 'warning');

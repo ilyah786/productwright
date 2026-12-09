@@ -99,7 +99,7 @@ export function matchElements(base: CaptureElement[], head: CaptureElement[]): {
   }
   gaps.push([gi, n, gj, m]);
   // 2. An element that changed its place in the document order: left over on both sides with the same tag, role, name, text and stable id.
-  // It is the same element, so it is paired and measured like any other (review 9: read as gone and appeared, a broken button was never measured).
+  // It is the same element, so it is paired and measured like any other (an independent review of the fixes to how expect lines are measured found that, read as gone and appeared, a broken button was never measured).
   // Only elements that say something are paired this way; several with one key are paired in order.
   // Controls first, before step 3; other elements after it. The same text in the next row of a table (a time that moved on by a minute) is
   // more often another cell than a cell that moved, so for plain text the place between the same neighbours wins; for a control the key wins.
@@ -268,7 +268,7 @@ export function diffCaptures(base: Capture, head: Capture, opts: { touchTargetPx
 // on a paired element, so "nothing else changed" is read from that list.
 export function revealed(p: Pairing, j: number): boolean {
   const i = j >= 0 ? p.baseOf[j] : -1; if (i < 0) return false;
-  if (p.textLeftOut?.has(j)) return false;   // its text was not compared, so "nothing else changed" cannot be said of it (review 13)
+  if (p.textLeftOut?.has(j)) return false;   // its text was not compared, so "nothing else changed" cannot be said of it (found by a review of the cut-back unstable-content rule)
   const b = p.base.elements[i].seen, h = p.head.elements[j].seen;
   // "Hidden or covered before": more than half of the five sample points.
   if (!b || (b.covered || 0) + (b.cut || 0) < 3 || (h && ((h.covered || 0) > 0 || (h.cut || 0) > 0))) return false;
@@ -307,7 +307,7 @@ export function holderIndex(f: Finding, els: CaptureElement[]): number {
   return at;
 }
 // Two findings placed that way are the same finding only when the part they report has the same size (at most 2 px in all) and lies at the same
-// place in its holder: its distance from the holder's left edge and from its top edge each differ by 2 px at most (review 16).
+// place in its holder: its distance from the holder's left edge and from its top edge each differ by 2 px at most (found by a review of the share count and finding matching).
 const sameSize = (a: Finding, b: Finding) => { const x = a.element?.box, y = b.element?.box; return !!x && !!y && Math.abs(x[2] - y[2]) + Math.abs(x[3] - y[3]) <= 2; };
 const samePlace = (a: [number, number] | undefined, b: [number, number] | undefined) => !!a && !!b && Math.abs(a[0] - b[0]) <= 2 && Math.abs(a[1] - b[1]) <= 2;
 const RANK = { info: 0, warning: 1, error: 2 };
@@ -321,7 +321,7 @@ const ruleKey = (f: Finding) => `${f.rule.checker}|${f.rule.id}`;
 //   not-compared                every finding of a capture whose screen was replaced (see REPLACED_MATCH_RATE)
 // A finding on a part of an element (placed by `holderIndex`) matches only a finding on the same part of the same element. It gets none of
 // the excuses: not "group" (it neither takes nor pays for one) and not "moved". It is never compared by anchor either, on either side
-// (review 17: that passed new errors): without a partner on its element a head part-finding is new, and a base part-finding explains nothing.
+// (a review of part-finding matching showed that this passed new errors): without a partner on its element a head part-finding is new, and a base part-finding explains nothing.
 // Returns the head and base findings that could not be placed on any element; the caller compares those by anchor.
 export function markByElements(p: Pairing, head: Finding[], base: Finding[]): { restHead: Finding[]; restBase: Finding[] } {
   const restHead: Finding[] = [], restBase: Finding[] = [];
@@ -351,7 +351,7 @@ export function markByElements(p: Pairing, head: Finding[], base: Finding[]): { 
     // The element only moved, with its neighbours (same size, text, colours, name, no more of it cut or covered), and more or less of it is now
     // inside the window or its scrolling box. A checker that looks only at what is in view then says of it what it said of the element that was there before.
     // A moved element that stayed fully in view gets no excuse: what a checker newly says about it is new.
-    // Not for a part-finding: the row only moved, but nothing says the part was there before (review 16, the blocker).
+    // Not for a part-finding: the row only moved, but nothing says the part was there before (the blocker of a review of the share count and finding matching).
     else if (!part && p.verdictOfHead[j] === 'moved' && p.crossedView.has(j)) { h.status = 'present'; h.matched = 'moved'; }
     else { h.status = 'new'; delete h.matched; }
   }

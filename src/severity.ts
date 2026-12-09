@@ -14,15 +14,15 @@ export function effectiveSeverity(checker: string, rule: string, native: Severit
   return native === 'error' && !policy.failsAlone.includes(`${checker}/${rule}`) ? 'warning' : native;
 }
 
-// "warningOnly": a rule the owner has ruled is never an error, not even as a new finding in a comparison. The checker's own word is capped
+// "warningOnly": a rule the author has decided is never an error, not even as a new finding in a comparison. The checker's own word is capped
 // before anything else reads it. Applied when a run is made and again when two saved runs are compared, so old runs follow the current list.
 export function capSeverity(checker: string, rule: string, native: Severity, policy: RulePolicy = RULE_POLICY): Severity {
   return native === 'error' && (policy.warningOnly || []).includes(`${checker}/${rule}`) ? 'warning' : native;
 }
 
-// Merges a computed policy with the one on file: "failsAlone" and "basis" come from the computed one. "warningOnly" and its note are the owner's,
+// Merges a computed policy with the one on file: "failsAlone" and "basis" come from the computed one. "warningOnly" and its note are the author's,
 // and "status" and "note" are written by hand: all four are kept as they are on file. Changes neither argument.
-// A "warningOnly" that is not a list of texts is refused: written back, it would cap other rules than the owner listed, or none.
+// A "warningOnly" that is not a list of texts is refused: written back, it would cap other rules than the author listed, or none.
 export function mergePolicy(computed: RulePolicy, existing: Partial<RulePolicy> | null | undefined): RulePolicy {
   const w: unknown = existing?.warningOnly;
   if (w !== undefined && !(Array.isArray(w) && w.every((x) => typeof x === 'string'))) throw new Error('the policy file\'s "warningOnly" must be a list of texts, each "checker/rule"; nothing was written');

@@ -57,12 +57,12 @@ test('lock: verify --blind passes only when the expect file was locked before th
   const e2 = v(clean, 'edit2'); assert.equal(e2.code, 1); assert.match(e2.out, /changed after it was locked/);
 });
 
-// ---- Review 10 ----
+// ---- Found by a review of page order, direction, unstable content and the lock ----
 const pay = (box = [0, 1000, 200, 40], o: Record<string, unknown> = {}) => el('button', box, { text: 'Pay now', interactive: true, role: 'button', contrast: 12, sel: 'main > button.pay', ...o });
 const page = (...more: unknown[]) => [...top, ...rows(() => '2 March', 10), ...more];
 const totals = (dir: string) => json(path.join(dir, 'diff.json')).totals.web;
 
-test('review 10, lock: the lock covers the workspace file, the summary, and refuses a file that already has a line added after review', () => {
+test('lock: the lock covers the workspace file, the summary, and refuses a file that already has a line added after review', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lock-ws-'));
   const base = writeRun(root, 'base', [...top, ...rows(() => '2 March')], [], '2026-01-01T00:00:00.000Z');
   const headEls = [el('div', [0, 0, 390, 1600], { sel: 'main', depth: 0 }), el('h1', [0, 0, 390, 40], { text: 'All orders' }), ...rows(() => '2 March')];
@@ -97,7 +97,7 @@ test('review 10, lock: the lock covers the workspace file, the summary, and refu
   const refused = run(['lock', '--expect', late, '--before', base]); assert.equal(refused.code, 1); assert.match(refused.out, /already has an accept line marked afterReview/); assert.equal(fs.existsSync(late + '.lock.json'), false);
 });
 
-// ---- Review 11 ----
+// ---- Found by a review of the first corrections to those rules ----
 test('direction over captures: a line is not met when the named element changed the other way on more captures than the asked way', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'votes-'));
   // Three widths. The filter box is 300 wide before; after, 200 at two widths and 340 at the third.
@@ -112,8 +112,8 @@ test('direction over captures: a line is not met when the named element changed 
   const rev = v('rev', after, before); assert.equal(rev.e.result, 'not-applied', rev.out); assert.match(rev.e.why, /for the smaller on 1 capture\(s\) and the other way on 2/); assert.equal(rev.code, 1);
 });
 
-// ---- Review 12 ----
-test('review 12: the opposite of a contrast line with atLeast is still seen', () => {
+// ---- Found by a review of the rewritten unstable rule and direction over captures ----
+test('the opposite of a contrast line with atLeast is still seen', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'atleast-'));
   const text = (c: number) => el('span', [0, 1100, 200, 20], { text: 'Terms apply', contrast: c, sel: 'main > span.terms' });
   const b = writeRun(root, 'b', page(text(3))), h = writeRun(root, 'h', page(text(5)));

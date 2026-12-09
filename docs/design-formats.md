@@ -38,7 +38,7 @@ One file per run. Top level: `schema`, `tool`, `run` (start, finish, checkers wi
 | `screen`, `state` | `orders.id`, `default` |
 | `conditions` | `{ "width": 320, "height": 568, "text": "largest", "theme": "dark" }` |
 | `element` | `{ "selector": "main > div.card > div.title", "anchor": "\"Order 1042\"", "box": [16, 80, 220, 14] }`, or `null` for a page-level finding |
-| `rule` | `{ "id": "clipped-line", "checker": "record-rules", "checkerVersion": "0.0.1", "licence": "…", "kind": "fit" }` |
+| `rule` | `{ "id": "clipped-line", "checker": "record-rules", "checkerVersion": "0.1.0", "licence": "…", "kind": "fit" }` |
 | `severity`, `checkerSeverity` | What the run acts on, and what the checker itself said. Each is `error`, `warning` or `info`. |
 | `measured`, `threshold` | `{ "value": 9.5, "unit": "px" }` against `{ "value": 2, "unit": "px", "source": "checker-default" }` |
 | `message` | One plain sentence. |
@@ -83,7 +83,7 @@ With a base, `verdict.newErrors` counts the new findings a checker calls an erro
 
 `checkerSeverity` is the checker's own word. `severity` is what a plain run acts on, after the severity policy in `src/rule-policy.json`.
 
-The rule (3 December, round three): a rule may fail a run on its own only when it is clean on the fixed pages of the test set and has at least one catch there. Every other rule fails a run only in compare mode, when the finding is new. A plain run is not a product mode; compare is.
+The rule (3 December 2026): a rule may fail a run on its own only when it is clean on the fixed pages of the test set and has at least one catch there. Every other rule fails a run only in compare mode, when the finding is new. A plain run is not a product mode; compare is.
 
 - The policy file lists the rules that have earned it (`failsAlone`, 18 rules today). The list is provisional: it is computed from one test set, the same one the tool is scored on (the file's `status` and `note`). `harness/policy-proposal.mjs` computes the list from the case run and the grid run on the test set and the reviewers' verdicts; nobody picks a rule by hand.
 - In a plain run, an error from any other rule has `severity: warning` and `checkerSeverity: error`. It does not fail the run.

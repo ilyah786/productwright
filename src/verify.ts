@@ -186,7 +186,7 @@ export function refusal(x: Expectation): string | null {
   if (x.element === undefined && x.pattern?.within === undefined && !values) return 'the expectation names no element and no pattern';
   if (x.change === 'appears' || x.change === 'goes') return x.direction ? `${x.change} says its direction by itself; leave "direction" out` : null;
   if (x.direction && !DIRECTIONS[x.change].includes(x.direction)) return `a ${x.change} change cannot go "${x.direction}"; say one of: ${DIRECTIONS[x.change].join(', ')}`;
-  // "Met" needs the direction: without one, a line is met by the change and by its reverse alike (review 9).
+  // "Met" needs the direction: without one, a line is met by the change and by its reverse alike (found by an independent review of the second-app write-up).
   if (!x.direction && !(fromOf(x) !== undefined && toOf(x) !== undefined)) return `the expectation does not say which way the ${x.change} changes: give a direction (${DIRECTIONS[x.change].join(', ')})${VALUED.includes(x.change) ? ', or the value before and after (from and to)' : ''}`;
   return null;
 }
@@ -253,7 +253,7 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
           const hit = x.change === 'appears' ? e.verdict === 'appeared' && inHead.has(at.head)
             : x.change === 'goes' ? e.verdict === 'gone' && inBase.has(at.base)
             // An element is named by what it is BEFORE the change, as `check` lists it: a text that changes is named by its old text.
-            // (Naming it also by what it is after the change let a line take elements that `check` never listed and that no share measured: review 8.)
+            // (Naming it also by what it is after the change let a line take elements that `check` never listed and that no share measured: found by a review of the combined share and the "worse" rule.)
             // A pattern with only `to` has nothing to name before the change, so it is named by what it took.
             : at.head >= 0 && (before === null ? inHead.has(at.head) : at.base >= 0 && inBase.has(at.base)) && e.changes.some((c) => answers(x, c) && fromTo(x, c));
           if (!hit && turned && x.change !== 'appears' && x.change !== 'goes' && at.head >= 0 && at.base >= 0 && inBase.has(at.base) && e.changes.some((c) => answers(turned, c))) against.add(where);
@@ -328,7 +328,7 @@ export function verify(expect: ExpectFile, head: FindingsFile, pairings: Map<str
         // An asked element: the asked measure and the measures tied to it are as asked. Anything else on it that got worse is a side-effect error.
         const tied = new Set<Measure>(xs.flatMap((q) => TIED[q.x.change]));
         // A change for the worse is answered only by an expectation that says "worse". An expectation with no direction, or a pattern over a
-        // whole region, does not make a worsened element "as asked" (review 6: one page-wide pattern passed a full regression).
+        // whole region, does not make a worsened element "as asked" (a review of side-effect grouping and pattern expectations: one page-wide pattern passed a full regression).
         // The diff calls an element worsened only when one of its changes is for the worse, so every worsened element with no "worse" line has a stray change.
         const stray = e.changes.filter((c) => c.direction === 'worse' && !xs.some((q) => q.x.direction === 'worse' && answers(q.x, c)));
         if (stray.length) return push('side-effect', `asked for (${xs.map((q) => q.id).join(', ')}), and it also got worse: ${stray.map(describe).join('; ')}`, true, xs[0].id);

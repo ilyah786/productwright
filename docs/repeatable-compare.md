@@ -1,6 +1,6 @@
 # Repeatable rendering and compare on Actual Budget
 
-3 December 2026, round two. App: Actual Budget (github.com/actualbudget/actual, MIT), run from its own dev server inside the network sandbox. The raw outputs of this round are not in the repository.
+3 December 2026. App: Actual Budget (github.com/actualbudget/actual, MIT), run from its own dev server inside the network sandbox. The raw outputs of these runs are not in the repository.
 
 ## 1. Two runs of the same commit
 
@@ -32,13 +32,13 @@ All runs with `--repeatable`. "New errors" are new findings that a checker calls
 | 9541, clean | budget, accounts, reports × 390, 1440 | 7,896 | 0 | **0** | | |
 | 9648, clean | budget, accounts, reports × 390, 1440 | 7,896 | 2 | **0** | | |
 
-Target met on the letter: zero new errors on both clean changes. It proves little: both changes touch custom-report logic only, which none of the checked screens opens, so these are two more same-picture pairs (the third review's point). The one change that moved layout, 9497, gave 15 false new errors out of 45.
+Target met on the letter: zero new errors on both clean changes. It proves little: both changes touch custom-report logic only, which none of the checked screens opens, so these are two more same-picture pairs (a point made by an independent review of these runs). The one change that moved layout, 9497, gave 15 false new errors out of 45.
 
 The hand-check:
 
-- **9511.** All 26 are the zero amounts at 1.13:1 to 1.19:1 contrast, on the budget table at both widths. The first comparison gave only 16, all from Layout Inspector, and only because that checker called the fixed commit's 4.1:1 a warning. Axe-core and renderlint flag the same cells as errors in both commits, so their 18 findings were "present": a fault that got much worse on an element already flagged was passing. The third review found this. Compare now treats a finding as new when its measured value is much farther from the threshold than in the base; that brought in axe-core's 10. Renderlint's 8 carry no measured value and are still "present".
+- **9511.** All 26 are the zero amounts at 1.13:1 to 1.19:1 contrast, on the budget table at both widths. The first comparison gave only 16, all from Layout Inspector, and only because that checker called the fixed commit's 4.1:1 a warning. Axe-core and renderlint flag the same cells as errors in both commits, so their 18 findings were "present": a fault that got much worse on an element already flagged was passing. The independent review of these runs found this. Compare now treats a finding as new when its measured value is much farther from the threshold than in the base; that brought in axe-core's 10. Renderlint's 8 carry no measured value and are still "present".
 - **9673.** All 34 are three colours the fix raised in the light theme: the mobile navigation labels (2.61:1), "Due" (2.9:1) and "Missed" (3.74:1). The fixed commit has none of them. Checked against the colour table in the change itself.
-- **9497.** 30 are on the squeezed "Add new rule", "Add new tag" and "Add new schedule" button: overlap of up to 109×28 px, the button under the search box, the column crushed. One of the 30 is a contrast finding on that button, which is the right element for the wrong reason. The other 15 are false. The fix makes the header one row taller, so the list below sits 36 px lower. About 5 of the 15 are a different table row cut by the bottom edge of the list; about 10 are rows that slid under the "Take the tour" notice or the sticky header, or label collisions (the third review's count). The same faults exist in both commits on other rows.
+- **9497.** 30 are on the squeezed "Add new rule", "Add new tag" and "Add new schedule" button: overlap of up to 109×28 px, the button under the search box, the column crushed. One of the 30 is a contrast finding on that button, which is the right element for the wrong reason. The other 15 are false. The fix makes the header one row taller, so the list below sits 36 px lower. About 5 of the 15 are a different table row cut by the bottom edge of the list; about 10 are rows that slid under the "Take the tour" notice or the sticky header, or label collisions (the count of that review). The same faults exist in both commits on other rows.
 - The payees screen gave no new error for 9497, though the change touches it.
 
 What the 15 false ones say about the finding id: it survives a wrapper and a move, but a rule that fires on "whichever row is under the notice or at the scroll edge" lands on a different element each time the page above changes height. The demo also never dismisses the app's welcome notice, which covers rows.
