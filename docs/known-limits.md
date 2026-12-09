@@ -17,7 +17,7 @@ Limits of single rules and their reasons are in `docs/compare-verify.md` (sectio
 | 2 | A control that moved, was renamed and broke reads as one gone, one appeared | Review of page order, direction, unstable content and the lock | This repository | Not known |
 | 3 | A control with no name and no stable id that moved and broke | Review of page order, direction, unstable content and the lock | This repository | Not known |
 | 4 | "Existing fault revealed" can set apart an error nothing measured explains | Reviews of page order and unstable content, and of their first corrections | This repository | Not known |
-| 5 | Any colour property answers a colour line of an expect file | Review of the first corrections to unstable content | This repository | Not known |
+| 5 | Any colour property answers a colour line of an expect file | Review of the corrections made after the review of page order, direction, unstable content and the lock | This repository | Not known |
 | 6 | A direction on box or place binds one axis only | Review of page order, direction, unstable content and the lock | This repository | Not known |
 | 7 | Direction rule counts captures; fitted to one failure, no held-out test | The runs of 4 December 2026 on eight changes | This repository | The rule: yes. On changes it was not written for: no |
 | 8 | One expect line's breadth is measured against the before capture only | Review of the fixes to how expect lines are measured | This repository | No |
@@ -44,7 +44,7 @@ Limits of single rules and their reasons are in `docs/compare-verify.md` (sectio
 | 29 | Share: plain text on the larger side takes named elements' pairs; `--strict` dodged (open item 1; `--strict` is provisional) | Review of the sentences about the share | This repository | No |
 | 30 | Share rounded before the 0.5 test: 501 of 1,001 not flagged (the 0.5 is provisional) | Review of the sentences about the share | This repository | No |
 | 31 | Differences between two runs of one commit that make no gap (selector, clip, window size, others) | Review of the volatile-name design | This repository | Not known |
-| 32 | A second run of the wrong commit is accepted | Reviews of the first corrections to unstable content, and of the cut-back rule | This repository | Not known |
+| 32 | A second run of the wrong commit is accepted | Reviews of the corrections made after the review of page order, direction, unstable content and the lock, and of the cut-back unstable-content rule | This repository | Not known |
 | 33 | The wrap rule only warns, so a real wrap fault does not fail | A decision by the author, 4 December 2026 | This repository | Yes |
 | 34 | First run: a screen touched by name that cannot be captured does not stop when a shared file is touched too; inner files say pass | Review of the first-run command's safety | The `first-run` command | No |
 | 35 | First run: an expect line with no screens is met on any one captured screen | Review of the first-run command | The `first-run` command | Not known |

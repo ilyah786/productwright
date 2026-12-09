@@ -7,6 +7,8 @@
 set -e
 here=$(cd "$(dirname "$0")/../.." && pwd)
 W=${1:?work folder}; SHA=${2:?commit}; PORT=${3:?port}; OUT=${4:?out folder}; shift 4
+# Absolute paths: git resolves a relative worktree path against the repository, not against the current folder.
+mkdir -p "$W" "$OUT"; W=$(cd "$W" && pwd); OUT=$(cd "$OUT" && pwd)
 WT="$W/wt/$SHA"
 [ -d "$W/repo/.git" ] || { echo "no clone of Actual Budget at $W/repo: clone it there first"; exit 2; }
 git -C "$W/repo" cat-file -e "$SHA^{commit}" 2>/dev/null || { echo "commit $SHA is not in $W/repo"; exit 2; }

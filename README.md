@@ -50,7 +50,7 @@ You need macOS (the runs use its `sandbox-exec` to close the network), Node 22.1
    demo/actual-budget/run-commit.sh work 2ee836c222104854e0dedb904f940f4a4aca4a22 5332 out/9497-after --only payees,rules,schedules,tags --widths 520,600,700 --text default --themes light --repeatable
    ```
 
-6. Verify the change against its expect file. It was written by a separate session from the change's description and diff and from the capture before the change, without seeing any comparison, and locked before the run after the change:
+6. Verify the change against its expect file. It was written by a separate session from the change's description and diff and from the capture before the change, and locked before the run after the change. The lock proves that order, not that the session saw nothing else: results of earlier runs of the same change were on the same disk ([`docs/round-eight.md`](docs/round-eight.md), section 6).
 
    ```bash
    node src/cli.ts verify --expect demo/actual-budget/expect-blind-3/9497.json --base out/9497-before/findings.json --head out/9497-after/findings.json --out out/9497-verify
