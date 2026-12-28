@@ -6,6 +6,7 @@ The numbers of the results on the test set and of the comparison on real changes
 
 | Folder | Holds |
 |---|---|
+| `failure-summary.md` | What the failure study behind the tool taught, in words only |
 | `testset/` | The test set: `README.md`, `cases/`, `src/`, `tools/`, `faults.json`. Its tree at test set commit `c8e7df1`, files only |
 | `testset-results/` | `tables.md`, `tables.json`, `candidates.json`, `judgement.json`, `axe-measured.json`, `policy-proposal.md`, `policy-proposal.json`, and the write-up `testset-results-2026-12-08.md` with the method and the limits |
 | `runs/` | Runs of the tool on Actual Budget, an open-source app. Its own `README.md` lists its numbers |
@@ -53,7 +54,7 @@ Eight merged changes in two open-source apps, Actual Budget and Apache Superset.
 
 ## Not published
 
-- No row of the failure log, and no score from the pages that were withdrawn.
+- The failure study and its log, and any score from the pages that were withdrawn.
 - No result for the tool with the 18-rule list: it has not been run on the test set.
 - The checkers' raw result files per page, the tool's captures and the run logs.
 - The run outputs of the comparison on real changes.
@@ -61,7 +62,7 @@ Eight merged changes in two open-source apps, Actual Budget and Apache Superset.
 ## Notes
 
 - The test set's `README.md` names a file `handoff/axe-measured.json`. That folder is not published. The measured rules are in `evidence/testset-results/`, in the file `axe-measured.json`, written by the harness.
-- The case ids (ADM, COM, RUN with a number) are the ids the failures have in the failure log.
+- The case ids (ADM, COM, RUN with a number) are only labels: they come from the private failure log.
 
 ## Limits
 

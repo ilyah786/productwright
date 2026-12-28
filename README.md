@@ -87,7 +87,7 @@ Every known way the tool can let a real fault pass, or fail a good change, is in
 
 ## Evidence
 
-[`evidence/`](evidence/README.md) holds the failure study the tool was built from, totals of its failure log, the test set of 54 pairs of pages, the results of the tool and fourteen published checkers on it, and the runs on Actual Budget. Each number there names the file it comes from.
+[`evidence/`](evidence/README.md) holds a [short summary](evidence/failure-summary.md) of the failure study the tool was built from, the test set of 54 pairs of pages, the results of the tool and fourteen published checkers on it, and the runs on Actual Budget. Each number in its README names the file it comes from.
 
 ## The loop on your own app
 
@@ -205,8 +205,9 @@ In a plain run only a rule that is clean on the fixed pages of the test set and 
 | `test/` | Tests, with their fixture pages |
 | `harness/` | The scripts that score the tool and fourteen published checkers on the test set |
 | `demo/` | Setup steps, drivers and expect files for the runs on Actual Budget and Apache Superset |
+| `.github/workflows/` | The checks run on each pull request |
 | `scripts/build.ts` | Writes `dist/`, the JavaScript the npm package holds |
-| `evidence/` | The failure study, totals of the failure log, the test set, the results on it, and the runs on Actual Budget |
+| `evidence/` | A short summary of the failure study, the test set, the results on it, and the runs on Actual Budget |
 
 ## Tests
 
@@ -216,4 +217,4 @@ scripts/sandboxed.sh npm test
 
 ## Licence
 
-Code: MIT, see [`LICENSE`](LICENSE). Evidence (`evidence/`): CC BY 4.0, except the programs of the test set, which are MIT; see [`evidence/LICENSE`](evidence/LICENSE). Copyright (c) 2026 Haider ilyas.
+Code: MIT, see [`LICENSE`](LICENSE). Evidence (`evidence/`): CC BY 4.0, except the programs of the test set, which are MIT; see [`evidence/LICENSE`](evidence/LICENSE). Copyright (c) 2026 Haider Ilyas.

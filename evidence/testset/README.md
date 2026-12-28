@@ -114,6 +114,6 @@ Two cases are under 16 px:
 - **Code is MIT:** the probes (wherever they appear, including the `probe` string inside each `case.json`), the tools in `tools/` (the checker, the measuring helpers and the build script `tools/build.mjs`), and the code in `src/cases/`.
 - **Pages and case data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):** `bug.html` and `fixed.html`, the other fields of each `case.json`, the page text in `src/cases/`, and `faults.json`.
 
-Copyright (c) 2026 Haider ilyas.
+Copyright (c) 2026 Haider Ilyas.
 
 MIT licence: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
