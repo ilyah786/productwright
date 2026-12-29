@@ -18,9 +18,9 @@ Every candidate was judged by AI reviewers, each a separate AI session. No perso
 |---|---|
 | The set's own check | 54 of 54 pass |
 | The set's lint of every fixed page at 320, 390, 768 and 1440 px | Nothing on any of the 54 fixed pages at any of the four widths |
-| Review of the diff `78618b3..2e95142` against the product | Pass. All 19 changed cases clean; the case files differ only in `axeRules` and `axeRulesOnFixed`; no path, address, product name or secret added |
-| Colour check on the pages | 302 colours, none new since `78618b3`. Against the product's web and iOS files: 4 exact matches, all black or white |
-| Colour check, wider (the product's Android files and its design documents) | 5 exact matches that are not grey, in ADM-026 (two), COM-206, COM-038 and COM-129. All five were replaced afterwards (section F). The old values are not given here |
+| Review of the diff `78618b3..2e95142` for private content | Pass. All 19 changed cases clean; the case files differ only in `axeRules` and `axeRulesOnFixed`; no path, address, private name or secret added |
+| Colour check on the pages | 302 colours, none new since `78618b3`. Against private code that the pages must not resemble: 4 exact matches, all black or white |
+| Colour check, wider (more of the same private code) | 5 exact matches that are not grey, in ADM-026 (two), COM-206, COM-038 and COM-129. All five were replaced afterwards (section F). The old values are not given here |
 
 ## B. axe-core on every page
 
@@ -148,7 +148,7 @@ The 19 changed cases. "E" caught by an error, "c" caught by a warning or a note,
 |---|---|
 | Diff of the pages | 12 files (8 pages, 4 sources). Every changed line changes one of the five colour values and nothing else |
 | New values | ADM-026 border `#d6cdbb`, ADM-026 content area `#f4efe6` (the value at `803c0e5` was changed again in `c8e7df1`), COM-206 `#d4a03c`, COM-038 `#e6e9ee`, COM-129 `#f5f6f8` |
-| Against the product: tracked files of the web, admin, API and native app repositories, the design documents, the marketing folder and the built CSS; hex, 0x and rgb forms | Four values: no match. `#f4efe6`: one match, as `rgb(244 239 230)`, a single step of a generated colour gradient in a test file. Not a palette entry, not in a design document |
+| Against the same private code, in full; hex, 0x and rgb forms | Four values: no match. `#f4efe6`: one match, as `rgb(244 239 230)`, a single step of a generated colour gradient in a test file. Not a colour of its design |
 | Own check, four cases | 4 of 4 pass; lint at 320, 390, 768 and 1440 px: nothing on the 4 fixed pages |
 | Rerun at tool commit `b1c9a8a`: fourteen checkers (all 19 configurations), tool by case and by grid, both pages | 0 pages errored |
 | Measured axe rules | File identical to the one at `2e95142` |
