@@ -13,7 +13,7 @@ export const recordRules: Checker = {
     for (const e of capture.elements) {
       if (!e.lines || !e.clip) continue;
       if (e.style.textOverflow === 'ellipsis' && e.style.whiteSpace === 'nowrap') continue;
-      const [cx, cy, cw, ch] = e.clip; let worst = 0, side = '';
+      const [, cy, cw, ch] = e.clip; let worst = 0, side = '';
       for (const [, ly, , lh] of e.lines) {
         const need = Math.max(t.clippedLinePx, 0.1 * lh);
         const bottomCut = ly + lh - (cy + ch), topCut = cy - ly;

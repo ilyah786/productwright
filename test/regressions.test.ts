@@ -215,7 +215,7 @@ test('verify: side effects are grouped by what changed and ordered by size; a pa
   assert.deepEqual(plain.sideEffectGroups.map((g) => g.count), [1, 3, 2]);
   assert.ok(plain.sideEffectGroups[0].what.includes('size -140,+0 px') && plain.sideEffectGroups[0].examples[0].anchor.includes('Save'));
   assert.ok(plain.sideEffectGroups[1].what.includes('rgb(200, 200, 200) -> rgb(90, 90, 90)'));
-  assert.deepEqual(plain.sideEffectGroups.map((g) => g.size), [...plain.sideEffectGroups.map((g) => g.size)].sort((a, b) => b - a), 'largest change first');
+  assert.deepEqual(plain.sideEffectGroups.map((g) => g.size), plain.sideEffectGroups.map((g) => g.size).sort((a, b) => b - a), 'largest change first');
   assert.equal(plain.sideEffectGroups.reduce((n, g) => n + g.count, 0), plain.byClient.web.sideEffects, 'every side effect is in one group');
   // A pattern on a property and its values names the three icons, wherever they are.
   const token = run([{ id: 'token', pattern: { from: 'rgb(200, 200, 200)', to: 'rgb(90, 90, 90)' }, change: 'colour' }]);

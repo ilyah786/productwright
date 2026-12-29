@@ -4,9 +4,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { capSeverity, effectiveSeverity, RULE_POLICY } from '../src/severity.ts';
 import { compareFiles } from '../src/compare.ts';
 import type { FindingsFile, Finding } from '../src/types.ts';

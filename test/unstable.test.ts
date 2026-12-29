@@ -185,12 +185,12 @@ test('a second run that is the other side of the comparison, the same run, made 
 test('test holes: a capture missing in a second run, a second run with no captures or other clock settings, and volatile elements that went', () => {
   const root = tmp(); const els = [...top(), ...rows(() => '2 March'), button()];
   const b1 = writeRun(root, 'b1', els), h1 = writeRun(root, 'h1', els);
-  const b2 = writeRun(root, 'b2', els); fs.rmSync(path.join(root, 'b2', 'captures', 'orders', 'c.json')); fs.mkdirSync(path.join(root, 'b2', 'captures', 'other'), { recursive: true });
+  writeRun(root, 'b2', els); fs.rmSync(path.join(root, 'b2', 'captures', 'orders', 'c.json')); fs.mkdirSync(path.join(root, 'b2', 'captures', 'other'), { recursive: true });
   fs.writeFileSync(path.join(root, 'b2', 'captures', 'other', 'c.json'), JSON.stringify({ schema: 'capture/0.2', client: 'web', screen: { id: 'other', state: 'default' }, conditions: cond, got, elements: els }));
   const noCap = cmp(root, b1, h1, path.join(root, 'b2'), null); assert.equal(noCap.code, 1, noCap.out); assert.ok(gaps(noCap).some((g) => /no capture at 390x844-default-light in the second run of the base commit/.test(g)));
-  const b3 = writeRun(root, 'b3', els); fs.rmSync(path.join(root, 'b3', 'captures'), { recursive: true });
+  writeRun(root, 'b3', els); fs.rmSync(path.join(root, 'b3', 'captures'), { recursive: true });
   const none = cmp(root, b1, h1, path.join(root, 'b3'), null); assert.equal(none.code, 1, none.out); assert.ok(gaps(none).some((g) => /has no saved captures/.test(g)));
-  const b4 = writeRun(root, 'b4', els); const ff = path.join(root, 'b4', 'findings.json'); const f = json(ff); f.run.repeat = { seed: 7 }; fs.writeFileSync(ff, JSON.stringify(f));
+  writeRun(root, 'b4', els); const ff = path.join(root, 'b4', 'findings.json'); const f = json(ff); f.run.repeat = { seed: 7 }; fs.writeFileSync(ff, JSON.stringify(f));
   const clock = cmp(root, b1, h1, path.join(root, 'b4'), null); assert.equal(clock.code, 1, clock.out); assert.ok(gaps(clock).some((g) => /clock, seed and network settings/.test(g)));
 });
 
@@ -226,7 +226,7 @@ test('verify with a screen map, a second run and --strict (a review of the volat
   const bare = v(b1, h1, ['--base-repeat', b2, '--head-repeat', h2]); assert.equal(bare.code, 1, bare.out); assert.equal(bare.f.pass, false); assert.ok(bare.f.gaps.some((g: { reason: string }) => /^unstable: .*between the two runs of the base commit/.test(g.reason)));
   assert.ok(bare.f.gaps.some((g: { reason: string }) => /of the head commit/.test(g.reason))); assert.equal(bare.f.expectations[0].result, 'as-asked'); assert.ok(bare.u.suggested.some((x: { seen: string }) => x.seen === 'between two runs of one commit'));
   // The map does not excuse anything else: a second run whose button has another width is a gap.
-  const jit = v(b1, h1, ['--screens', map, '--base-repeat', writeRun(root, 'b3', page(ago(6), button([0, 1000, 118, 40])))]); assert.equal(jit.code, 1, jit.out); assert.ok(jit.f.gaps.some((g: { reason: string }) => /^unstable/.test(g.reason)));
+  const jit = v(b1, h1, ['--screens', map, '--base-repeat', writeRun(root, 'b3', page(ago(6), button([0, 1000, 118, 40])))]); assert.equal(jit.code, 1, jit.out); assert.ok(jit.f.gaps.some((g: { reason: string }) => g.reason.startsWith('unstable')));
   // A name that is too wide: flagged, and a failure only with --strict.
   const flagged = v(b1, h1, ['--screens', wide]); assert.equal(flagged.code, 0, flagged.out); assert.match(flagged.out, /flag: orders: too broad/);
   const strict = v(b1, h1, ['--screens', wide, '--strict']); assert.equal(strict.code, 1, strict.out); assert.equal(strict.f.pass, false); assert.ok(strict.f.gaps.some((g: { reason: string }) => /too broad/.test(g.reason)));
