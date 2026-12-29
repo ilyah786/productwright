@@ -6,9 +6,9 @@
 //      its own text and its own accessible name, in every comparison. Nothing else about it, and nothing about any other element.
 //      An element is volatile only when a name matches it before AND after.
 //   3. A suggestion is never applied. It is copied by hand into the screen map with a reason.
-//   4. The share of a screen's elements with a text or a volatile name that is named volatile is printed when a name matched: one line, for the largest share (and in each flag). A named element counts
-//      whether it has a text before, after or neither. The share is taken over the smaller of the two sides' counts, rounded to
-//      three places. Texts that a change adds can lower it (docs/compare-verify.md 6b). Over VOLATILE_SHARE after rounding it is flagged as too broad; that fails only with --strict. Provisional.
+//   4. The share of a screen's elements with a text or a volatile name that is named volatile is printed when a name matched on both sides: one line, for the largest share (and in each flag). A named element counts
+//      whether it has a text or not, and whatever it was paired with. Named elements and all elements are counted on each side, and the
+//      smaller number of each is used; the share is rounded to three places. Texts added to the smaller side can lower it (docs/compare-verify.md 6b). Over VOLATILE_SHARE after rounding it is flagged as too broad; that fails only with --strict. Provisional.
 // The tool cannot know which commit a run was made from; that a second run is of the same commit is for whoever makes the runs to see to.
 import path from 'node:path';
 import fs from 'node:fs';
@@ -124,8 +124,8 @@ export function stability(pairings: Map<string, Pairing>, o: { baseRepeat: strin
       for (const t of x.w.texts) suggest(mine.elements[t.i].text || '', 'between two runs of one commit', screen, t.ex);
       if (x.w.count) gap(screen, `unstable: at ${at}, ${x.w.count} difference(s) between the two runs of the ${which} commit (${x.w.texts.length} of them a text). Nothing is left out for them, so the comparison cannot be trusted there. e.g. ${x.w.examples.join('; ')}.${x.w.texts.length ? ' If a text is a clock or a counter, name it volatile in the screen map: a suggestion is in unstable.json.' : ''}`); }
     // 2. Named elements: their own text and name are not compared.
-    const left = new Set<number>(), leftBase = new Set<number>(); const listed = new Set<string>();
-    p.head.elements.forEach((e, j) => { const i = p.baseOf[j]; if (i < 0 || !isVolatile(e, vol) || !isVolatile(p.base.elements[i], vol)) return; left.add(j); leftBase.add(i);
+    const left = new Set<number>(); const listed = new Set<string>();
+    p.head.elements.forEach((e, j) => { const i = p.baseOf[j]; if (i < 0 || !isVolatile(e, vol) || !isVolatile(p.base.elements[i], vol)) return; left.add(j);
       if (!listed.has(e.sel)) { listed.add(e.sel); file.leftOut.push({ client: p.diff.client, screen, at, anchor: anchorOf(e), selector: e.sel, why: 'named volatile in the screen map', example: (e.text || e.name || '').slice(0, 160) }); } });
     p.textLeftOut = left;
     const keep = p.diff.elements.map((e, k) => { const a = p.at[k]; if (a.base < 0 || a.head < 0) return true;   // an element that appeared or went is never left out
@@ -135,15 +135,18 @@ export function stability(pairings: Map<string, Pairing>, o: { baseRepeat: strin
       p.verdictOfHead[a.head] = undefined; return false; });
     p.diff.elements = p.diff.elements.filter((_, k) => keep[k]); p.at = p.at.filter((_, k) => keep[k]);
     const counts = { changed: 0, moved: 0, worsened: 0, appeared: 0, gone: 0 }; for (const e of p.diff.elements) counts[e.verdict]++; p.diff.counts = counts;
-    if (!left.size) continue;
     // 4. The share of the screen's elements with a text or a volatile name that is named volatile.
-    // Counted over elements, not over the texts that are left: every named element counts, whether it has a text before, after, or neither
-    // (a review of the volatile-name design: a name that covers elements whose text went was not counted). "Of": the elements that say something (a text), and the named ones,
-    // on the side that has fewer of them (a review of the share count and finding matching: over the larger side, 60 plain texts added by a change hid a name that covered the rest).
-    const said = (c: Capture, named: Set<number>) => c.elements.filter((e, k) => (e.text || '').trim() || named.has(k)).length;
-    const of = Math.max(left.size, Math.min(said(p.head, left), said(p.base, leftBase))), share = of ? Math.round((left.size / of) * 1000) / 1000 : 0, tooBroad = share > VOLATILE_SHARE;
-    file.byCapture.push({ client: p.diff.client, screen, at, volatile: left.size, of, share, tooBroad });
-    if (tooBroad) file.tooBroad.push({ screen, reason: `too broad: at ${at}, ${left.size} of the ${of} elements with a text or a volatile name (${Math.round(share * 100)}%) are named volatile, more than ${Math.round(VOLATILE_SHARE * 100)}%. Too little of the screen's text was compared; narrow the volatile names` });
+    // Each side is counted on its own, and which element was paired with which plays no part: a plain text added by a change can take the
+    // pair of a named element, and a count over the pairs then loses that name (a review of the sentences about the share).
+    // A named element counts whether it has a text or not (a review of the volatile-name design). Both numbers are the smaller of the two
+    // sides' (a review of the share count and finding matching: over the larger side, 60 plain texts added by a change hid a name that
+    // covered the rest). So a plain text added to the side that has more of them changes neither number.
+    const count = (c: Capture) => { let named = 0, of = 0; for (const e of c.elements) { const v = isVolatile(e, vol); if (v) named++; if (v || (e.text || '').trim()) of++; } return { named, of }; };
+    const cb = count(p.base), ch = count(p.head), named = Math.min(cb.named, ch.named), of = Math.min(cb.of, ch.of);
+    if (!named) continue;
+    const share = Math.round((named / of) * 1000) / 1000, tooBroad = share > VOLATILE_SHARE;
+    file.byCapture.push({ client: p.diff.client, screen, at, volatile: named, of, share, tooBroad });
+    if (tooBroad) file.tooBroad.push({ screen, reason: `too broad: at ${at}, ${named} of the ${of} elements with a text or a volatile name (${Math.round(share * 100)}%) are named volatile, more than ${Math.round(VOLATILE_SHARE * 100)}%. Too little of the screen's text was compared; narrow the volatile names` });
   }
   // Findings that one run of a commit reports and the other does not. Nothing is set aside for them.
   for (const [S, mine, which] of [[B, o.base, 'base'], [H, o.head, 'head']] as const) { if (!S) continue;
@@ -155,7 +158,7 @@ export function stability(pairings: Map<string, Pairing>, o: { baseRepeat: strin
 
 export function printUnstable(u: UnstableFile, repeats: boolean, strict = false) {
   if (repeats) console.log(u.gaps.some((g) => /^unstable/.test(g.reason)) ? '  unstable: two runs of one commit differ; nothing was left out for it (see the gaps)' : '  unstable: nothing differs between the two runs of a commit that were given');
-  if (u.leftOut.length) { const top = [...u.byCapture].sort((a, b) => b.share - a.share)[0];
+  if (u.byCapture.length) { const top = [...u.byCapture].sort((a, b) => b.share - a.share)[0];
     console.log(`  volatile, not compared: the own text and accessible name of ${u.leftOut.length} element(s) named volatile in the screen map; largest share of one screen's elements with a text or a volatile name: ${Math.round(top.share * 1000) / 10}% (${top.screen} ${top.at})`); }
   for (const t of u.tooBroad.slice(0, 4)) console.log(`  ${strict ? 'gap' : 'flag'}: ${t.screen}: ${t.reason}${strict ? '' : ' (fails with --strict)'}`);
   for (const s of u.suggested.slice(0, 5)) console.log(`  suggested volatile name (${s.elements} element(s) ${s.seen}, e.g. ${s.example}): ${JSON.stringify(s.volatile.textMatches)}`);
@@ -172,7 +175,7 @@ export function applyStability(flags: Record<string, string | true>, pairings: M
   for (const g of file.gaps) head.coverage.gaps.push(g);
   if (flags.strict) for (const g of file.tooBroad) head.coverage.gaps.push(g);
   const repeats = !!(baseRepeat || headRepeat);
-  if (!repeats && !file.leftOut.length && !file.suggested.length) return null;
+  if (!repeats && !file.byCapture.length && !file.suggested.length) return null;
   if (outDir) fs.writeFileSync(path.join(outDir, 'unstable.json'), JSON.stringify(file, null, 1));
   return { file, summary: { leftOut: 0, volatile: file.leftOut.length, captures: file.byCapture.length, suggested: file.suggested.length } };
 }

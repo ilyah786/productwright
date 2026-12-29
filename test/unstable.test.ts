@@ -289,3 +289,33 @@ test('a limit that stands: counted over the smaller side, a screen with few text
   // It fails only with --strict.
   assert.equal(cmp(root, b, h, null, null, ['--screens', wide, '--strict']).code, 1);
 });
+
+// Found by a review of the sentences about the share. A plain text with the tag of a named element, standing before it, is paired with it.
+test('a plain text that takes the pair of a named element does not lower the share, so --strict cannot be dodged with it', () => {
+  const root = tmp(); const map = mapOf(root, AGO);
+  // 30 rows: a time, and a button that has a name and no text, so that the screen is not taken for a replaced one. The first `notes` rows have a plain text before the time.
+  const page = (when: (k: number) => string, notes = 0) => [...top(), ...Array.from({ length: 30 }, (_, k) => [
+    ...(k < notes ? [el('span', [0, 60 + k * 30, 200, 20], { text: 'Late', sel: `main > span.note:nth-of-type(${k})` })] : []),
+    el('span', [220, 60 + k * 30, 100, 20], { text: when(k), sel: `main > span.when:nth-of-type(${k})` }),
+    el('button', [340, 60 + k * 30, 30, 24], { role: 'button', interactive: true, name: `Open order ${k}`, sel: `main > button:nth-of-type(${k})` })]).flat()];
+  const time = (m: number) => (k: number) => `${m + k} minutes ago`;
+  const before = page(time(5));
+  for (const added of [1, 15, 30]) {
+    const after = page(time(105), added);
+    // The texts are on the larger side, whichever run that is.
+    for (const [name, base, head] of [['added', before, after], ['removed', after, before]] as const) {
+      const at = `${added} texts ${name}`; const b = writeRun(root, `b${n++}`, base), h = writeRun(root, `h${n++}`, head);
+      const r = cmp(root, b, h, null, null, ['--screens', map]); assert.equal(r.code, 0, `${at}: ${r.out}`);
+      assert.match(r.out, /largest share of one screen's elements with a text or a volatile name: 96\.8% \(orders 390x844-default-light\)/, `${at}: ${r.out}`);
+      assert.match(r.out, /flag: orders: too broad: at 390x844-default-light, 30 of the 31 elements with a text or a volatile name \(97%\)/, `${at}: ${r.out}`);
+      assert.deepEqual([r.u.byCapture[0].volatile, r.u.byCapture[0].of], [30, 31], at);
+      // The share counts names; what is left out still needs a name on both sides of the pair.
+      assert.equal(r.u.leftOut.length, 30 - added, at);
+      const strict = cmp(root, b, h, null, null, ['--screens', map, '--strict']); assert.equal(strict.code, 1, `${at}: ${strict.out}`); assert.ok(gaps(strict).some((g) => /too broad/.test(g)), at);
+    }
+  }
+  // Names that match on one side only leave nothing out, so there is no share: the times became dates.
+  const dates = page((k) => `${k + 1} March`);
+  const none = cmp(root, writeRun(root, 'one', before), writeRun(root, 'other', dates), null, null, ['--screens', map, '--strict']);
+  assert.equal(none.code, 0, none.out); assert.doesNotMatch(none.out, /share|too broad/);
+});

@@ -41,7 +41,7 @@ Limits of single rules and their reasons are in `docs/compare-verify.md` (sectio
 | 26 | A volatile name is not covered by the lock | Stated since it was built | This repository | Not known |
 | 27 | A volatile name as wide as its matcher; under half a screen nothing flags it | Stated since it was built | This repository | Not known |
 | 28 | Share: texts added to the smaller side take a screen from flagged to not flagged | Review of the corrections to part-finding matching and the share | This repository | Not known |
-| 29 | Share: plain text on the larger side takes named elements' pairs; `--strict` dodged (open item 1; `--strict` is provisional) | Review of the sentences about the share | This repository | No |
+| 29 | Share: plain text on the larger side takes named elements' pairs; `--strict` dodged | Review of the sentences about the share | Corrected in this version: names are counted on each side, not over the pairs (section 6b of `compare-verify.md`). | Yes |
 | 30 | Share rounded before the 0.5 test: 501 of 1,001 not flagged (the 0.5 is provisional) | Review of the sentences about the share | This repository | No |
 | 31 | Differences between two runs of one commit that make no gap (selector, clip, window size, others) | Review of the volatile-name design | This repository | Not known |
 | 32 | A second run of the wrong commit is accepted | Reviews of the corrections made after the review of page order, direction, unstable content and the lock, and of the cut-back unstable-content rule | This repository | Not known |
