@@ -109,6 +109,7 @@ On eight merged changes to two open-source apps, Actual Budget and Apache Supers
 | [How it is built](docs/architecture.md) | One page, with a diagram |
 | [How verdicts are decided](docs/compare-verify.md) | In full, with what each rule misses |
 | [Known limits](docs/known-limits.md) | Every known way it can be wrong |
+| [Changelog](CHANGELOG.md) | What changed for users |
 | [Contributing](CONTRIBUTING.md) | Set up, test, send a change |
 
 ## Licence

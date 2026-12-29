@@ -53,7 +53,7 @@ Captures and `findings.json` hold the texts and addresses of the screens they we
 - **One subject for each pull request.** For anything large, open an issue first.
 - **A fix starts with a test that fails.** Add it to the file in `test/` that covers that part, see it fail, then fix the code.
 - **A new or changed rule needs evidence.** Show a page where it finds the fault, and the same page without the fault where it stays silent (`test/fixtures/pages/`). A rule may fail a plain run alone only when it is on the list in `src/rule-policy.json`, which is computed from the test set by `harness/policy-proposal.mjs` and not written by hand.
-- **The docs say what the code does.** Change them in the same pull request. A limit you find and do not correct gets a row in `docs/known-limits.md`.
+- **The docs say what the code does.** Change them in the same pull request. A limit you find and do not correct gets a row in `docs/known-limits.md`. A change a user would notice gets a line in [`CHANGELOG.md`](CHANGELOG.md).
 - **No model takes part in a verdict.** The same two captures must always give the same result.
 - **Ask before adding a package.** Every package is pinned to one version and its licence is listed. After a change to the packages, run `node scripts/licences.ts`, which writes [`LICENCES.md`](LICENCES.md) again.
 
