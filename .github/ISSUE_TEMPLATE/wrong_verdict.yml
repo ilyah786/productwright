@@ -1,0 +1,44 @@
+name: Wrong verdict
+description: The tool passed a real fault, or failed a good change
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Known cases are listed in `docs/known-limits.md`. Please look there first.
+        Captures and `findings.json` hold the texts and addresses of your screens. Remove anything private before you attach them.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options:
+        - A real fault passed
+        - A good change failed
+    validations:
+      required: true
+  - type: textarea
+    id: page
+    attributes:
+      label: The page
+      description: The smallest page, or the page before and after the change, that shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command and what it printed
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The tool's version or commit, Node, and macOS.
+    validations:
+      required: true

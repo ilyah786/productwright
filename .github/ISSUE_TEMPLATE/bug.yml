@@ -1,0 +1,24 @@
+name: Something broke
+description: A command crashed, would not start, or did not do what the docs say
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: The command and what it printed
+      description: Remove anything private first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The tool's version or commit, Node, and macOS.
+    validations:
+      required: true

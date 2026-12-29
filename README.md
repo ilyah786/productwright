@@ -215,6 +215,8 @@ In a plain run only a rule that is clean on the fixed pages of the test set and 
 scripts/sandboxed.sh npm test
 ```
 
+How to set up, test and send a change: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Licence
 
 Code: MIT, see [`LICENSE`](LICENSE). Evidence (`evidence/`): CC BY 4.0, except the programs of the test set, which are MIT; see [`evidence/LICENSE`](evidence/LICENSE). Copyright (c) 2026 Haider Ilyas.
