@@ -26,11 +26,11 @@
     "prepack": "node scripts/build.ts"
   },
   "dependencies": {
+    "@playwright/test": "1.62.1",
     "@spelech/playwright-layout-inspector": "1.0.0",
     "@yitec/renderlint": "0.2.0",
-    "ajv": "8.17.1",
+    "ajv": "8.21.0",
     "axe-core": "4.13.0",
-    "playwright": "1.62.1",
-    "@playwright/test": "1.62.1"
+    "playwright": "1.62.1"
   }
 }

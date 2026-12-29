@@ -12,14 +12,14 @@ MPL-2.0 (axe-core) is a file-level copyleft licence: the package is used unchang
 | @yitec/renderlint | 0.2.0 | MIT | wrapped checker |
 | axe-core | 4.13.0 | MPL-2.0 | wrapped checker |
 | fsevents | 2.3.2 | MIT | indirect, optional |
-| fast-deep-equal | 3.1.3 | MIT | indirect |
+| fast-deep-equal | 3.1.5 | MIT | indirect |
 | fast-uri | 3.1.9 | BSD-3-Clause | indirect |
 | json-schema-traverse | 1.0.0 | MIT | indirect |
 | playwright-core | 1.62.1 | Apache-2.0 | indirect |
 | pngjs | 7.0.0 | MIT | indirect |
 | require-from-string | 2.0.2 | MIT | indirect |
 | @playwright/test | 1.62.1 | Apache-2.0 | direct |
-| ajv | 8.17.1 | MIT | direct |
+| ajv | 8.21.0 | MIT | direct |
 | playwright | 1.62.1 | Apache-2.0 | direct |
 
 ## Written independently: how much of an element can be seen
