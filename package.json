@@ -4,6 +4,14 @@
   "private": true,
   "description": "Verifies the screens a code change touches: picks them, opens each across sizes, text sizes and themes, runs checkers, returns findings an agent can fix against.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilyah786/productwright.git"
+  },
+  "homepage": "https://github.com/ilyah786/productwright#readme",
+  "bugs": {
+    "url": "https://github.com/ilyah786/productwright/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.18"

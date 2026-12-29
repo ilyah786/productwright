@@ -20,7 +20,9 @@ FAIL  The order summary shows the discount, and the total takes it off.
 - **What could not be checked is a failure**, not a pass.
 - **It says what it misses.** Every known way it can be wrong is in [`docs/known-limits.md`](docs/known-limits.md).
 
-Version 0.1.0: early, web only, and tried on macOS only. Not on npm.
+Version 0.1.0: early, web only, and tried on macOS only.
+
+**On npm:** [`productwright`](https://www.npmjs.com/package/productwright) is this project's package. So far it holds only 0.0.0, a placeholder with no tool in it. Version 0.1.0 is not released there yet, so for now use a clone of this repository, as below.
 
 ## Try it in a minute
 
