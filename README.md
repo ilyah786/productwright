@@ -193,6 +193,8 @@ In a plain run only a rule that is clean on the fixed pages of the test set and 
 
 ## Layout
 
+How the parts work together, with a diagram: [`docs/architecture.md`](docs/architecture.md).
+
 | Path | Holds |
 |---|---|
 | `src/constants.ts` | The name, version, schema versions, grid and thresholds |
