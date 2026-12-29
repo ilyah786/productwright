@@ -148,7 +148,6 @@ An accept line needs the rule, the element, the screens and a reason; it can nam
 | contrast | better, worse; larger, smaller | as the comparison judges it against the target; or the ratio |
 | visibility | better, worse | as the comparison judges it |
 | text, name, role | added, removed | from nothing, or to nothing; else `from` and `to` |
-
 | appears, goes | none | they say it by themselves |
 
 `better` and `worse` are also taken where the comparison judges a change for the better or the worse: on size, place, box and name.
