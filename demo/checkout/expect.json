@@ -1,0 +1,9 @@
+{
+  "schema": "expect/0.2",
+  "summary": "The order summary shows the discount, and the total takes it off.",
+  "changes": [
+    { "id": "discount-line", "element": { "text": "Discount" }, "change": "appears" },
+    { "id": "discount-amount", "element": { "text": "-$3.00" }, "change": "appears" },
+    { "id": "total", "element": { "text": "$22.00" }, "change": "text", "from": "$22.00", "to": "$19.00" }
+  ]
+}
