@@ -56,7 +56,7 @@ function nextPages(root: string, pagesDir: string): Screen[] {
 function fileRoutes(root: string, routesDir: string): Screen[] {
   const all = walk(routesDir).filter((f) => CODE.includes(path.extname(f)) && !isTest(f) && !/\/-/.test(rel(routesDir, f)));
   const info = all.map((f) => {
-    const raw = rel(routesDir, f).replace(/\.[a-z]+$/, '').replace(/\[\.\]/g, '\u0000').split(/[./]/).map((s) => s.replace(/\u0000/g, '.'));
+    const raw = rel(routesDir, f).replace(/\.[a-z]+$/, '').replace(/\[\.\]/g, '\u0000').split(/[./]/).map((s) => s.replaceAll('\u0000', '.'));
     return { f, raw };
   });
   const out: Screen[] = [];

@@ -25,6 +25,10 @@ npm run typecheck
 ```
 
 ```bash
+npm run lint
+```
+
+```bash
 npm run build
 ```
 

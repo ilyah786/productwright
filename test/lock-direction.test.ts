@@ -58,9 +58,7 @@ test('lock: verify --blind passes only when the expect file was locked before th
 });
 
 // ---- Found by a review of page order, direction, unstable content and the lock ----
-const pay = (box = [0, 1000, 200, 40], o: Record<string, unknown> = {}) => el('button', box, { text: 'Pay now', interactive: true, role: 'button', contrast: 12, sel: 'main > button.pay', ...o });
 const page = (...more: unknown[]) => [...top, ...rows(() => '2 March', 10), ...more];
-const totals = (dir: string) => json(path.join(dir, 'diff.json')).totals.web;
 
 test('lock: the lock covers the workspace file, the summary, and refuses a file that already has a line added after review', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lock-ws-'));

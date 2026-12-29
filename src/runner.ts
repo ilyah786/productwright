@@ -102,7 +102,7 @@ export function sameScreen(asked: string, landed: string): boolean {
 export async function run(targets: Target[], opts: RunOptions): Promise<{ file: FindingsFile; timings: Timing[] }> {
   const startedAt = new Date().toISOString();
   const checkers: Checker[] = [...pickCheckers(opts.checkers), ...(opts.extraCheckers || [])];
-  const thresholds: Thresholds = { ...DEFAULT_THRESHOLDS, ...(opts.thresholds || {}) };
+  const thresholds: Thresholds = { ...DEFAULT_THRESHOLDS, ...opts.thresholds };
   const thresholdSource = Object.fromEntries(Object.keys(DEFAULT_THRESHOLDS).map((k) => [k, opts.thresholds && k in opts.thresholds ? 'config' : 'checker-default'])) as CheckerContext['thresholdSource'];
   fs.mkdirSync(opts.outDir, { recursive: true });
   const tmpDir = path.join(opts.outDir, 'tmp'); fs.mkdirSync(tmpDir, { recursive: true });

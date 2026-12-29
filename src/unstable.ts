@@ -43,7 +43,7 @@ const texty = (c: Change) => c.measure === 'text' && c.what === 'text' && typeof
 const rawOf = (e: CaptureElement) => JSON.stringify([e.tag, e.role || '', !!e.interactive, e.depth ?? -1, Object.entries(e.style || {}).sort(), e.marks || []]);
 const FIELDS = ['testId', 'id', 'role', 'name', 'nameContains', 'text', 'textContains', 'tag', 'selectorContains', 'textMatches', 'reason'];
 const shape = (s: string) => s.replace(/\d+/g, '#');
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const patternOf = (text: string) => '^' + esc(shape(text)).replace(/#/g, '\\d+') + '$';
 export const NEEDS_REASON = /^(FILL IN|NEEDS APPROVAL)/i;
 
@@ -157,7 +157,7 @@ export function stability(pairings: Map<string, Pairing>, o: { baseRepeat: strin
 }
 
 export function printUnstable(u: UnstableFile, repeats: boolean, strict = false) {
-  if (repeats) console.log(u.gaps.some((g) => /^unstable/.test(g.reason)) ? '  unstable: two runs of one commit differ; nothing was left out for it (see the gaps)' : '  unstable: nothing differs between the two runs of a commit that were given');
+  if (repeats) console.log(u.gaps.some((g) => g.reason.startsWith('unstable')) ? '  unstable: two runs of one commit differ; nothing was left out for it (see the gaps)' : '  unstable: nothing differs between the two runs of a commit that were given');
   if (u.byCapture.length) { const top = [...u.byCapture].sort((a, b) => b.share - a.share)[0];
     console.log(`  volatile, not compared: the own text and accessible name of ${u.leftOut.length} element(s) named volatile in the screen map; largest share of one screen's elements with a text or a volatile name: ${Math.round(top.share * 1000) / 10}% (${top.screen} ${top.at})`); }
   for (const t of u.tooBroad.slice(0, 4)) console.log(`  ${strict ? 'gap' : 'flag'}: ${t.screen}: ${t.reason}${strict ? '' : ' (fails with --strict)'}`);

@@ -1,6 +1,6 @@
 # Licences of everything this tool installs
 
-Written by `node scripts/licences.ts` from package-lock.json and each package's own package.json. 13 packages, and 24 more that only work on the tool needs.
+Written by `node scripts/licences.ts` from package-lock.json and each package's own package.json. 13 packages, and 44 more that only work on the tool needs.
 
 No GPL, AGPL or SSPL package is installed.
 
@@ -24,10 +24,29 @@ MPL-2.0 (axe-core) is a file-level copyleft licence: the package is used unchang
 
 ## Only for development
 
-These check the types of the source. A clone installs them; the npm package does not. npm installs only the optional package that fits the machine.
+These check the source: its types, and likely mistakes. A clone installs them; the npm package does not. npm installs only the optional package that fits the machine.
 
 | Package | Version | Licence | Role |
 |---|---|---|---|
+| @oxlint/binding-android-arm-eabi | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-android-arm64 | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-darwin-arm64 | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-darwin-x64 | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-freebsd-x64 | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-arm-gnueabihf | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-arm-musleabihf | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-arm64-gnu | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-arm64-musl | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-ppc64-gnu | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-riscv64-gnu | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-riscv64-musl | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-s390x-gnu | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-x64-gnu | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-linux-x64-musl | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-openharmony-arm64 | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-win32-arm64-msvc | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-win32-ia32-msvc | 1.99.0 | MIT | indirect, optional |
+| @oxlint/binding-win32-x64-msvc | 1.99.0 | MIT | indirect, optional |
 | @typescript/typescript-aix-ppc64 | 7.1.2 | Apache-2.0 | indirect, optional |
 | @typescript/typescript-android-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
 | @typescript/typescript-darwin-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
@@ -51,6 +70,7 @@ These check the types of the source. A clone installs them; the npm package does
 | @typescript/typescript-win32-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
 | undici-types | 6.21.0 | MIT | indirect |
 | @types/node | 22.20.8 | MIT | direct |
+| oxlint | 1.99.0 | MIT | direct |
 | typescript | 7.1.2 | Apache-2.0 | direct |
 
 ## Written independently: how much of an element can be seen

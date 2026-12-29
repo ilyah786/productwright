@@ -28,6 +28,8 @@ jobs:
       - run: npx playwright install chromium
       - name: Types
         run: npm run typecheck
+      - name: Lint
+        run: npm run lint
       - name: Build
         run: npm run build
       - name: Tool tests, with the network closed
