@@ -18,7 +18,7 @@ const rows = (when: (k: number) => string, n = 30) => Array.from({ length: n }, 
 const button = (box = [0, 1000, 120, 40], o: Record<string, unknown> = {}) => el('button', box, { text: 'Pay', role: 'button', interactive: true, sel: 'main > button#pay', ...o });
 const finding = (rule: string, anchor: string, box: number[], severity = 'error') => ({ id: rule + anchor, client: 'web', status: 'not-compared', screen: 'orders', state: 'default', conditions: cond, element: { selector: 'q', anchor, box }, rule: { id: rule, checker: 'c', checkerVersion: '1', licence: 'MIT', kind: 'other' }, severity, checkerSeverity: severity, message: rule, screenshot: null });
 let at = 0;
-function writeRun(root: string, name: string, elements: unknown[], findings: unknown[] = [], o: { startedAt?: string; thresholds?: unknown; noFindings?: boolean } = {}): string {
+function writeRun(root: string, name: string, elements: readonly unknown[], findings: unknown[] = [], o: { startedAt?: string; thresholds?: unknown; noFindings?: boolean } = {}): string {
   const dir = path.join(root, name); fs.mkdirSync(path.join(dir, 'captures', 'orders'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'captures', 'orders', 'c.json'), JSON.stringify({ schema: 'capture/0.2', client: 'web', screen: { id: 'orders', state: 'default' }, conditions: cond, got, elements }));
   const started = o.startedAt || new Date(Date.UTC(2026, 0, 1, 0, at++)).toISOString();

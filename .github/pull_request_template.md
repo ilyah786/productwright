@@ -6,6 +6,7 @@
 
 <!-- Name the test that failed before this change and passes now, or say why there is none. -->
 
+- [ ] `npm run typecheck`
 - [ ] `npm run build`
 - [ ] `scripts/sandboxed.sh npm test`
 - [ ] `node --test harness/test/*.test.mjs`

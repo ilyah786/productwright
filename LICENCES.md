@@ -1,6 +1,6 @@
 # Licences of everything this tool installs
 
-Written by `node scripts/licences.ts` from package-lock.json and each package's own package.json. 13 packages.
+Written by `node scripts/licences.ts` from package-lock.json and each package's own package.json. 13 packages, and 24 more that only work on the tool needs.
 
 No GPL, AGPL or SSPL package is installed.
 
@@ -21,6 +21,37 @@ MPL-2.0 (axe-core) is a file-level copyleft licence: the package is used unchang
 | @playwright/test | 1.62.1 | Apache-2.0 | direct |
 | ajv | 8.21.0 | MIT | direct |
 | playwright | 1.62.1 | Apache-2.0 | direct |
+
+## Only for development
+
+These check the types of the source. A clone installs them; the npm package does not. npm installs only the optional package that fits the machine.
+
+| Package | Version | Licence | Role |
+|---|---|---|---|
+| @typescript/typescript-aix-ppc64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-android-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-darwin-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-darwin-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-freebsd-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-freebsd-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-arm | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-loong64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-mips64el | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-ppc64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-riscv64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-s390x | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-linux-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-netbsd-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-netbsd-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-openbsd-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-openbsd-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-sunos-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-win32-arm64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| @typescript/typescript-win32-x64 | 7.1.2 | Apache-2.0 | indirect, optional |
+| undici-types | 6.21.0 | MIT | indirect |
+| @types/node | 22.20.8 | MIT | direct |
+| typescript | 7.1.2 | Apache-2.0 | direct |
 
 ## Written independently: how much of an element can be seen
 

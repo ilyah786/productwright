@@ -29,6 +29,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.ts",
+    "typecheck": "tsc -p .",
     "validate-samples": "node src/cli.ts validate samples/capture.sample.json samples/findings.sample.json",
     "build": "node scripts/build.ts",
     "prepack": "node scripts/build.ts"
@@ -40,5 +41,9 @@
     "ajv": "8.21.0",
     "axe-core": "4.13.0",
     "playwright": "1.62.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
   }
 }
