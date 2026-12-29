@@ -4,6 +4,8 @@ What changed for someone who uses the tool. Until version 1.0 a command, a file 
 
 ## 0.1.0 (not released yet)
 
+The npm package [`productwright`](https://www.npmjs.com/package/productwright) holds only 0.0.0, a placeholder with no tool in it.
+
 ### What is in it
 
 - `run` captures the screens of a web app at several widths, text sizes and themes, and runs four checkers on them.
