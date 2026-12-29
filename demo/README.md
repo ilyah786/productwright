@@ -1,6 +1,8 @@
 # Demo
 
-Setup steps, drivers and expect files for the runs of the tool on two open-source apps: Actual Budget (`actual-budget/`) and Apache Superset (`superset/`). The runs and their results are described in `docs/demo-actual-budget.md`, `docs/second-app-superset.md`, `docs/round-eight.md` and `evidence/runs/README.md`.
+To try the tool in a minute, start with [`checkout/`](checkout/README.md): one small page, a change to it that breaks a button, and the same change done right. It needs no app and no network.
+
+The rest of this folder: setup steps, drivers and expect files for the runs of the tool on two open-source apps: Actual Budget (`actual-budget/`) and Apache Superset (`superset/`). The runs and their results are described in `docs/demo-actual-budget.md`, `docs/second-app-superset.md`, `docs/round-eight.md` and `evidence/runs/README.md`.
 
 | Path | Holds |
 |---|---|
