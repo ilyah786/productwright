@@ -3,20 +3,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
-const direct = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).dependencies || {}));
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const direct = new Set(Object.keys({ ...pkg.dependencies, ...pkg.devDependencies }));
 const WRAPPED: Record<string, string> = { 'axe-core': 'checker', '@spelech/playwright-layout-inspector': 'checker', '@yitec/renderlint': 'checker' };
-const rows: { name: string; version: string; licence: string; role: string }[] = [];
+const rows: { name: string; version: string; licence: string; role: string; dev: boolean }[] = [];
 for (const [p, info] of Object.entries<any>(lock.packages)) {
   if (!p) continue; const name = p.replace(/^.*node_modules\//, '');
   let licence = info.license; try { const j = JSON.parse(fs.readFileSync(path.join(root, p, 'package.json'), 'utf8')); licence = j.license || licence; } catch {}
-  rows.push({ name, version: info.version, licence: String(licence || 'not stated'), role: WRAPPED[name] ? 'wrapped checker' : direct.has(name) ? 'direct' : 'indirect' + (info.optional ? ', optional' : '') });
+  rows.push({ name, version: info.version, licence: String(licence || 'not stated'), role: WRAPPED[name] ? 'wrapped checker' : direct.has(name) ? 'direct' : 'indirect' + (info.optional ? ', optional' : ''), dev: Boolean(info.dev) });
 }
 rows.sort((a, b) => a.role.localeCompare(b.role) * -1 || a.name.localeCompare(b.name));
+const used = rows.filter((r) => !r.dev), devOnly = rows.filter((r) => r.dev);
+const table = (list: typeof rows): string[] => ['| Package | Version | Licence | Role |', '|---|---|---|---|', ...list.map((r) => `| ${r.name} | ${r.version} | ${r.licence} | ${r.role} |`), ''];
 const copyleft = rows.filter((r) => /GPL|AGPL|SSPL/i.test(r.licence));
-const md = ['# Licences of everything this tool installs', '', `Written by \`node scripts/licences.ts\` from package-lock.json and each package's own package.json. ${rows.length} packages.`, '',
+const md = ['# Licences of everything this tool installs', '', `Written by \`node scripts/licences.ts\` from package-lock.json and each package's own package.json. ${used.length} packages, and ${devOnly.length} more that only work on the tool needs.`, '',
   copyleft.length ? `**Copyleft (GPL family) packages found: ${copyleft.map((r) => r.name).join(', ')}.**` : 'No GPL, AGPL or SSPL package is installed.', '',
   'MPL-2.0 (axe-core) is a file-level copyleft licence: the package is used unchanged as a dependency and none of its files are copied or edited here.', '',
-  '| Package | Version | Licence | Role |', '|---|---|---|---|', ...rows.map((r) => `| ${r.name} | ${r.version} | ${r.licence} | ${r.role} |`), '',
+  ...table(used),
+  '## Only for development', '',
+  'These check the types of the source. A clone installs them; the npm package does not. npm installs only the optional package that fits the machine.', '', ...table(devOnly),
   '## Written independently: how much of an element can be seen', '',
   'The function `seenOf` in `src/capture.ts` was written for this tool, without reference to any other checker. It uses the browser\'s standard hit test (`document.elementFromPoint`), as any page script that asks "what is on top here" does.', '',
   'ViewLint (AGPL-3.0-only) has a rule that uses the same browser call, and the two were compared on 3 December 2026 against ViewLint 1.0.0 as installed from npm, and on 9 December 2026 against ViewLint\'s source repository, github.com/EvanZhouDev/viewlint, at commit 33b7d56 (where its version was set to 1.0.0; the repository has no tags) and at 2200ff1 (the head of its default branch; its rules are the same at both): no shared code was found. They differ in what they do. This tool samples 5 points of every element that has text or is a control (the centre and the four corners, set in by at most 3 px); it counts, per element, the points cut off by a clipping box, the points scrolled out of view and the points under another element, and records which element is on top. It raises no finding from that: the counts are stored in the capture and compared between two runs. ViewLint samples 9 points of a control and reports a finding from one page. The limits, the names and the surrounding code are different.', '',

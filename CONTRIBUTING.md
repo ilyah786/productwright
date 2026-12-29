@@ -14,11 +14,15 @@ npm ci --ignore-scripts
 npx playwright install chromium
 ```
 
-There is no compile step while you work: Node runs the TypeScript files in `src/` as they are. `npm run build` writes `dist/`, which only the npm package uses.
+There is no compile step while you work: Node runs the TypeScript files in `src/` as they are, without checking their types; `npm run typecheck` does that. `npm run build` writes `dist/`, which only the npm package uses.
 
 ## Run the tests
 
 These are the commands that run on every pull request ([`checks.yml`](.github/workflows/checks.yml)):
+
+```bash
+npm run typecheck
+```
 
 ```bash
 npm run build
