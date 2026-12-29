@@ -111,6 +111,7 @@ On eight merged changes to two open-source apps, Actual Budget and Apache Supers
 | [Known limits](docs/known-limits.md) | Every known way it can be wrong |
 | [Changelog](CHANGELOG.md) | What changed for users |
 | [Contributing](CONTRIBUTING.md) | Set up, test, send a change |
+| [Security](SECURITY.md) | Report a problem privately, and what to know when you use the tool |
 
 ## Licence
 
