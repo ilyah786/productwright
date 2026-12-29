@@ -57,7 +57,7 @@ Captures and `findings.json` hold the texts and addresses of the screens they we
 - **No model takes part in a verdict.** The same two captures must always give the same result.
 - **Ask before adding a package.** Every package is pinned to one version and its licence is listed. After a change to the packages, run `node scripts/licences.ts`, which writes [`LICENCES.md`](LICENCES.md) again.
 
-Where things are: the "Layout" section of the [README](README.md).
+Where things are: [`docs/architecture.md`](docs/architecture.md) and the "Layout" section of the [reference](docs/reference.md#layout).
 
 ## Licence of what you send
 
