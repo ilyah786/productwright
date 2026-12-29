@@ -152,4 +152,4 @@ No rule was written for overflow, overlap, contrast or touch targets: the wrappe
 | The checker's own output passed through | Each checker has its own shape, and each would need an adapter wherever its output is read. One format moves that cost into the tool, once. |
 | Full computed style for every element | A capture of one page grew past 5 MB. Only values that differ from the default are kept. |
 | Screen ids from file paths or from a hash of the page | A file move or a copy change would give the screen a new id and lose its history. |
-| A build step (compile TypeScript to JavaScript) | Node 22.18 and later run `.ts` files directly. No build means the three commands in the README are the whole setup. Cost: only erasable TypeScript syntax, and Node 22.18 as the floor. |
+| A build step (compile TypeScript to JavaScript) | Node 22.18 and later run `.ts` files directly. No build means the install commands in the README are the whole setup. Cost: only erasable TypeScript syntax, and Node 22.18 as the floor. |
